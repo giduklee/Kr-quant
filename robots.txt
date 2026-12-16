@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giduklee.github.io/Kr-quant/sitemap.xml
