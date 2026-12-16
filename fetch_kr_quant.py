@@ -187,7 +187,9 @@ def fetch_stock(code, sleep):
         it = infos.get(key) or {}
         return it.get("valueDesc")
     return {
-        "price": val("lastClosePrice") or val("closePrice"),
+        # lastClosePrice 는 라벨이 '전일'이라 현재가가 아니라 전일 종가다.
+        # 현재가는 시가총액 목록의 closePrice(당일 종가)를 쓰고, 이 값은 prevClose 로만 보관한다.
+        "prevClose": val("lastClosePrice"),
         "per": val("per"),
         "eps": val("eps"),
         "pbr": val("pbr"),
@@ -217,6 +219,7 @@ def build(universe_rows, market, sleep, stats):
             "market": market,
             "price": num(row.get("closePrice")),
             "change": num(row.get("fluctuationsRatio")),
+            "tradedAt": row.get("localTradedAt"),
             "marketCapEok": num(row.get("marketValue")),
             "tradeValueEok": num(row.get("accumulatedTradingValue")),
             "volume": num(row.get("accumulatedTradingVolume")),
@@ -228,7 +231,11 @@ def build(universe_rows, market, sleep, stats):
             stats["failed"].append(name)
             continue
         if base.get("price") is None:
-            base["price"] = detail.get("price")
+            # 목록 값이 비었을 때만 전일 종가와 등락률로 당일 종가를 역산한다.
+            prev = detail.get("prevClose")
+            chg = base.get("change")
+            base["price"] = (round(prev * (1 + chg / 100.0), 2)
+                             if prev is not None and chg is not None else prev)
         merged = {**base, **{k: v for k, v in detail.items() if v is not None}}
         merged.update({k: v for k, v in fin.items() if v is not None})
         merged["roeSource"] = "reported" if fin.get("roe") is not None else None
@@ -299,7 +306,7 @@ def main():
             "currency": "KRW",
             "units": {"marketCapEok": "억원", "tradeValueEok": "억원", "price": "원",
                       "per": "배", "pbr": "배", "divYield": "%", "roe": "%"},
-            "fields": ["code", "name", "market", "price", "change", "marketCapEok", "tradeValueEok",
+            "fields": ["code", "name", "market", "price", "prevClose", "change", "marketCapEok", "tradeValueEok",
                        "per", "pbr", "eps", "bps", "divYield", "dps", "roe", "opMargin", "netMargin",
                        "debtRatio", "finYear", "foreignRate", "high52", "low52", "range52Pos"],
             "source": SOURCE_INFO,
