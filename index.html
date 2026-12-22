@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<title>국내주식·미국주식·코인·공식 공시 퀀트 스크리너</title>
-<meta name="description" content="코스피·코스닥 주요 110종목의 실제 시세·재무 지표, 미국 대형주 45종목의 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인의 시세·모멘텀 지표, OpenDART·SEC EDGAR 공식 공시 115건을 모아 보여 주는 퀀트 스크리너. 금융위원회 공공데이터포털 OpenAPI·금융감독원 OpenDART·U.S. SEC EDGAR·CoinMarketCap API 데이터로 종목과 코인, 공시를 골라 봅니다." />
-<meta name="keywords" content="국내주식, 미국주식, 코인, 암호화폐, 비트코인, 이더리움, CoinMarketCap, 퀀트, 퀀트 스크리너, 주식 스크리너, 코스피, 코스닥, SEC, EDGAR, 10-K, 10-Q, 저평가, 고배당, 퀄리티, ROE, 모멘텀, 주식 투자, 코인 투자" />
+<title>국내주식·미국주식·코인·공시·환율 퀀트 스크리너</title>
+<meta name="description" content="코스피·코스닥 주요 110종목의 실제 시세·재무 지표, 미국 대형주 45종목의 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인의 시세·모멘텀 지표, OpenDART·SEC EDGAR 공식 공시 115건, 그리고 Frankfurter API·ECB·미국 재무부의 환율·거시지표를 모아 보여 주는 퀀트 스크리너. 금융위원회 공공데이터포털 OpenAPI·금융감독원 OpenDART·U.S. SEC EDGAR·CoinMarketCap API 데이터로 종목과 코인, 공시, 환율을 골라 봅니다." />
+<meta name="keywords" content="국내주식, 미국주식, 코인, 암호화폐, 비트코인, 이더리움, CoinMarketCap, 퀀트, 퀀트 스크리너, 주식 스크리너, 코스피, 코스닥, SEC, EDGAR, 10-K, 10-Q, 저평가, 고배당, 퀄리티, ROE, 모멘텀, 주식 투자, 코인 투자, 환율, 달러, 엔화, 유로, 위안, 국채금리, 기준금리, 거시지표, Frankfurter" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://giduklee.github.io/Kr-quant/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="국내주식·미국주식·코인 퀀트 스크리너" />
-<meta property="og:description" content="코스피·코스닥 110종목 시세·재무 지표, 미국 대형주 45종목 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인 모멘텀 지표로 만드는 퀀트 스크리너." />
+<meta property="og:title" content="국내주식·미국주식·코인·환율 퀀트 스크리너" />
+<meta property="og:description" content="코스피·코스닥 110종목 시세·재무 지표, 미국 대형주 45종목 SEC EDGAR 지표, 코인 상위 50개 모멘텀 지표, 공식 공시 115건, 환율·거시지표로 만드는 퀀트 스크리너." />
 <meta property="og:url" content="https://giduklee.github.io/Kr-quant/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#0e0f12" />
@@ -276,9 +276,10 @@
   .mkt-tab[data-mode="us"]{flex:1.5 1 0%}
   .mkt-tab[data-mode="crypto"]{flex:0.8 1 0%}
   .mkt-tab[data-mode="disc"]{flex:0.9 1 0%}
+  .mkt-tab[data-mode="fx"]{flex:1.0 1 0%}
   .mkt-tab .mkt-short{display:none}
-  .us-banner,.c-banner{margin:12px 2px 0;padding:11px 13px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink-2);font-size:12.5px;font-weight:700;line-height:1.55}
-  .us-banner b,.c-banner b{color:var(--accent)}
+  .us-banner,.c-banner,.f-banner{margin:12px 2px 0;padding:11px 13px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink-2);font-size:12.5px;font-weight:700;line-height:1.55}
+  .us-banner b,.c-banner b,.f-banner b{color:var(--accent)}
   .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;min-width:0}
   .kpi .k{font-size:12px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -342,7 +343,60 @@
   .lang-switch button{height:36px;padding:0 9px;border-radius:11px;font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
   .lang-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
   .lang-switch button:active{transform:scale(.97)}
+  /* ── 환율·거시 탭 ── */
+  .fx-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+  .fx-sec-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .fx-asof{font-size:11.5px;font-weight:600;color:var(--ink-3);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fx-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .fx-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;min-width:0}
+  .fx-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .fx-card-top > div:first-child{min-width:0}
+  .fx-pair{font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .fx-name{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fx-val{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap;text-align:right;line-height:1.2}
+  .fx-val small{font-size:12px;font-weight:700;color:var(--ink-3);margin-left:2px}
+  .fx-date{font-size:11px;font-weight:600;color:var(--ink-3);text-align:right;margin-top:2px;font-variant-numeric:tabular-nums}
+  .fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .fx-chip{display:inline-flex;align-items:baseline;gap:4px;background:var(--card-2);border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .fx-chip b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+  .fx-spark{height:38px;margin-top:9px}
+  .spark{display:block;width:100%;height:100%;overflow:visible}
+  .spark .line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .spark .area{fill:currentColor;opacity:.12;stroke:none}
+  .spark .dot{fill:currentColor}
+  .spark.up{color:var(--up)} .spark.down{color:var(--down)} .spark.flat{color:var(--flat)}
+  .fx-range{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:6px;font-size:11px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .fx-calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .fx-dir{display:flex;gap:4px;background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+  .fx-dir button{flex:1 1 0%;min-width:0;padding:9px 6px;border-radius:9px;font-size:13.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;text-align:center}
+  .fx-dir button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  .fx-calc-row{display:flex;gap:8px;margin-top:10px}
+  .fx-cur{flex:0 0 45%;min-width:0;height:48px;border-radius:13px;border:1px solid var(--line);background:var(--card-2);padding:0 8px;font-size:14px;font-weight:800}
+  .fx-amount{flex:1 1 0%;min-width:0;width:100%;height:48px;border-radius:13px;border:1px solid var(--line);background:var(--card-2);padding:0 12px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .fx-amount:focus{outline:none;border-color:var(--accent)}
+  .fx-result{margin-top:10px;padding:11px 13px;border-radius:13px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+  .fx-result-k{font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:0}
+  .fx-result b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;min-width:0;overflow-wrap:anywhere}
+  .fx-calc-note{font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:7px;line-height:1.5}
+  .fx-macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fx-mcard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px;min-width:0}
+  .fx-mcard .k{font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  .fx-mcard .v{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:1px;white-space:nowrap}
+  .fx-mcard .v small{font-size:12px;font-weight:700;color:var(--ink-3);margin-left:2px}
+  .fx-mcard .sub{font-size:11px;font-weight:700;color:var(--ink-3);margin-top:2px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .fx-mcard .sub b{font-weight:800}
+  .fx-ecos{margin-top:14px;border:1px dashed var(--line);background:var(--card-2)}
+  .fx-ecos b{display:block;color:var(--ink-2);font-size:13px;margin-bottom:3px}
+  .krw-line{display:block;font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;margin-top:1px}
+  .krw-ref{font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (min-width:600px){.fx-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){
+    .mkt-tab .mkt-full{display:none}
+    .mkt-tab .mkt-short{display:inline}
+  }
   @media (max-width:430px){
+    .fx-sec-head h3{font-size:14px}
+    .fx-asof{font-size:11px}
     .head-row{gap:6px}
     .brand b{font-size:18px}
     .lang-switch{padding:2px;height:40px;border-radius:12px}
@@ -355,6 +409,7 @@
     .mkt-tab[data-mode="us"]{flex:1.04 1 0%}
     .mkt-tab[data-mode="crypto"]{flex:0.78 1 0%}
     .mkt-tab[data-mode="disc"]{flex:1.12 1 0%}
+    .mkt-tab[data-mode="fx"]{flex:0.82 1 0%}
     #cryptoView .summary{flex-wrap:wrap;gap:2px 10px;padding-bottom:6px}
     #cryptoView .summary > div{flex:1 1 100%;white-space:normal;overflow:visible}
     #cryptoView .summary .right{text-align:left}
@@ -367,10 +422,11 @@
 <header class="app">
   <div class="wrap">
     <div class="market-switch" id="marketSwitch" role="tablist" aria-label="시장 전환">
-      <button class="mkt-tab" data-mode="kr" role="tab" aria-selected="true" data-i18n="tabKr">🇰🇷 국내주식</button>
-      <button class="mkt-tab" data-mode="us" role="tab" aria-selected="false" data-i18n="tabUs"><span class="mkt-full">🇺🇸 미국주식 (SEC 재무)</span><span class="mkt-short">🇺🇸 미국주식</span></button>
-      <button class="mkt-tab" data-mode="crypto" role="tab" aria-selected="false" data-i18n="tabCrypto">🪙 코인</button>
-      <button class="mkt-tab" data-mode="disc" role="tab" aria-selected="false" data-i18n="tabDisc">📰 공시</button>
+      <button class="mkt-tab" data-mode="kr" role="tab" aria-selected="true" data-i18n="tabKr"><span class="mkt-full">🇰🇷 국내주식</span><span class="mkt-short">🇰🇷 국내</span></button>
+      <button class="mkt-tab" data-mode="us" role="tab" aria-selected="false" data-i18n="tabUs"><span class="mkt-full">🇺🇸 미국주식 (SEC 재무)</span><span class="mkt-short">🇺🇸 미국</span></button>
+      <button class="mkt-tab" data-mode="crypto" role="tab" aria-selected="false" data-i18n="tabCrypto"><span class="mkt-full">🪙 코인</span><span class="mkt-short">🪙 코인</span></button>
+      <button class="mkt-tab" data-mode="disc" role="tab" aria-selected="false" data-i18n="tabDisc"><span class="mkt-full">📰 공시</span><span class="mkt-short">📰 공시</span></button>
+      <button class="mkt-tab" data-mode="fx" role="tab" aria-selected="false" data-i18n="tabFx"><span class="mkt-full">💱 환율·거시</span><span class="mkt-short">💱 환율</span></button>
     </div>
     <div class="head-row">
       <div class="brand">
@@ -486,7 +542,7 @@
       <span class="src-list" data-i18n="cSrc1">· CoinMarketCap Basic 플랜 무료 API(월 15,000크레딧)로 수집했으며, 요청 1회(1크레딧)로 상위 50종목을 받아옵니다.</span>
       <span class="src-list" data-i18n="cSrc2">· 종합 점수(0~100)는 스테이블코인을 뺀 코인 안에서의 백분위 가중평균입니다: 중기 모멘텀(30일 등락률) 25% · 단기 모멘텀(7일 등락률) 20% · 장기 추세(90일 등락률) 15% · 유동성(24h 거래대금 ÷ 시가총액) 20% · 규모 안정성(log 시가총액) 20%.</span>
       <span class="src-list" data-i18n="cSrc3">· 값이 없는 항목은 빼고 남은 가중치를 다시 나눠 계산하며, 스테이블코인은 달러 페그로 모멘텀 지표가 왜곡되므로 점수에서 제외합니다(score=null, grade=스테이블).</span>
-      <span class="src-list" data-i18n="cSrc4">· 유통비율은 유통량 ÷ 최대공급량(최대공급량이 없으면 총공급량)입니다. 달러(USD) 기준 표시이며 원화 환산은 포함하지 않습니다.</span>
+      <span class="src-list" data-i18n="cSrc4">· 유통비율은 유통량 ÷ 최대공급량(최대공급량이 없으면 총공급량)입니다. 카드·상세의 원화 환산 참고가는 Frankfurter API의 USD/KRW 기준환율로 계산한 참고값입니다.</span>
     </div>
     <div class="data-line" id="cDataLine"></div>
   </footer>
@@ -525,6 +581,64 @@
   </footer>
 </div>
 
+<div class="wrap" id="fxView" hidden>
+  <div class="f-banner">
+    <b data-i18n="fxBannerB">💱 환율·거시지표</b><span data-i18n="fxBannerRest"> · 출처: Frankfurter API (ECB 기준환율) · 유럽중앙은행(ECB) · U.S. Treasury · 한국은행 ECOS · 무료/상업적 이용 가능 · 투자 참고용</span>
+  </div>
+
+  <div class="fx-sec-head"><h3 data-i18n="fxRatesTitle">환율 (원화 기준)</h3><span id="fxAsOf" class="fx-asof"></span></div>
+  <div class="fx-grid" id="fxGrid"></div>
+
+  <div class="fx-sec-head"><h3 data-i18n="fxCalcTitle">환율 계산기</h3><span id="fxCalcRate" class="fx-asof"></span></div>
+  <div class="fx-calc" id="fxCalc">
+    <div class="fx-dir" id="fxDir" role="group" aria-label="환율 계산 방향">
+      <button type="button" data-dir="toKrw" aria-pressed="true" data-i18n="fxDirToKrw">외화 → 원화</button>
+      <button type="button" data-dir="fromKrw" aria-pressed="false" data-i18n="fxDirFromKrw">원화 → 외화</button>
+    </div>
+    <div class="fx-calc-row">
+      <select class="fx-cur" id="fxCur" aria-label="통화 선택"></select>
+      <input class="fx-amount" id="fxAmount" type="text" inputmode="decimal" maxlength="14" autocomplete="off" value="100" aria-label="금액 입력" />
+    </div>
+    <div class="fx-result" aria-live="polite">
+      <span class="fx-result-k" id="fxResultK">100 USD =</span>
+      <b id="fxResultV">–</b>
+    </div>
+    <div class="fx-calc-note" id="fxCalcNote"></div>
+  </div>
+
+  <div class="fx-sec-head"><h3 data-i18n="fxMacroTitle">글로벌 금리·거시</h3><span id="fxMacroAsOf" class="fx-asof"></span></div>
+  <div class="fx-macro-grid" id="fxMacroGrid"></div>
+  <div class="note" id="fxMacroEmpty" hidden data-i18n="fxMacroEmpty">거시지표를 불러오지 못했습니다. 잠시 후 다시 불러와 보세요.</div>
+
+  <div id="fxEcosSection">
+    <div class="fx-sec-head"><h3 data-i18n="fxEcosTitle">🇰🇷 한국은행 ECOS</h3><span id="fxEcosAsOf" class="fx-asof"></span></div>
+    <div class="fx-macro-grid" id="fxEcosGrid"></div>
+    <div class="note fx-ecos" id="fxEcosNote">
+      <b data-i18n="fxEcosNoteB">데이터 출처: 한국은행 ECOS Open API</b>
+      <span data-i18n="fxEcosNoteText">한국은행이 직접 작성한 통계만 표시합니다(한국은행 기준금리 · 국고채 3년/10년 · CD 91일 · 소비자심리지수 · 기대인플레이션율). 한국은행 통계정보이용지침상 출처를 표시하면 상업적 이용이 가능하며, 타 기관 작성 통계는 수집하지 않습니다. 환율은 Frankfurter API(ECB 기준환율)를 사용합니다.</span>
+    </div>
+  </div>
+
+  <div class="note fx-ecos" id="fxEcosFallback" hidden>
+    <b data-i18n="fxEcosB">🏦 한국은행 ECOS 연동 시 추가 가능</b>
+    <span data-i18n="fxEcosText">한국은행 경제통계시스템(ECOS) OpenAPI 키를 연결하면 한국 기준금리·소비자물가(CPI)·소비자심리지수·국고채 금리까지 이 탭에 추가할 수 있습니다. ECOS API 키는 한국은행 본인인증 후 발급받아 보관함에 저장하면 됩니다.</span>
+  </div>
+
+  <footer class="disclaimer">
+    <b data-i18n="fxDiscB">본 앱은 공개된 환율·금리 지표를 정리해 제공하는 참고용 도구이며, 투자 권유나 매매 권유가 아닙니다.</b>
+    <span data-i18n="fxDiscText">환율과 시장금리는 매일 변하며, 실제 환전·거래에 적용되는 환율은 은행·카드사 스프레드에 따라 다를 수 있습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.</span>
+    <div class="source-note" id="fxSourceNote">
+      <b data-i18n="fxSrcB">데이터 출처: Frankfurter API (ECB 기준환율) · 유럽중앙은행(ECB) Data Portal · U.S. Department of the Treasury · 한국은행 ECOS</b>
+      <span class="src-list" data-i18n="fxSrc1">· 환율은 Frankfurter API v2로 조회한 ECB 일별 기준환율이며, API 키 없이 무료·상업적 이용이 가능합니다. 일별 고시 기준으로 실제 은행 환전 고시와 차이가 있을 수 있습니다.</span>
+      <span class="src-list" data-i18n="fxSrc2">· ECB 정책금리(예치금리·기준금리)는 ECB Data Portal의 공개 통계(FM/D.U2.EUR.4F.KR)를 사용했습니다.</span>
+      <span class="src-list" data-i18n="fxSrc3">· 미국 국채 수익률은 U.S. Treasury 'Daily Treasury Par Yield Curve Rates'(미국 정부 공공 데이터)를 사용했습니다.</span>
+      <span class="src-list" data-i18n="fxSrc4">· 변동률은 전일·7일 전·30일 전 기준환율 대비이며, 30일 추이는 최근 30일 일별 값입니다.</span>
+      <span class="src-list" data-i18n="fxSrc5">· 한국 지표는 한국은행 ECOS Open API에서 한국은행이 직접 작성한 통계(기준금리·시장금리·소비자심리지수·기대인플레이션율)만 수집했습니다. 타 기관 작성 통계(서울외국환중개 환율·한국거래소 지표 등)는 상업적 이용 승인이 필요해 수집하지 않았고, 환율은 Frankfurter API를 사용합니다.</span>
+    </div>
+    <div class="data-line" id="fxDataLine"></div>
+  </footer>
+</div>
+
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
   <div class="grab"><i></i></div>
@@ -545,6 +659,9 @@
 <!-- DISCLOSURES_DATA_START -->
 <script id="disclosures-data" type="application/json">{"meta":{"title":"공식 공시 데이터 (국내 OpenDART · 미국 SEC EDGAR)","generatedAt":"2026-12-22T13:17:50+09:00","generatedAtKst":"2026-12-22 13:17:50","latestDate":"2026-12-22","krCount":60,"usCount":55,"totalCount":115,"krWindowDays":30,"usWindowDays":90,"krUniverseCount":110,"usUniverseCount":45,"krDateRange":{"from":"2026-12-16","to":"2026-12-22"},"usDateRange":{"from":"2026-11-17","to":"2026-12-17"},"sources":["OpenDART","SEC EDGAR"],"note":"KR: OpenDART 최근 30일 퀀트 110종목 핵심 공시 최신 60건(정정 포함, 임원·주주 소유상황·주주명부폐쇄·일괄신고·특수관계인 거래 등 정형 공시 제외). US: SEC EDGAR 최근 90일 10-K·10-Q·8-K 최신 55건. 공개 공시 원문 링크를 정리한 참고용 자료이며 투자 권유가 아닙니다."},"items":[{"market":"KR","ticker":"012450","company":"한화에어로스페이스","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-22","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800003","rceptNo":"20261222800003"},{"market":"KR","ticker":"012450","company":"한화에어로스페이스","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-22","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800002","rceptNo":"20261222800002"},{"market":"KR","ticker":"068760","company":"셀트리온제약","title":"현금ㆍ현물배당결정","category":"배당","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900459","rceptNo":"20261221900459"},{"market":"KR","ticker":"141080","company":"리가켐바이오","title":"투자판단관련주요경영사항(임상시험계획승인신청) (BCMA 항체약물 접합체 (ADC) LCB43의 제 1a/1b상 임상시험의 미국 임상시험계획(IND) 승인 신청)","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900434","rceptNo":"20261221900434"},{"market":"KR","ticker":"298380","company":"에이비엘바이오","title":"투자판단관련주요경영사항 (ABL001(Tovecimig) 관련 마일스톤 기술료 수령)","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900202","rceptNo":"20261221900202"},{"market":"KR","ticker":"000720","company":"현대건설","title":"중대재해발생","category":"기타","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800826","rceptNo":"20261221800826"},{"market":"KR","ticker":"034730","company":"SK","title":"[기재정정]중대재해발생(자회사의 주요경영사항)","category":"기타","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800740","rceptNo":"20261221800740"},{"market":"KR","ticker":"000720","company":"현대건설","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800428","rceptNo":"20261221800428"},{"market":"KR","ticker":"267250","company":"HD현대","title":"[기재정정]단일판매ㆍ공급계약체결(자회사의 주요경영사항)","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800328","rceptNo":"20261221800328"},{"market":"KR","ticker":"009540","company":"HD한국조선해양","title":"[기재정정]단일판매ㆍ공급계약체결(자회사의 주요경영사항)","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800316","rceptNo":"20261221800316"},{"market":"KR","ticker":"012450","company":"한화에어로스페이스","title":"단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800290","rceptNo":"20261221800290"},{"market":"KR","ticker":"086280","company":"현대글로비스","title":"기타경영사항(자율공시) (배당기준일 변경 안내)","category":"배당","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800276","rceptNo":"20261221800276"},{"market":"KR","ticker":"010120","company":"LS ELECTRIC","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125","rceptNo":"20261221800125"},{"market":"KR","ticker":"034730","company":"SK","title":"중대재해발생(자회사의 주요경영사항)","category":"기타","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800002","rceptNo":"20261221800002"},{"market":"KR","ticker":"000660","company":"SK하이닉스","title":"자기주식취득결과보고서","category":"자사주","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000336","rceptNo":"20261221000336"},{"market":"KR","ticker":"357780","company":"솔브레인","title":"주식등의대량보유상황보고서(일반)","category":"지분","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000266","rceptNo":"20261221000266"},{"market":"KR","ticker":"178320","company":"서진시스템","title":"주식등의대량보유상황보고서(일반)","category":"지분","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000252","rceptNo":"20261221000252"},{"market":"KR","ticker":"042660","company":"한화오션","title":"주요사항보고서(자기주식처분결정)","category":"자사주","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219","rceptNo":"20261221000219"},{"market":"KR","ticker":"042660","company":"한화오션","title":"약관에의한금융거래시계열금융회사의거래상대방의공시","category":"기타","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000208","rceptNo":"20261221000208"},{"market":"KR","ticker":"012330","company":"현대모비스","title":"자기주식처분결과보고서","category":"자사주","date":"2026-12-21","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000061","rceptNo":"20261221000061"},{"market":"KR","ticker":"005290","company":"동진쎄미켐","title":"타법인주식및출자증권취득결정","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900668","rceptNo":"20261218900668"},{"market":"KR","ticker":"030530","company":"원익홀딩스","title":"해산사유발생(자회사의 주요경영사항)","category":"기타","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900518","rceptNo":"20261218900518"},{"market":"KR","ticker":"003670","company":"포스코퓨처엠","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800916","rceptNo":"20261218800916"},{"market":"KR","ticker":"298040","company":"효성중공업","title":"단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784","rceptNo":"20261218800784"},{"market":"KR","ticker":"047810","company":"한국항공우주","title":"단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800717","rceptNo":"20261218800717"},{"market":"KR","ticker":"000720","company":"현대건설","title":"단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800520","rceptNo":"20261218800520"},{"market":"KR","ticker":"009540","company":"HD한국조선해양","title":"[기재정정]단일판매ㆍ공급계약체결(자회사의 주요경영사항)","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800383","rceptNo":"20261218800383"},{"market":"KR","ticker":"329180","company":"HD현대중공업","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800375","rceptNo":"20261218800375"},{"market":"KR","ticker":"012330","company":"현대모비스","title":"[기재정정]주주총회소집결의","category":"기타","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800355","rceptNo":"20261218800355"},{"market":"KR","ticker":"028260","company":"삼성물산","title":"단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800130","rceptNo":"20261218800130"},{"market":"KR","ticker":"047050","company":"포스코인터내셔널","title":"타인에대한채무보증결정","category":"기타","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800002","rceptNo":"20261218800002"},{"market":"KR","ticker":"316140","company":"우리금융지주","title":"주요사항보고서(상각형조건부자본증권발행결정)","category":"증자·채권","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000489","rceptNo":"20261218000489"},{"market":"KR","ticker":"005930","company":"삼성전자","title":"주식등의대량보유상황보고서(일반)","category":"지분","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000460","rceptNo":"20261218000460"},{"market":"KR","ticker":"034730","company":"SK","title":"자기주식처분결과보고서","category":"자사주","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000317","rceptNo":"20261218000317"},{"market":"KR","ticker":"012330","company":"현대모비스","title":"주요사항보고서(자기주식처분결정)","category":"자사주","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058","rceptNo":"20261218000058"},{"market":"KR","ticker":"012330","company":"현대모비스","title":"[기재정정]주요사항보고서(회사분할결정)","category":"기타","date":"2026-12-18","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022","rceptNo":"20261218000022"},{"market":"KR","ticker":"000720","company":"현대건설","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800822","rceptNo":"20261217800822"},{"market":"KR","ticker":"034730","company":"SK","title":"타법인주식및출자증권처분결정(자회사의 주요경영사항)","category":"계약·투자","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800691","rceptNo":"20261217800691"},{"market":"KR","ticker":"096770","company":"SK이노베이션","title":"타법인주식및출자증권처분결정","category":"계약·투자","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800690","rceptNo":"20261217800690"},{"market":"KR","ticker":"373220","company":"LG에너지솔루션","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800476","rceptNo":"20261217800476"},{"market":"KR","ticker":"047810","company":"한국항공우주","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800333","rceptNo":"20261217800333"},{"market":"KR","ticker":"323410","company":"카카오뱅크","title":"[기재정정]타법인주식및출자증권취득결정(자율공시)","category":"계약·투자","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800181","rceptNo":"20261217800181"},{"market":"KR","ticker":"034730","company":"SK","title":"[기재정정]주요사항보고서(주식교환ㆍ이전결정)","category":"지분","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000592","rceptNo":"20261217000592"},{"market":"KR","ticker":"034730","company":"SK","title":"자기주식처분결과보고서","category":"자사주","date":"2026-12-17","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000411","rceptNo":"20261217000411"},{"market":"US","ticker":"NKE","company":"NIKE, Inc.","title":"8-K · Results of Operations / Financial Condition","form":"8-K","category":"실적","date":"2026-12-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/nke-20261217.htm","accessionNo":"0000320187-26-000222"},{"market":"US","ticker":"CSCO","company":"CISCO SYSTEMS, INC.","title":"8-K · Shareholder Vote Results","form":"8-K","category":"지배구조","date":"2026-12-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/csco-20261215.htm","accessionNo":"0000858877-26-000212"},{"market":"KR","ticker":"064760","company":"티씨케이","title":"기타경영사항(자율공시) (배당기준일 변경 안내)","category":"배당","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216900850","rceptNo":"20261216900850"},{"market":"KR","ticker":"005290","company":"동진쎄미켐","title":"현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정","category":"배당","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216900805","rceptNo":"20261216900805"},{"market":"KR","ticker":"207940","company":"삼성바이오로직스","title":"[기재정정]단일판매ㆍ공급계약체결","category":"계약·투자","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801930","rceptNo":"20261216801930"},{"market":"KR","ticker":"035420","company":"NAVER","title":"[기재정정]타인에대한채무보증결정","category":"기타","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801844","rceptNo":"20261216801844"},{"market":"KR","ticker":"034730","company":"SK","title":"[기재정정]금전대여결정(자회사의 주요경영사항)","category":"기타","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801843","rceptNo":"20261216801843"},{"market":"KR","ticker":"138040","company":"메리츠금융지주","title":"기타경영사항(자율공시) (배당기준일 관련 안내)","category":"배당","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801824","rceptNo":"20261216801824"},{"market":"KR","ticker":"032830","company":"삼성생명","title":"기타경영사항(자율공시) (배당기준일 변경 안내)","category":"배당","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801788","rceptNo":"20261216801788"},{"market":"KR","ticker":"096770","company":"SK이노베이션","title":"[기재정정]금전대여결정(자회사의 주요경영사항)","category":"기타","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801759","rceptNo":"20261216801759"},{"market":"KR","ticker":"035420","company":"NAVER","title":"[기재정정]장래사업ㆍ경영계획(공정공시)","category":"기타","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801757","rceptNo":"20261216801757"},{"market":"KR","ticker":"005830","company":"DB손해보험","title":"기타경영사항(자율공시)","category":"기타","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801744","rceptNo":"20261216801744"},{"market":"KR","ticker":"105560","company":"KB금융","title":"[기재정정]주식소각결정","category":"자사주","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801575","rceptNo":"20261216801575"},{"market":"KR","ticker":"003490","company":"대한항공","title":"기타경영사항(자율공시) (배당기준일 안내)","category":"배당","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801477","rceptNo":"20261216801477"},{"market":"KR","ticker":"047810","company":"한국항공우주","title":"기타경영사항(자율공시) (배당기준일 안내)","category":"배당","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801329","rceptNo":"20261216801329"},{"market":"KR","ticker":"009540","company":"HD한국조선해양","title":"영업(잠정)실적(공정공시)","category":"실적","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801247","rceptNo":"20261216801247"},{"market":"KR","ticker":"009540","company":"HD한국조선해양","title":"영업(잠정)실적(공정공시)(자회사의 주요경영사항)","category":"실적","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801231","rceptNo":"20261216801231"},{"market":"KR","ticker":"030200","company":"KT","title":"풍문또는보도에대한해명(미확정)","category":"기타","date":"2026-12-16","source":"OpenDART","url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801212","rceptNo":"20261216801212"},{"market":"US","ticker":"AVGO","company":"Broadcom Inc.","title":"10-K · Annual Report","form":"10-K","category":"실적","date":"2026-12-16","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm","accessionNo":"0001730168-26-000094"},{"market":"US","ticker":"COST","company":"COSTCO WHOLESALE CORP /NEW","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-12-16","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm","accessionNo":"0000909832-26-000185"},{"market":"US","ticker":"JPM","company":"JPMORGAN CHASE & CO","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-12-15","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm","accessionNo":"0001193125-26-497514"},{"market":"US","ticker":"UNH","company":"UnitedHealth Group Incorporated","title":"8-K · Regulation FD Disclosure","form":"8-K","category":"주요공시","date":"2026-12-15","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm","accessionNo":"0000731766-26-000288"},{"market":"US","ticker":"ORCL","company":"Oracle Corporation","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-12-15","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm","accessionNo":"0001193125-26-497485"},{"market":"US","ticker":"PFE","company":"PFIZER INC","title":"8-K · Regulation FD Disclosure","form":"8-K","category":"주요공시","date":"2026-12-15","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/78003/000007800326000139/pfe-20261215.htm","accessionNo":"0000078003-26-000139"},{"market":"US","ticker":"KO","company":"COCA COLA CO","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-14","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/21344/000155278126000573/e26465_ko-8k.htm","accessionNo":"0001552781-26-000573"},{"market":"US","ticker":"ORCL","company":"Oracle Corporation","title":"8-K · Results of Operations / Financial Condition, Other Events","form":"8-K","category":"실적","date":"2026-12-14","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm","accessionNo":"0001193125-26-495937"},{"market":"US","ticker":"JNJ","company":"Johnson & Johnson","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-14","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm","accessionNo":"0000200406-26-000221"},{"market":"US","ticker":"COST","company":"COSTCO WHOLESALE CORP /NEW","title":"8-K · Results of Operations / Financial Condition","form":"8-K","category":"실적","date":"2026-12-10","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/cost-20261210.htm","accessionNo":"0000909832-26-000181"},{"market":"US","ticker":"NVDA","company":"NVIDIA CORP","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-12-09","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm","accessionNo":"0001045810-26-000101"},{"market":"US","ticker":"NVDA","company":"NVIDIA CORP","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-09","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm","accessionNo":"0001045810-26-000100"},{"market":"US","ticker":"AVGO","company":"Broadcom Inc.","title":"8-K · Results of Operations / Financial Condition, Other Events","form":"8-K","category":"실적","date":"2026-12-09","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm","accessionNo":"0001730168-26-000089"},{"market":"US","ticker":"MSFT","company":"MICROSOFT CORP","title":"8-K · Shareholder Vote Results","form":"8-K","category":"지배구조","date":"2026-12-09","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm","accessionNo":"0001193125-26-492053"},{"market":"US","ticker":"ADBE","company":"ADOBE INC.","title":"8-K · Results of Operations / Financial Condition","form":"8-K","category":"실적","date":"2026-12-09","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm","accessionNo":"0000796343-26-000177"},{"market":"US","ticker":"META","company":"Meta Platforms, Inc.","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-08","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm","accessionNo":"0001628280-26-077948"},{"market":"US","ticker":"AMD","company":"ADVANCED MICRO DEVICES INC","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-08","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm","accessionNo":"0000002488-26-000223"},{"market":"US","ticker":"JNJ","company":"Johnson & Johnson","title":"8-K · Regulation FD Disclosure","form":"8-K","category":"주요공시","date":"2026-12-08","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/jnj-20261208.htm","accessionNo":"0000200406-26-000207"},{"market":"US","ticker":"JPM","company":"JPMORGAN CHASE & CO","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-07","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm","accessionNo":"0000019617-26-000424"},{"market":"US","ticker":"LLY","company":"ELI LILLY AND COMPANY","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-12-07","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm","accessionNo":"0000059478-26-000127"},{"market":"US","ticker":"TSLA","company":"Tesla, Inc.","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-12-07","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm","accessionNo":"0001628280-26-077532"},{"market":"US","ticker":"AMZN","company":"AMAZON.COM, INC.","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-12-04","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm","accessionNo":"0001104659-26-134848"},{"market":"US","ticker":"MRK","company":"Merck & Co., Inc.","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-12-04","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/310158/000031015826000257/mrk-20261201.htm","accessionNo":"0000310158-26-000257"},{"market":"US","ticker":"TSLA","company":"Tesla, Inc.","title":"8-K · Shareholder Vote Results","form":"8-K","category":"지배구조","date":"2026-12-04","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm","accessionNo":"0001628280-26-077324"},{"market":"US","ticker":"DIS","company":"WALT DISNEY CO/","title":"8-K · Director or Officer Changes, Other Events","form":"8-K","category":"지배구조","date":"2026-12-03","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/dis-20261203.htm","accessionNo":"0001744489-26-000073"},{"market":"US","ticker":"CRM","company":"Salesforce, Inc.","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-12-03","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm","accessionNo":"0001108524-26-000260"},{"market":"US","ticker":"CRM","company":"Salesforce, Inc.","title":"8-K · Results of Operations / Financial Condition","form":"8-K","category":"실적","date":"2026-12-02","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm","accessionNo":"0001108524-26-000258"},{"market":"US","ticker":"JNJ","company":"Johnson & Johnson","title":"8-K · Regulation FD Disclosure","form":"8-K","category":"주요공시","date":"2026-12-01","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm","accessionNo":"0000200406-26-000201"},{"market":"US","ticker":"WMT","company":"Walmart Inc.","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-11-30","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm","accessionNo":"0000104169-26-000174"},{"market":"US","ticker":"HON","company":"Honeywell International Inc","title":"8-K · Director or Officer Changes, Regulation FD Disclosure","form":"8-K","category":"지배구조","date":"2026-11-30","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/773840/000077384026000146/hon-20261130.htm","accessionNo":"0000773840-26-000146"},{"market":"US","ticker":"GOOGL","company":"Alphabet Inc.","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-11-24","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm","accessionNo":"0001193125-26-475973"},{"market":"US","ticker":"QCOM","company":"QUALCOMM INC/DE","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-24","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm","accessionNo":"0000804328-26-000138"},{"market":"US","ticker":"META","company":"Meta Platforms, Inc.","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-11-23","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm","accessionNo":"0001628280-26-075541"},{"market":"US","ticker":"KO","company":"COCA COLA CO","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-23","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm","accessionNo":"0001552781-26-000567"},{"market":"US","ticker":"DIS","company":"WALT DISNEY CO/","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-23","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1744489/000174448926000069/dis-20261123.htm","accessionNo":"0001744489-26-000069"},{"market":"US","ticker":"V","company":"VISA INC.","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-23","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1403161/000140316126000143/v-20261118.htm","accessionNo":"0001403161-26-000143"},{"market":"US","ticker":"NVDA","company":"NVIDIA CORP","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-23","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm","accessionNo":"0001045810-26-000090"},{"market":"US","ticker":"BAC","company":"BANK OF AMERICA CORP /DE/","title":"8-K · Articles / Bylaws Amendment","form":"8-K","category":"지배구조","date":"2026-11-20","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/bac-20261119.htm","accessionNo":"0000070858-26-000608"},{"market":"US","ticker":"ORCL","company":"Oracle Corporation","title":"8-K · Shareholder Vote Results","form":"8-K","category":"지배구조","date":"2026-11-20","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/orcl-20261118.htm","accessionNo":"0001193125-26-470351"},{"market":"US","ticker":"HD","company":"HOME DEPOT, INC.","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-11-20","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm","accessionNo":"0001628280-26-075287"},{"market":"US","ticker":"AMD","company":"ADVANCED MICRO DEVICES INC","title":"8-K · Articles / Bylaws Amendment","form":"8-K","category":"지배구조","date":"2026-11-20","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-20261118.htm","accessionNo":"0000002488-26-000218"},{"market":"US","ticker":"MS","company":"MORGAN STANLEY","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-11-20","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/895421/000089542126000358/ms-20261120.htm","accessionNo":"0000895421-26-000358"},{"market":"US","ticker":"IBM","company":"INTERNATIONAL BUSINESS MACHINES CORP","title":"8-K · Financial Statements and Exhibits","form":"8-K","category":"기타","date":"2026-11-19","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/51143/000110465926130189/tm2630132d1_8k.htm","accessionNo":"0001104659-26-130189"},{"market":"US","ticker":"NKE","company":"NIKE, Inc.","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-19","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/320187/000032018726000211/nke-20261113.htm","accessionNo":"0000320187-26-000211"},{"market":"US","ticker":"BRK-B","company":"BERKSHIRE HATHAWAY INC","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-11-19","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1067983/000119312526468549/d197844d8k.htm","accessionNo":"0001193125-26-468549"},{"market":"US","ticker":"WMT","company":"Walmart Inc.","title":"8-K · Results of Operations / Financial Condition","form":"8-K","category":"실적","date":"2026-11-19","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/wmt-20261119.htm","accessionNo":"0000104169-26-000168"},{"market":"US","ticker":"MRK","company":"Merck & Co., Inc.","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-18","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/310158/000031015826000255/mrk-20261116.htm","accessionNo":"0000310158-26-000255"},{"market":"US","ticker":"CSCO","company":"CISCO SYSTEMS, INC.","title":"10-Q · Quarterly Report","form":"10-Q","category":"실적","date":"2026-11-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/csco-20261024.htm","accessionNo":"0000858877-26-000185"},{"market":"US","ticker":"NVDA","company":"NVIDIA CORP","title":"8-K · Results of Operations / Financial Condition","form":"8-K","category":"실적","date":"2026-11-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm","accessionNo":"0001045810-26-000088"},{"market":"US","ticker":"MCD","company":"MCDONALDS CORP","title":"8-K · Other Events","form":"8-K","category":"주요공시","date":"2026-11-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/63908/000110465926129050/tm2630018d1_8k.htm","accessionNo":"0001104659-26-129050"},{"market":"US","ticker":"NKE","company":"NIKE, Inc.","title":"8-K · Regulation FD Disclosure","form":"8-K","category":"주요공시","date":"2026-11-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/320187/000032018726000207/nke-20261117.htm","accessionNo":"0000320187-26-000207"},{"market":"US","ticker":"JPM","company":"JPMORGAN CHASE & CO","title":"8-K · Director or Officer Changes","form":"8-K","category":"지배구조","date":"2026-11-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm","accessionNo":"0000019617-26-000407"},{"market":"US","ticker":"DIS","company":"WALT DISNEY CO/","title":"8-K · Regulation FD Disclosure","form":"8-K","category":"주요공시","date":"2026-11-17","source":"SEC EDGAR","url":"https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/dis-20261117.htm","accessionNo":"0001744489-26-000067"}]}</script>
 <!-- DISCLOSURES_DATA_END -->
+<!-- MACRO_FX_DATA_START -->
+<script id="macro-fx-data" type="application/json">{"meta":{"title":"환율·거시지표 데이터 (Frankfurter API · ECB · U.S. Treasury · 한국은행 ECOS)","generatedAt":"2026-12-22T15:16:29+09:00","generatedAtKst":"2026-12-22 15:16:29","baseDate":"2026-12-22","historyDays":30,"fxCount":6,"macroCount":6,"ecosEnabled":true,"ecosCount":6,"fxOrder":["usd_krw","jpy100_krw","eur_krw","cny_krw","gbp_krw","hkd_krw"],"sources":[{"id":"frankfurter","name":"Frankfurter API","nameEn":"Frankfurter API","url":"https://frankfurter.dev/","license":"무료 · API 키 없음 · 상업적 이용 가능 (ECB 일별 기준환율 기반)","licenseEn":"Free · no API key · commercial use allowed (ECB daily reference rates)"},{"id":"ecb","name":"유럽중앙은행(ECB) Data Portal","nameEn":"European Central Bank (ECB) Data Portal","url":"https://data.ecb.europa.eu/","license":"공개 통계 · 무료 · 출처 표시 조건 이용","licenseEn":"Public statistics · free · reuse with attribution"},{"id":"ust","name":"U.S. Department of the Treasury","nameEn":"U.S. Department of the Treasury","url":"https://home.treasury.gov/","license":"미국 정부 공공 데이터 (Public Domain)","licenseEn":"U.S. government public data (public domain)"},{"id":"ecos","name":"한국은행 ECOS","nameEn":"Bank of Korea ECOS","url":"https://ecos.bok.or.kr/","license":"한국은행이 직접 작성한 통계 · 출처 표시 조건 상업적 이용 가능","licenseEn":"Statistics compiled by the Bank of Korea · commercial use allowed with attribution"}],"endpoints":["https://api.frankfurter.dev/v2/rates?base={base}&quotes=KRW&from={YYYY-MM-DD}&to={YYYY-MM-DD}","https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.{DFR|MRR_FR}.LEV?lastNObservations=400&format=csvdata","https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={YYYY}","https://ecos.bok.or.kr/api/StatisticTableList/{ECOS_API_KEY}/json/kr/1/1000/","https://ecos.bok.or.kr/api/StatisticSearch/{ECOS_API_KEY}/json/kr/1/2000/{statCode}/{cycle}/{start}/{end}/{itemCode}"],"macroErrors":[],"ecosErrors":[],"ecosNote":"한국은행 ECOS Open API에서 수집한 한국은행이 직접 작성한 통계만 표시합니다(한국은행 기준금리 · 국고채 3년/10년 · CD 91일 · 소비자심리지수 · 기대인플레이션율). 한국은행 통계정보이용지침상 출처를 표시하면 상업적 이용이 가능하며, 타 기관 작성 통계(서울외국환중개 환율·한국거래소 지표 등)는 수집하지 않습니다. 환율은 Frankfurter API(ECB 기준환율)를 사용합니다.","ecosNoteEn":"Shows only statistics compiled by the Bank of Korea, collected via the Bank of Korea ECOS Open API (BOK Base Rate · KTB 3Y/10Y yields · CD 91D · Consumer Sentiment Index · Inflation Expectations). Under the BOK's statistics terms of use, commercial use is allowed with attribution; statistics compiled by other institutions (e.g. SMBS exchange rates, KRX indices) are not collected. Exchange rates come from the Frankfurter API (ECB reference rates).","note":"환율은 Frankfurter API v2(ECB 일별 기준환율)에서 API 키 없이 무료로 수집한 값입니다. ECB 정책금리(예치금리·기준금리)는 ECB Data Portal 공개 통계, 미국 국채 수익률은 U.S. Treasury Daily Treasury Par Yield Curve Rates(미국 정부 공공 데이터)입니다. 한국 지표는 한국은행 ECOS Open API에서 한국은행이 직접 작성한 통계(기준금리·시장금리·소비자심리지수·기대인플레이션율)만 수집했습니다. 변동률은 전일·7일 전·30일 전 기준환율 대비이며, 실제 은행·카드사 환전 고시와 차이가 있을 수 있습니다. 투자 참고용 자료이며 투자 권유가 아닙니다.","noteEn":"Exchange rates are collected from the Frankfurter API v2 (ECB daily reference rates), free with no API key. ECB policy rates come from the ECB Data Portal, and U.S. Treasury yields from the U.S. Treasury Daily Treasury Par Yield Curve Rates (U.S. government public data). Korean indicators come from the Bank of Korea ECOS Open API and include only statistics compiled by the Bank of Korea (base rate, market rates, consumer sentiment index, inflation expectations). Changes are measured against the previous day, 7 days ago and 30 days ago. Actual bank/card exchange rates may differ. For reference only; not investment advice."},"fxOrder":["usd_krw","jpy100_krw","eur_krw","cny_krw","gbp_krw","hkd_krw"],"fx":{"usd_krw":{"id":"usd_krw","pair":"USD/KRW","base":"USD","quote":"KRW","unit":1,"nameKo":"미국 달러","nameEn":"US Dollar","rate":1338.54,"date":"2026-12-22","prevDate":"2026-12-21","prev":1339.87,"chg1d":-0.1,"chg7d":0.41,"chg30d":0.07,"high30":1347.69,"highDate":"2026-12-17","low30":1316.68,"lowDate":"2026-12-07","history":[["2026-11-22",1337.63],["2026-11-23",1344.12],["2026-11-24",1343.65],["2026-11-25",1344.04],["2026-11-26",1344.08],["2026-11-27",1339.63],["2026-11-28",1337.95],["2026-11-29",1337.39],["2026-11-30",1332.42],["2026-12-01",1327.87],["2026-12-02",1327.07],["2026-12-03",1323.64],["2026-12-04",1320.71],["2026-12-05",1320.29],["2026-12-06",1320.15],["2026-12-07",1316.68],["2026-12-08",1317.0],["2026-12-09",1319.54],["2026-12-10",1320.98],["2026-12-11",1324.27],["2026-12-12",1324.76],["2026-12-13",1325.06],["2026-12-14",1324.26],["2026-12-15",1333.06],["2026-12-16",1346.64],["2026-12-17",1347.69],["2026-12-18",1345.23],["2026-12-19",1344.86],["2026-12-20",1344.71],["2026-12-21",1339.87],["2026-12-22",1338.54]]},"jpy100_krw":{"id":"jpy100_krw","pair":"JPY(100)/KRW","base":"JPY","quote":"KRW","unit":100,"nameKo":"일본 엔 (100엔당)","nameEn":"Japanese Yen (per 100)","rate":827.75,"date":"2026-12-22","prevDate":"2026-12-21","prev":828.57,"chg1d":-0.1,"chg7d":0.55,"chg30d":-1.49,"high30":845.03,"highDate":"2026-11-23","low30":819.08,"lowDate":"2026-12-07","history":[["2026-11-22",840.23],["2026-11-23",845.03],["2026-11-24",843.91],["2026-11-25",843.58],["2026-11-26",843.85],["2026-11-27",840.35],["2026-11-28",839.13],["2026-11-29",838.62],["2026-11-30",834.69],["2026-12-01",830.76],["2026-12-02",826.03],["2026-12-03",823.11],["2026-12-04",821.26],["2026-12-05",820.71],["2026-12-06",820.59],["2026-12-07",819.08],["2026-12-08",820.08],["2026-12-09",819.64],["2026-12-10",819.33],["2026-12-11",820.82],["2026-12-12",821.07],["2026-12-13",821.09],["2026-12-14",819.52],["2026-12-15",823.26],["2026-12-16",831.05],["2026-12-17",832.02],["2026-12-18",832.18],["2026-12-19",832.09],["2026-12-20",832.1],["2026-12-21",828.57],["2026-12-22",827.75]]},"eur_krw":{"id":"eur_krw","pair":"EUR/KRW","base":"EUR","quote":"KRW","unit":1,"nameKo":"유로","nameEn":"Euro","rate":1433.19,"date":"2026-12-22","prevDate":"2026-12-21","prev":1434.53,"chg1d":-0.09,"chg7d":0.01,"chg30d":-2.44,"high30":1475.24,"highDate":"2026-11-23","low30":1426.91,"lowDate":"2026-12-07","history":[["2026-11-22",1469.09],["2026-11-23",1475.24],["2026-11-24",1470.55],["2026-11-25",1471.62],["2026-11-26",1473.82],["2026-11-27",1468.9],["2026-11-28",1466.91],["2026-11-29",1466.01],["2026-11-30",1455.72],["2026-12-01",1447.77],["2026-12-02",1443.75],["2026-12-03",1434.76],["2026-12-04",1429.47],["2026-12-05",1428.55],["2026-12-06",1428.3],["2026-12-07",1426.91],["2026-12-08",1429.45],["2026-12-09",1433.77],["2026-12-10",1435.76],["2026-12-11",1432.63],["2026-12-12",1432.7],["2026-12-13",1432.04],["2026-12-14",1427.68],["2026-12-15",1433.02],["2026-12-16",1445.95],["2026-12-17",1441.95],["2026-12-18",1440.89],["2026-12-19",1440.45],["2026-12-20",1440.09],["2026-12-21",1434.53],["2026-12-22",1433.19]]},"cny_krw":{"id":"cny_krw","pair":"CNY/KRW","base":"CNY","quote":"KRW","unit":1,"nameKo":"중국 위안","nameEn":"Chinese Yuan","rate":199.82,"date":"2026-12-22","prevDate":"2026-12-21","prev":200.0,"chg1d":-0.09,"chg7d":0.29,"chg30d":-0.33,"high30":201.7,"highDate":"2026-11-26","low30":197.63,"lowDate":"2026-12-08","history":[["2026-11-22",200.49],["2026-11-23",201.59],["2026-11-24",201.67],["2026-11-25",201.59],["2026-11-26",201.7],["2026-11-27",201.25],["2026-11-28",201.05],["2026-11-29",201.0],["2026-11-30",200.34],["2026-12-01",199.62],["2026-12-02",199.36],["2026-12-03",198.86],["2026-12-04",198.31],["2026-12-05",198.22],["2026-12-06",198.11],["2026-12-07",197.66],["2026-12-08",197.63],["2026-12-09",197.91],["2026-12-10",198.02],["2026-12-11",198.39],["2026-12-12",198.44],["2026-12-13",198.57],["2026-12-14",198.27],["2026-12-15",199.25],["2026-12-16",200.98],["2026-12-17",200.99],["2026-12-18",200.75],["2026-12-19",200.7],["2026-12-20",200.71],["2026-12-21",200.0],["2026-12-22",199.82]]},"gbp_krw":{"id":"gbp_krw","pair":"GBP/KRW","base":"GBP","quote":"KRW","unit":1,"nameKo":"영국 파운드","nameEn":"British Pound","rate":1712.36,"date":"2026-12-22","prevDate":"2026-12-21","prev":1714.08,"chg1d":-0.1,"chg7d":-0.11,"chg30d":-2.41,"high30":1761.15,"highDate":"2026-11-26","low30":1710.26,"lowDate":"2026-12-07","history":[["2026-11-22",1754.66],["2026-11-23",1760.42],["2026-11-24",1757.85],["2026-11-25",1759.19],["2026-11-26",1761.15],["2026-11-27",1757.94],["2026-11-28",1756.09],["2026-11-29",1755.28],["2026-11-30",1743.13],["2026-12-01",1735.05],["2026-12-02",1731.14],["2026-12-03",1721.2],["2026-12-04",1714.79],["2026-12-05",1713.59],["2026-12-06",1713.41],["2026-12-07",1710.26],["2026-12-08",1712.16],["2026-12-09",1719.15],["2026-12-10",1721.48],["2026-12-11",1717.8],["2026-12-12",1717.65],["2026-12-13",1716.9],["2026-12-14",1710.91],["2026-12-15",1714.25],["2026-12-16",1725.91],["2026-12-17",1722.18],["2026-12-18",1721.72],["2026-12-19",1721.34],["2026-12-20",1721.13],["2026-12-21",1714.08],["2026-12-22",1712.36]]},"hkd_krw":{"id":"hkd_krw","pair":"HKD/KRW","base":"HKD","quote":"KRW","unit":1,"nameKo":"홍콩 달러","nameEn":"Hong Kong Dollar","rate":170.77,"date":"2026-12-22","prevDate":"2026-12-21","prev":170.93,"chg1d":-0.09,"chg7d":0.42,"chg30d":0.15,"high30":171.92,"highDate":"2026-12-17","low30":167.93,"lowDate":"2026-12-07","history":[["2026-11-22",170.51],["2026-11-23",171.34],["2026-11-24",171.24],["2026-11-25",171.32],["2026-11-26",171.38],["2026-11-27",170.91],["2026-11-28",170.72],["2026-11-29",170.66],["2026-11-30",170.05],["2026-12-01",169.38],["2026-12-02",169.23],["2026-12-03",168.85],["2026-12-04",168.48],["2026-12-05",168.43],["2026-12-06",168.41],["2026-12-07",167.93],["2026-12-08",168.02],["2026-12-09",168.41],["2026-12-10",168.59],["2026-12-11",168.98],["2026-12-12",169.05],["2026-12-13",169.09],["2026-12-14",168.98],["2026-12-15",170.06],["2026-12-16",171.79],["2026-12-17",171.92],["2026-12-18",171.59],["2026-12-19",171.54],["2026-12-20",171.52],["2026-12-21",170.93],["2026-12-22",170.77]]}},"macro":[{"id":"ecb_dfr","region":"EU","group":"policy","nameKo":"ECB 예치금리","nameEn":"ECB Deposit Rate","value":2.5,"unit":"%","date":"2026-12-22","lastChangeDate":"2026-09-16","prevValue":2.25,"chgBp":25.0},{"id":"ecb_mrr","region":"EU","group":"policy","nameKo":"ECB 기준금리","nameEn":"ECB Main Refi Rate","value":2.65,"unit":"%","date":"2026-12-22","lastChangeDate":"2026-09-16","prevValue":2.4,"chgBp":25.0},{"id":"ust_2y","region":"US","group":"bond","nameKo":"미국 국채 2년물","nameEn":"U.S. 2Y Treasury","value":4.86,"unit":"%","date":"2026-12-21","prevDate":"2026-12-18","prev":4.81,"chg":0.05,"chgBp":5.0,"chg1wBp":14.0,"chg1mBp":23.0},{"id":"ust_10y","region":"US","group":"bond","nameKo":"미국 국채 10년물","nameEn":"U.S. 10Y Treasury","value":5.02,"unit":"%","date":"2026-12-21","prevDate":"2026-12-18","prev":4.98,"chg":0.04,"chgBp":4.0,"chg1wBp":16.0,"chg1mBp":10.0},{"id":"ust_30y","region":"US","group":"bond","nameKo":"미국 국채 30년물","nameEn":"U.S. 30Y Treasury","value":5.41,"unit":"%","date":"2026-12-21","prevDate":"2026-12-18","prev":5.37,"chg":0.04,"chgBp":4.0,"chg1wBp":17.0,"chg1mBp":10.0},{"id":"ust_10y2y","region":"US","group":"spread","nameKo":"미 장단기 금리차","nameEn":"U.S. 10Y−2Y Spread","value":0.16,"unit":"%p","date":"2026-12-21","prevDate":"2026-12-18","prev":0.17,"chg":-0.01,"chgBp":-1.0}],"ecos":[{"id":"kr_base_rate","region":"KR","group":"policy","source":"한국은행 ECOS","statCode":"722Y001","itemCode":"0101000","cycle":"D","nameKo":"한국은행 기준금리","nameEn":"BOK Base Rate","value":3.25,"unit":"%","decimals":2,"date":"2026-12-19","lastChangeDate":"2026-11-26","prevValue":3.0,"chgBp":25.0},{"id":"kr_ktb3y","region":"KR","group":"bond","source":"한국은행 ECOS","statCode":"817Y002","itemCode":"010200000","cycle":"D","nameKo":"국고채 3년","nameEn":"KTB 3Y Yield","value":3.528,"unit":"%","decimals":2,"date":"2026-12-21","prevDate":"2026-12-18","prev":3.543,"chg":-0.015,"chgBp":-1.5,"chg1wBp":-3.0,"chg1mBp":-11.4},{"id":"kr_ktb10y","region":"KR","group":"bond","source":"한국은행 ECOS","statCode":"817Y002","itemCode":"010210000","cycle":"D","nameKo":"국고채 10년","nameEn":"KTB 10Y Yield","value":3.671,"unit":"%","decimals":2,"date":"2026-12-21","prevDate":"2026-12-18","prev":3.677,"chg":-0.006,"chgBp":-0.6,"chg1wBp":4.8,"chg1mBp":-18.6},{"id":"kr_cd91","region":"KR","group":"bond","source":"한국은행 ECOS","statCode":"817Y002","itemCode":"010502000","cycle":"D","nameKo":"CD 91일","nameEn":"CD 91D Rate","value":3.42,"unit":"%","decimals":2,"date":"2026-12-21","prevDate":"2026-12-18","prev":3.42,"chg":0.0,"chgBp":0.0,"chg1wBp":0.0,"chg1mBp":3.0},{"id":"kr_csi","region":"KR","group":"index","source":"한국은행 ECOS","statCode":"511Y002","itemCode":"FME","cycle":"M","nameKo":"소비자심리지수(CSI)","nameEn":"Consumer Sentiment (CSI)","value":103.1,"unit":"","decimals":1,"date":"2026-11","prevDate":"2026-10","prev":105.4,"chg":-2.3,"chgUnit":"p","chgYoY":-9.2},{"id":"kr_infl_exp","region":"KR","group":"inflation","source":"한국은행 ECOS","statCode":"511Y003","itemCode":"FMB","cycle":"M","nameKo":"기대인플레이션율(1년)","nameEn":"Inflation Exp. (1Y)","value":2.6,"unit":"%","decimals":1,"date":"2026-11","prevDate":"2026-10","prev":2.7,"chg":-0.1,"chgUnit":"%p","chgYoY":0.0}]}</script>
+<!-- MACRO_FX_DATA_END -->
 <script>
 (function(){
   "use strict";
@@ -559,10 +676,11 @@
     return m;
   }
   var STATIC_EN = {
-    tabKr: "🇰🇷 KR Stocks",
-    tabUs: '<span class="mkt-full">🇺🇸 US Stocks (SEC)</span><span class="mkt-short">🇺🇸 US Stocks</span>',
-    tabCrypto: "🪙 Crypto",
-    tabDisc: "📰 Disclosures",
+    tabKr: '<span class="mkt-full">🇰🇷 KR Stocks</span><span class="mkt-short">🇰🇷 KR</span>',
+    tabUs: '<span class="mkt-full">🇺🇸 US Stocks (SEC)</span><span class="mkt-short">🇺🇸 US</span>',
+    tabCrypto: '<span class="mkt-full">🪙 Crypto</span><span class="mkt-short">🪙 Coin</span>',
+    tabDisc: '<span class="mkt-full">📰 Disclosures</span><span class="mkt-short">📰 News</span>',
+    tabFx: '<span class="mkt-full">💱 FX & Macro</span><span class="mkt-short">💱 FX</span>',
     filterBtn: "Filter",
     unitStocks: " stocks",
     unitCoins: " coins",
@@ -592,7 +710,7 @@
     cSrc1: "· Collected via the free CoinMarketCap Basic API plan (15,000 credits/month); one request (1 credit) fetches the top 50 coins.",
     cSrc2: "· Overall score (0–100) is a percentile weighted average across non-stablecoin coins: medium-term momentum (30d change) 25% · short-term momentum (7d change) 20% · long-term trend (90d change) 15% · liquidity (24h volume ÷ market cap) 20% · size stability (log market cap) 20%.",
     cSrc3: "· Missing metrics are excluded and remaining weights renormalized; stablecoins are excluded from scoring because their USD peg distorts momentum metrics (score=null, grade=stable).",
-    cSrc4: "· Supply ratio = circulating supply ÷ max supply (total supply if no max). Values are shown in USD; KRW conversion is not included.",
+    cSrc4: "· Supply ratio = circulating supply ÷ max supply (total supply if no max). Values are shown in USD; the KRW reference amounts on cards and details are calculated from the Frankfurter API USD/KRW reference rate.",
     dMarketLabel: "Market",
     dCatLabel: "Category",
     unitFilings: " filings",
@@ -602,7 +720,28 @@
     dSrc1: "· Korean filings come from public disclosures on the FSS OpenDART (commercial use allowed): the latest 60 key filings over the past 30 days for the 110 quant stocks (including amendments; routine filings such as officer/shareholder ownership and share register closure are excluded).",
     dSrc2: "· U.S. filings are the latest 55 public 10-K, 10-Q and 8-K filings from U.S. SEC EDGAR (past 90 days), collected under SEC Fair Access. U.S. market prices are not included.",
     dSrc3: "· In Korean mode, U.S. filing titles are plain-Korean explanations of the 8-K/10-K/10-Q item names; the original title and contents can be checked from the View Filing link.",
-    dSrc4: "· Filing data is refreshed as of the collection time, and this is reference material organizing links to public filings."
+    dSrc4: "· Filing data is refreshed as of the collection time, and this is reference material organizing links to public filings.",
+    fxBannerB: "💱 FX & Macro",
+    fxBannerRest: " · Sources: Frankfurter API (ECB reference rates) · ECB · U.S. Treasury · Bank of Korea ECOS · Free/commercial use · For reference only",
+    fxRatesTitle: "Exchange Rates (vs KRW)",
+    fxCalcTitle: "Currency Converter",
+    fxMacroTitle: "Global Rates & Macro",
+    fxMacroEmpty: "Could not load macro indicators. Please try again later.",
+    fxDirToKrw: "FX → KRW",
+    fxDirFromKrw: "KRW → FX",
+    fxEcosB: "🏦 Addable with Bank of Korea ECOS",
+    fxEcosText: "Connecting a Bank of Korea ECOS OpenAPI key would add Korea's base rate, consumer price index (CPI), consumer sentiment index and KTB yields to this tab. ECOS API keys are issued after identity verification by the Bank of Korea and can be saved in the vault.",
+    fxEcosTitle: "🇰🇷 Bank of Korea ECOS",
+    fxEcosNoteB: "Data source: Bank of Korea ECOS Open API",
+    fxEcosNoteText: "Shows only statistics compiled by the Bank of Korea (BOK Base Rate · KTB 3Y/10Y yields · CD 91D · Consumer Sentiment Index · Inflation Expectations). Under the BOK's statistics terms of use, commercial use is allowed with attribution; statistics compiled by other institutions are not collected. Exchange rates come from the Frankfurter API (ECB reference rates).",
+    fxDiscB: "This app is a reference tool that organizes public exchange-rate and interest-rate data. It is not investment or trading advice.",
+    fxDiscText: "Exchange rates and market rates change daily, and the rate applied to actual currency exchange or transactions may differ due to bank/card spreads. Investment decisions and their outcomes are your own responsibility.",
+    fxSrcB: "Data sources: Frankfurter API (ECB reference rates) · European Central Bank (ECB) Data Portal · U.S. Department of the Treasury · Bank of Korea ECOS",
+    fxSrc1: "· Exchange rates are ECB daily reference rates retrieved via Frankfurter API v2, free and available for commercial use with no API key. They are daily fixings and may differ from actual bank exchange rates.",
+    fxSrc2: "· ECB policy rates (deposit facility rate and main refinancing rate) use public statistics from the ECB Data Portal (FM/D.U2.EUR.4F.KR).",
+    fxSrc3: "· U.S. Treasury yields use the U.S. Treasury 'Daily Treasury Par Yield Curve Rates' (U.S. government public data).",
+    fxSrc4: "· Changes are measured against the reference rate of the previous day, 7 days ago and 30 days ago; the 30-day trend uses the last 30 daily values.",
+    fxSrc5: "· Korean indicators come from the Bank of Korea ECOS Open API and include only statistics compiled by the Bank of Korea (base rate, market rates, consumer sentiment index, inflation expectations). Statistics compiled by other institutions (e.g. SMBS exchange rates, KRX indices) require separate commercial approval and are not collected; exchange rates come from the Frankfurter API."
   };
   var ATTR_EN = {
     marketSwitch: { "aria-label": "Market switch" },
@@ -623,7 +762,10 @@
     dQClear: { "aria-label": "Clear search" },
     dChips: { "aria-label": "Filing market filters" },
     dCatChips: { "aria-label": "Filing category filters" },
-    sheetClose: { "aria-label": "Close" }
+    sheetClose: { "aria-label": "Close" },
+    fxDir: { "aria-label": "Conversion direction" },
+    fxCur: { "aria-label": "Select currency" },
+    fxAmount: { "aria-label": "Enter amount" }
   };
   function applyStaticLang(){
     var els = document.querySelectorAll("[data-i18n]");
@@ -1520,11 +1662,12 @@
     var lf = s.latestFiling || {};
     var subBits = [s.name || s.ticker, sectorText(s.sector), lf.form, lf.end].filter(function(x){ return x; });
     var revLbl = s.periodKind === "ttm" ? loc("매출 TTM", "Revenue TTM") : (loc("매출 FY", "Revenue FY") + (s.fy || ""));
+    var krwRevCard = krwApproxUsd(s.revenue, true);
     return '<button class="row us-row" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(s.ticker + " " + (s.name || "")) + loc(" 상세 보기", " — view details") + '">' +
       '<div class="row-top">' +
         '<span class="rank' + (i < 3 ? " top" : "") + '">' + (i + 1) + '</span>' +
         '<div class="nm"><b>' + esc(s.ticker) + '</b><div class="sub">' + esc(subBits.join(" · ")) + '</div></div>' +
-        '<div class="px"><b>' + fmtUsd(s.revenue) + '</b><span class="lbl">' + esc(revLbl) + '</span></div>' +
+        '<div class="px"><b>' + fmtUsd(s.revenue) + '</b><span class="lbl">' + esc(revLbl) + '</span>' + (krwRevCard ? '<span class="krw-line">' + esc(krwRevCard) + '</span>' : '') + '</div>' +
       '</div>' +
       (met.length ? '<div class="metrics">' + met.join("") + '</div>' : '') + scHTML +
       '</button>';
@@ -1673,6 +1816,8 @@
     var weightNote = US_COMPONENTS.map(function(c){ return c.label + " " + Math.round(c.w * 100) + "%"; }).join(" · ");
 
     var lf = s.latestFiling || {}, af = s.annualFiling || {}, q = s.quarter || {};
+    var krwRev = krwApproxUsd(s.revenue, true);
+    var krwNet = krwApproxUsd(s.netIncome, true);
     var rows = [];
     function cell(k, v){ rows.push('<div><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'); }
     cell(loc("최근 공시 양식", "Latest Form"), esc(lf.form || "–"));
@@ -1681,8 +1826,10 @@
     cell(loc("회계연도", "Fiscal Year"), esc(lf.fy ? String(lf.fy) + (lf.fp ? " " + lf.fp : "") : (s.fy ? "FY" + s.fy : "–")));
     cell(loc("기준 기간", "Period Basis"), esc(periodBasisText(s.periodBasis) || "–"));
     cell(loc("매출액", "Revenue"), fmtUsd(s.revenue));
+    cell(loc("매출액 (원화 환산)", "Revenue (KRW ref)"), krwRev ? esc(krwRev.replace(/^≈\s*/, "")) : "–");
     cell(loc("영업이익", "Operating Income"), isNum(s.operatingIncome) ? fmtUsd(s.operatingIncome) : "–");
     cell(loc("순이익", "Net Income"), isNum(s.netIncome) ? fmtUsd(s.netIncome) : "–");
+    cell(loc("순이익 (원화 환산)", "Net Income (KRW ref)"), krwNet ? esc(krwNet.replace(/^≈\s*/, "")) : "–");
     cell(loc("자기자본", "Equity"), fmtUsd(s.equity));
     cell(loc("부채총계", "Total Liabilities"), fmtUsd(s.liabilities));
     cell(loc("부채비율", "Debt Ratio"), isNum(s.debtRatio) ? fmt(s.debtRatio, 1) + '<small>%</small>' : "–");
@@ -1703,6 +1850,7 @@
     if(isNum(s.equity) && s.equity <= 0) srcLines.push(loc("자기자본이 음수라 ROE·부채비율을 계산하지 않습니다.", "Negative equity; ROE and debt ratio not calculated."));
     if(s.equityEnd) srcLines.push(esc(loc("자기자본·부채 기준일: ", "Equity/liabilities as of: ") + s.equityEnd));
     (s.basisNotes || []).forEach(function(n){ srcLines.push("※ " + esc(basisNoteText(n))); });
+    if(usdKrwRate()) srcLines.push(esc(krwRefLine()));
 
     var links = [];
     if(s.filingUrl) links.push('<a href="' + esc(s.filingUrl) + '" target="_blank" rel="noopener">' + loc("최신 공시 원문", "Latest filing") + ' (' + esc(lf.form || "10-K/10-Q") + ' · ' + esc(lf.filed || "") + ')<span>SEC EDGAR ↗</span></a>');
@@ -1712,7 +1860,7 @@
     document.getElementById("sheetBody").innerHTML =
       '<div class="sheet-head"><div class="t">' + esc(sectorText(s.sector)) + ' · ' + esc(s.ticker) + ' · CIK ' + esc(s.cik) + '</div>' +
         '<h2 id="sheetTitle">' + esc(s.name || s.ticker) + '</h2>' +
-        '<div class="price-line"><b>' + fmtUsd(s.revenue) + '</b><span class="flat" style="font-size:13.5px">' + esc(periodBasisText(s.periodBasis) || "") + '</span></div></div>' +
+        '<div class="price-line"><b>' + fmtUsd(s.revenue) + '</b><span class="flat" style="font-size:13.5px">' + esc(periodBasisText(s.periodBasis) || "") + '</span>' + (krwRev ? '<span class="krw-ref">' + esc(krwRev) + '</span>' : '') + '</div></div>' +
       '<div class="ring-wrap"><div class="ring-col">' + ring + '</div>' +
         '<div class="txt"><b>' + (sc === null ? loc("미국주식 퀀트 점수 산출 불가", "US Stock Quant score unavailable") : loc("미국주식 퀀트 ", "US Stock Quant: ") + gradeShort(sc)) + '</b>' +
         '<p>' + (sc === null ? loc("비교할 재무 지표가 없어 점수를 내지 않았습니다.", "Score not calculated because comparable financials are missing.") : gradeLong(sc) + loc(" (비교 대상 " + US_ALL.length + "종목)", " (compared against " + US_ALL.length + " stocks)")) + '</p></div></div>' +
@@ -1908,11 +2056,12 @@
     if(isNum(s.rank)) subBits.push("CMC #" + s.rank);
     if(s.isStablecoin) subBits.push(loc("스테이블", "stable"));
     var cls = signClass(s.pctChange24h);
+    var krwCard = krwApproxUsd(s.priceUsd);
     return '<button class="row us-row c-row" data-symbol="' + esc(s.symbol) + '" aria-label="' + esc(s.symbol + " " + (s.name || "")) + loc(" 상세 보기", " — view details") + '">' +
       '<div class="row-top">' +
         '<span class="rank' + (i < 3 ? " top" : "") + '">' + (isNum(s.rank) ? s.rank : (i + 1)) + '</span>' +
         '<div class="nm"><b>' + esc(s.symbol) + '</b><div class="sub">' + esc(subBits.join(" · ")) + '</div></div>' +
-        '<div class="px"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="lbl">' + loc("24h 등락률", "24h change") + '</span><span class="chg ' + cls + '">' + signText(s.pctChange24h) + '</span></div>' +
+        '<div class="px"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="lbl">' + loc("24h 등락률", "24h change") + '</span><span class="chg ' + cls + '">' + signText(s.pctChange24h) + '</span>' + (krwCard ? '<span class="krw-line">' + esc(krwCard) + '</span>' : '') + '</div>' +
       '</div>' +
       (met.length ? '<div class="metrics">' + met.join("") + '</div>' : '') + scHTML +
       '</button>';
@@ -2049,9 +2198,12 @@
     var weightNote = COIN_COMPONENTS.map(function(c){ return c.label + " " + Math.round((c.w || 0) * 100) + "%"; }).join(" · ");
 
     var cls24 = signClass(s.pctChange24h);
+    var krwPrice = krwApproxUsd(s.priceUsd);
+    var krwMcap = krwApproxUsd(s.marketCapUsd, true);
     var rows = [];
     function cell(k, v){ rows.push('<div><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'); }
     cell(loc("현재가 (USD)", "Price (USD)"), fmtCoinPrice(s.priceUsd));
+    cell(loc("현재가 (원화 환산)", "Price (KRW ref)"), krwPrice ? esc(krwPrice.replace(/^≈\s*/, "")) : "–");
     cell(loc("24h 등락률", "24h Change"), '<span class="' + cls24 + '">' + signText(s.pctChange24h) + '</span>');
     cell(loc("1h 등락률", "1h Change"), '<span class="' + signClass(s.pctChange1h) + '">' + signText(s.pctChange1h) + '</span>');
     cell(loc("7d 등락률", "7d Change"), '<span class="' + signClass(s.pctChange7d) + '">' + signText(s.pctChange7d) + '</span>');
@@ -2059,6 +2211,7 @@
     cell(loc("60d 등락률", "60d Change"), '<span class="' + signClass(s.pctChange60d) + '">' + signText(s.pctChange60d) + '</span>');
     cell(loc("90d 등락률", "90d Change"), '<span class="' + signClass(s.pctChange90d) + '">' + signText(s.pctChange90d) + '</span>');
     cell(loc("시가총액", "Market Cap"), fmtCompactUsd(s.marketCapUsd));
+    cell(loc("시가총액 (원화 환산)", "Market Cap (KRW ref)"), krwMcap ? esc(krwMcap.replace(/^≈\s*/, "")) : "–");
     cell(loc("24h 거래대금", "24h Volume"), fmtCompactUsd(s.volume24hUsd));
     cell(loc("거래회전율", "Turnover"), isNum(s.volumeToMcapPct) ? fmt(s.volumeToMcapPct, 2) + '<small>%</small>' : "–");
     cell(loc("CMC 시가총액 순위", "CMC Market Cap Rank"), isNum(s.rank) ? (LANG === "en" ? String(s.rank) : String(s.rank) + '<small>위</small>') : "–");
@@ -2080,14 +2233,14 @@
     document.getElementById("sheetBody").innerHTML =
       '<div class="sheet-head"><div class="t">CMC #' + esc(String(s.rank)) + ' · ' + esc(s.symbol) + (s.isStablecoin ? loc(' · 스테이블코인', ' · Stablecoin') : '') + '</div>' +
         '<h2 id="sheetTitle">' + esc(s.name || s.symbol) + '</h2>' +
-        '<div class="price-line"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="' + cls24 + '">' + signText(s.pctChange24h) + ' (24h)</span></div></div>' +
+        '<div class="price-line"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="' + cls24 + '">' + signText(s.pctChange24h) + ' (24h)</span>' + (krwPrice ? '<span class="krw-ref">' + esc(krwPrice) + '</span>' : '') + '</div></div>' +
       '<div class="ring-wrap"><div class="ring-col">' + ring + '</div>' +
         '<div class="txt"><b>' + titleTxt + '</b><p>' + descTxt + '</p></div></div>' +
       '<div class="sec"><h3>' + loc("점수 근거", "Score Breakdown") + '</h3>' + compHtml +
         '<div class="note">' + loc("가중치: ", "Weights: ") + weightNote + loc(". 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다. 스테이블코인은 점수에서 제외합니다.", ". Missing metrics are excluded and remaining weights are renormalized. Stablecoins are not scored.") + '</div></div>' +
       '<div class="sec"><h3>' + loc("주요 지표 (CoinMarketCap USD)", "Key Metrics (CoinMarketCap USD)") + '</h3><div class="grid">' + rows.join("") + '</div>' +
         '<div class="src">' + loc("지표 기준: CoinMarketCap v1 listings/latest · 데이터 기준 " + esc(COIN_META.dataAsOfKst || "–") + " KST · 유통비율 = 유통량 ÷ 최대공급량(없으면 총공급량)",
-          "Source: CoinMarketCap v1 listings/latest · Data as of " + esc(COIN_META.dataAsOfKst || "–") + " KST · Supply ratio = circulating ÷ max supply (or total supply if no max)") + '</div></div>' +
+          "Source: CoinMarketCap v1 listings/latest · Data as of " + esc(COIN_META.dataAsOfKst || "–") + " KST · Supply ratio = circulating ÷ max supply (or total supply if no max)") + (usdKrwRate() ? "<br>" + esc(krwRefLine()) : "") + '</div></div>' +
       '<div class="sec"><h3>' + loc("CoinMarketCap 원문", "CoinMarketCap Details") + '</h3><div class="c-links"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + loc("CoinMarketCap에서 " + esc(s.name || s.symbol) + " (" + esc(s.symbol) + ") 보기", "View " + esc(s.name || s.symbol) + " (" + esc(s.symbol) + ") on CoinMarketCap") + '<span>CoinMarketCap ↗</span></a></div>' +
         '<div class="src">' + loc("※ 위 링크는 coinmarketcap.com 으로 연결됩니다.", "※ Link opens coinmarketcap.com.") + '</div></div>' +
       '<div class="sec"><div class="note" style="border:1px solid var(--line)">' + loc("이 화면은 CoinMarketCap 공개 시세·공급량 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.",
@@ -2390,15 +2543,349 @@
       if(!silent) toast(loc("외부 공시 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external filings JSON; using built-in data"));
     });
   }
+  /* ───────────────────────── 환율·거시지표 (Frankfurter · ECB · U.S. Treasury) ───────────────────────── */
+  var FX_DATA = { meta: {}, fxOrder: [], fx: {}, macro: [] };
+  try{
+    var fxDataEl = document.getElementById("macro-fx-data");
+    if(fxDataEl && fxDataEl.textContent.trim()) FX_DATA = JSON.parse(fxDataEl.textContent);
+  }catch(e){ FX_DATA = { meta: {}, fxOrder: [], fx: {}, macro: [] }; }
+  var FX_META = FX_DATA.meta || {};
+  var FX_PAIRS = FX_DATA.fx || {};
+  var FX_ORDER = (FX_DATA.fxOrder && FX_DATA.fxOrder.length) ? FX_DATA.fxOrder : Object.keys(FX_PAIRS);
+  var FX_MACRO = (FX_DATA.macro || []).slice();
+  var FX_ECOS = (FX_DATA.ecos || []).slice();
+  var FX_SOURCE_MODE = "내장 데이터";
+  var FX_CURRENCIES = [
+    { code: "USD", key: "usd_krw",    symbol: "$",   decimals: 2 },
+    { code: "JPY", key: "jpy100_krw", symbol: "¥",   decimals: 0 },
+    { code: "EUR", key: "eur_krw",    symbol: "€",   decimals: 2 },
+    { code: "CNY", key: "cny_krw",    symbol: "CN¥", decimals: 2 },
+    { code: "GBP", key: "gbp_krw",    symbol: "£",   decimals: 2 },
+    { code: "HKD", key: "hkd_krw",    symbol: "HK$", decimals: 2 }
+  ];
+  var fxCalcState = { dir: "toKrw", cur: "USD", amount: "100" };
+
+  function usdKrwRate(){
+    var p = FX_PAIRS.usd_krw;
+    return (p && isNum(p.rate) && p.rate > 0) ? p.rate : null;
+  }
+  function fxRatePerUnit(cur){
+    var p = FX_PAIRS[cur.key];
+    if(!p || !isNum(p.rate)) return null;
+    var unit = (isNum(p.unit) && p.unit > 0) ? p.unit : 1;
+    return p.rate / unit;
+  }
+  function fxMoney(v, d){
+    if(!isNum(v)) return "–";
+    var t = fmt(v, d === undefined ? 2 : d);
+    return LANG === "en" ? "₩" + t : t + "원";
+  }
+  function krwApproxUsd(usd, compact){
+    var rate = usdKrwRate();
+    if(!isNum(usd) || !rate) return "";
+    var krw = usd * rate;
+    if(compact || Math.abs(krw) >= 1e8){
+      return "≈ " + capText(krw / 1e8);
+    }
+    var a = Math.abs(krw);
+    var d = a >= 100 ? 0 : (a >= 1 ? 2 : (a >= 0.01 ? 4 : 6));
+    var s = fmt(krw, d);
+    return LANG === "en" ? ("≈ ₩" + s) : ("≈ " + s + "원");
+  }
+  function krwRefLine(){
+    var rate = usdKrwRate();
+    if(!rate) return "";
+    var d = (FX_PAIRS.usd_krw || {}).date || "–";
+    return loc("원화 환산 참고가: USD/KRW " + fmt(rate, 2) + " (" + d + ", Frankfurter API)",
+      "KRW reference: USD/KRW " + fmt(rate, 2) + " (" + d + ", Frankfurter API)");
+  }
+  function fxCurObj(code){
+    for(var i = 0; i < FX_CURRENCIES.length; i++) if(FX_CURRENCIES[i].code === code) return FX_CURRENCIES[i];
+    return FX_CURRENCIES[0];
+  }
+  function fxPairLabel(p){
+    return LANG === "en" ? (p.nameEn || p.nameKo || "") : (p.nameKo || p.nameEn || "");
+  }
+  function fxChgSpan(v){
+    if(!isNum(v)) return '<b class="flat">–</b>';
+    return '<b class="' + signClass(v) + '">' + signText(v, 2) + '</b>';
+  }
+  function sparkSVG(hist, cls){
+    if(!hist || hist.length < 2) return "";
+    var vals = [];
+    for(var i = 0; i < hist.length; i++){ if(isNum(hist[i][1])) vals.push(hist[i]); }
+    if(vals.length < 2) return "";
+    var min = vals[0][1], max = vals[0][1];
+    for(var j = 1; j < vals.length; j++){ if(vals[j][1] < min) min = vals[j][1]; if(vals[j][1] > max) max = vals[j][1]; }
+    var span = (max - min) || 1;
+    var W = 200, H = 44, pad = 3;
+    var pts = [];
+    for(var k = 0; k < vals.length; k++){
+      var x = pad + (W - pad * 2) * (k / (vals.length - 1));
+      var y = H - pad - (H - pad * 2) * ((vals[k][1] - min) / span);
+      pts.push([x, y]);
+    }
+    var line = "";
+    for(var m = 0; m < pts.length; m++){
+      line += (m ? "L" : "M") + pts[m][0].toFixed(1) + " " + pts[m][1].toFixed(1) + (m < pts.length - 1 ? " " : "");
+    }
+    var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + " " + H + " L" + pts[0][0].toFixed(1) + " " + H + " Z";
+    var last = pts[pts.length - 1];
+    return '<svg class="spark ' + cls + '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path class="area" d="' + area + '"/>' +
+      '<path class="line" d="' + line + '"/>' +
+      '<circle class="dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.4"/>' +
+      '</svg>';
+  }
+  function fxCardHTML(id){
+    var p = FX_PAIRS[id];
+    if(!p) return "";
+    var d = p.rate >= 100 ? 2 : 4;
+    var valHtml = LANG === "en" ? ("₩" + fmt(p.rate, d)) : (fmt(p.rate, d) + '<small>원</small>');
+    var cls30 = signClass(p.chg30d);
+    return '<div class="fx-card" data-fx="' + esc(id) + '">' +
+      '<div class="fx-card-top">' +
+        '<div><div class="fx-pair">' + esc(p.pair || (p.base + "/" + p.quote)) + '</div><div class="fx-name">' + esc(fxPairLabel(p)) + '</div></div>' +
+        '<div><div class="fx-val">' + valHtml + '</div><div class="fx-date">' + esc(p.date || "–") + '</div></div>' +
+      '</div>' +
+      '<div class="fx-chips">' +
+        '<span class="fx-chip">' + loc("전일", "1D") + ' ' + fxChgSpan(p.chg1d) + '</span>' +
+        '<span class="fx-chip">' + loc("7일", "7D") + ' ' + fxChgSpan(p.chg7d) + '</span>' +
+        '<span class="fx-chip">' + loc("30일", "30D") + ' ' + fxChgSpan(p.chg30d) + '</span>' +
+      '</div>' +
+      '<div class="fx-spark">' + sparkSVG(p.history, cls30) + '</div>' +
+      '<div class="fx-range">' +
+        '<span>' + loc("30일 최고 ", "30D high ") + esc(fmt(p.high30, d)) + '</span>' +
+        '<span>' + loc("30일 최저 ", "30D low ") + esc(fmt(p.low30, d)) + '</span>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderFxCards(){
+    var host = document.getElementById("fxGrid");
+    if(!host) return;
+    var html = "";
+    for(var i = 0; i < FX_ORDER.length; i++) html += fxCardHTML(FX_ORDER[i]);
+    host.innerHTML = html;
+    var asof = document.getElementById("fxAsOf");
+    if(asof) asof.textContent = loc("기준 " + (FX_META.baseDate || "–") + " · Frankfurter API", "As of " + (FX_META.baseDate || "–") + " · Frankfurter API");
+  }
+  function fmtFxForeign(cur, v){
+    if(!isNum(v)) return "–";
+    var a = Math.abs(v);
+    var d = cur.decimals;
+    if(a > 0 && a < 0.01) d = 6;
+    else if(a < 1) d = Math.max(d, 4);
+    return cur.symbol + fmt(v, d);
+  }
+  function renderFxCalcOptions(){
+    var sel = document.getElementById("fxCur");
+    if(!sel) return;
+    var html = "";
+    for(var i = 0; i < FX_CURRENCIES.length; i++){
+      var c = FX_CURRENCIES[i];
+      var p = FX_PAIRS[c.key];
+      var nm = p ? fxPairLabel(p) : c.code;
+      html += '<option value="' + c.code + '">' + esc(c.code + " · " + nm) + '</option>';
+    }
+    sel.innerHTML = html;
+    sel.value = fxCalcState.cur;
+  }
+  function renderFxCalc(){
+    var dirEl = document.getElementById("fxDir");
+    if(dirEl){
+      Array.prototype.forEach.call(dirEl.querySelectorAll("button"), function(b){
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-dir") === fxCalcState.dir));
+      });
+    }
+    var cur = fxCurObj(fxCalcState.cur);
+    var per = fxRatePerUnit(cur);
+    var pair = FX_PAIRS[cur.key];
+    var toKrw = fxCalcState.dir === "toKrw";
+    var raw = String(fxCalcState.amount == null ? "" : fxCalcState.amount).replace(/,/g, "").trim();
+    var amt = parseFloat(raw);
+    var kEl = document.getElementById("fxResultK");
+    var vEl = document.getElementById("fxResultV");
+    var nEl = document.getElementById("fxCalcNote");
+    var rEl = document.getElementById("fxCalcRate");
+    if(rEl) rEl.textContent = (pair && isNum(per))
+      ? ("1 " + cur.code + " = " + fxMoney(per, per >= 100 ? 2 : 4) + " · " + (pair.date || "–"))
+      : "";
+    var dec = (raw.split(".")[1] || "").length;
+    var amtTxt = isNum(amt) ? (toKrw ? (fmt(amt, Math.min(dec, 4)) + " " + cur.code) : (LANG === "en" ? ("₩" + fmt(amt, Math.min(dec, 4))) : (fmt(amt, Math.min(dec, 4)) + "원"))) : "";
+    if(kEl) kEl.textContent = isNum(amt) ? (amtTxt + " =") : loc("금액을 입력하세요", "Enter an amount");
+    if(vEl) vEl.textContent = (isNum(amt) && isNum(per)) ? (toKrw ? fxMoney(amt * per, Math.abs(amt * per) >= 100 ? 0 : 2) : fmtFxForeign(cur, amt / per)) : "–";
+    if(nEl){
+      if(!isNum(per)){
+        nEl.textContent = loc("환율 데이터가 없어 계산할 수 없습니다.", "Exchange-rate data is unavailable.");
+      } else if(!isNum(amt)){
+        nEl.textContent = loc("숫자만 입력하세요. (예: 100, 1500.5)", "Numbers only (e.g. 100, 1500.5)");
+      } else {
+        var unitNote = (pair.unit && pair.unit > 1) ? loc(", " + pair.unit + "단위 기준", ", per " + pair.unit + " units") : "";
+        nEl.textContent = loc("적용 환율: 1 " + cur.code + " = " + fxMoney(per, per >= 100 ? 2 : 4) + " (" + (pair.date || "–") + ", Frankfurter API" + unitNote + ")",
+          "Rate applied: 1 " + cur.code + " = " + fxMoney(per, per >= 100 ? 2 : 4) + " (" + (pair.date || "–") + ", Frankfurter API" + unitNote + ")");
+      }
+    }
+  }
+  function fxSigned(v, d, suffix){
+    if(!isNum(v)) return "–";
+    return (v > 0 ? "+" : "") + fmt(v, d) + (suffix || "");
+  }
+  function fxMacroCardHTML(m){
+    var d = (m.decimals != null) ? m.decimals : 2;
+    var unitTxt = m.unit ? ('<small>' + esc(m.unit) + '</small>') : '';
+    var val = fmt(m.value, d) + unitTxt;
+    var sub = "";
+    if(m.group === "policy"){
+      var bits = [];
+      if(m.lastChangeDate) bits.push(loc("변경 ", "Changed ") + m.lastChangeDate);
+      if(isNum(m.chgBp)) bits.push('<b class="' + signClass(m.chgBp) + '">' + fxSigned(m.chgBp, 1, "bp") + '</b>');
+      sub = bits.length ? bits.join(" · ") : (loc("기준일 ", "As of ") + esc(m.date || "–"));
+    } else if(m.cycle === "M"){
+      var cUnit = m.chgUnit || "p";
+      sub = loc("전월 대비 ", "MoM ") + '<b class="' + signClass(m.chg) + '">' + fxSigned(m.chg, 1, cUnit) + '</b>' + (m.date ? " · " + esc(m.date) : "");
+    } else if(isNum(m.chgBp)){
+      var md = m.date ? m.date.slice(5) : "";
+      sub = loc("전일 ", "1D ") + '<b class="' + signClass(m.chgBp) + '">' + fxSigned(m.chgBp, 1, "bp") + '</b>' + (md ? " · " + esc(md) : "");
+    } else {
+      sub = loc("기준일 ", "As of ") + esc(m.date || "–");
+    }
+    return '<div class="fx-mcard" data-macro="' + esc(m.id) + '">' +
+      '<div class="k">' + esc(loc(m.nameKo, m.nameEn)) + '</div>' +
+      '<div class="v">' + val + '</div>' +
+      '<div class="sub">' + sub + '</div>' +
+    '</div>';
+  }
+  function renderFxMacro(){
+    var host = document.getElementById("fxMacroGrid");
+    var empty = document.getElementById("fxMacroEmpty");
+    var asof = document.getElementById("fxMacroAsOf");
+    if(!host) return;
+    if(!FX_MACRO.length){
+      host.innerHTML = "";
+      if(empty) empty.hidden = false;
+      if(asof) asof.textContent = "";
+      return;
+    }
+    if(empty) empty.hidden = true;
+    var html = "";
+    for(var i = 0; i < FX_MACRO.length; i++) html += fxMacroCardHTML(FX_MACRO[i]);
+    host.innerHTML = html;
+    var dUs = "", dEu = "";
+    for(var j = 0; j < FX_MACRO.length; j++){
+      var m = FX_MACRO[j];
+      if(!m.date) continue;
+      if(m.region === "US") dUs = m.date;
+      if(m.region === "EU") dEu = m.date;
+    }
+    var bits = [];
+    if(dUs) bits.push(loc("미 국채 ", "UST ") + dUs);
+    if(dEu) bits.push("ECB " + dEu);
+    if(asof) asof.textContent = bits.join(" · ");
+  }
+  function renderFxEcos(){
+    var sec = document.getElementById("fxEcosSection");
+    var fb = document.getElementById("fxEcosFallback");
+    var host = document.getElementById("fxEcosGrid");
+    var asof = document.getElementById("fxEcosAsOf");
+    if(!sec || !host) return;
+    if(!FX_ECOS.length){
+      sec.hidden = true;
+      if(fb) fb.hidden = false;
+      return;
+    }
+    sec.hidden = false;
+    if(fb) fb.hidden = true;
+    var html = "";
+    var daily = "", monthly = "";
+    for(var i = 0; i < FX_ECOS.length; i++){
+      var m = FX_ECOS[i];
+      html += fxMacroCardHTML(m);
+      if(m.date){
+        if(m.cycle === "M"){ if(m.date > monthly) monthly = m.date; }
+        else if(m.date > daily) daily = m.date;
+      }
+    }
+    host.innerHTML = html;
+    if(asof){
+      var bits = [];
+      if(daily) bits.push(loc("일별 ", "Daily ") + daily);
+      if(monthly) bits.push(loc("월별 ", "Monthly ") + monthly);
+      asof.textContent = bits.join(" · ");
+    }
+  }
+  function paintFxMeta(){
+    if(mode === "fx"){
+      var el = document.getElementById("asof");
+      var rateCnt = FX_MACRO.length + FX_ECOS.length;
+      if(el) el.textContent = loc("기준 " + (FX_META.baseDate || "–") + " · 환율 " + FX_ORDER.length + " · 금리 " + rateCnt,
+        "As of " + (FX_META.baseDate || "–") + " · " + FX_ORDER.length + " FX · " + rateCnt + " rates");
+    }
+  }
+  function paintFxDataLine(){
+    var el = document.getElementById("fxDataLine");
+    if(!el) return;
+    var rateCnt = FX_MACRO.length + FX_ECOS.length;
+    var srcTxt = loc("출처: Frankfurter API · ECB · U.S. Treasury", "Source: Frankfurter API · ECB · U.S. Treasury") + (FX_ECOS.length ? loc(" · 한국은행 ECOS", " · Bank of Korea ECOS") : "");
+    var rateTxt = FX_ECOS.length
+      ? loc("환율 " + FX_ORDER.length + "개 통화 · 글로벌 " + FX_MACRO.length + " · 한국은행 " + FX_ECOS.length, esc(String(FX_ORDER.length)) + " currencies · " + esc(String(FX_MACRO.length)) + " global · " + esc(String(FX_ECOS.length)) + " BOK")
+      : loc("환율 " + FX_ORDER.length + "개 통화 · 금리 " + rateCnt + "개", esc(String(FX_ORDER.length)) + " currencies · " + esc(String(rateCnt)) + " rates");
+    el.innerHTML =
+      '<span class="pill">' + loc("기준일 ", "Data as of ") + esc(FX_META.baseDate || "–") + '</span>' +
+      '<span class="pill">' + loc("갱신 ", "Updated ") + esc(FX_META.generatedAtKst || "–") + ' KST</span>' +
+      '<span class="pill">' + rateTxt + '</span>' +
+      '<span class="pill">' + srcTxt + '</span>' +
+      '<span class="pill">' + esc(sourceModeText(FX_SOURCE_MODE)) + '</span>' +
+      '<button class="pill" id="fxRefreshBtn" style="font-weight:800;color:var(--accent)">' + loc("↻ 새로고침", "↻ Refresh") + '</button>';
+    var rb = document.getElementById("fxRefreshBtn");
+    if(rb) rb.addEventListener("click", function(){ tryExternalFx(false); });
+  }
+  function renderFxAll(){
+    renderFxCards();
+    renderFxCalcOptions();
+    renderFxCalc();
+    renderFxMacro();
+    renderFxEcos();
+    paintFxDataLine();
+    paintFxMeta();
+  }
+  function mergeExternalFx(json){
+    if(!json || !json.fx) return false;
+    FX_DATA = json; FX_META = json.meta || {};
+    FX_PAIRS = json.fx || {};
+    FX_ORDER = (json.fxOrder && json.fxOrder.length) ? json.fxOrder : Object.keys(FX_PAIRS);
+    FX_MACRO = (json.macro || []).slice();
+    FX_ECOS = (json.ecos || []).slice();
+    return true;
+  }
+  function tryExternalFx(silent){
+    if(!window.fetch || location.protocol === "file:") return;
+    fetch("macro_fx_data.json", { cache: "no-store" }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(json){
+      var embedded = FX_META.generatedAtKst || "";
+      var ext = (json.meta || {}).generatedAtKst || "";
+      if(ext && ext !== embedded && mergeExternalFx(json)){
+        FX_SOURCE_MODE = "외부 JSON 연동";
+        renderFxAll();
+        toast(loc("환율·거시 최신 데이터로 갱신했습니다 (" + ext + ")", "Updated to latest FX/macro data (" + ext + ")"));
+      } else if(!silent){
+        toast(loc("이미 최신 환율·거시 데이터입니다", "FX/macro data is already up to date"));
+      }
+    }).catch(function(){
+      if(!silent) toast(loc("외부 환율·거시 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external FX/macro JSON; using built-in data"));
+    });
+  }
   function setMode(m){
-    mode = (m === "us") ? "us" : (m === "crypto" ? "crypto" : (m === "disc" ? "disc" : "kr"));
-    var isUs = mode === "us", isCoin = mode === "crypto", isDisc = mode === "disc";
-    document.getElementById("krControls").hidden = isUs || isCoin || isDisc;
-    document.getElementById("krView").hidden = isUs || isCoin || isDisc;
+    mode = (m === "us") ? "us" : (m === "crypto" ? "crypto" : (m === "disc" ? "disc" : (m === "fx" ? "fx" : "kr")));
+    var isUs = mode === "us", isCoin = mode === "crypto", isDisc = mode === "disc", isFx = mode === "fx";
+    document.getElementById("krControls").hidden = isUs || isCoin || isDisc || isFx;
+    document.getElementById("krView").hidden = isUs || isCoin || isDisc || isFx;
     document.getElementById("usView").hidden = !isUs;
     document.getElementById("cryptoView").hidden = !isCoin;
     document.getElementById("discView").hidden = !isDisc;
-    document.getElementById("brandTitle").textContent = isUs ? loc("미국주식 퀀트", "US Stock Quant") : (isCoin ? loc("코인 퀀트", "Crypto Quant") : (isDisc ? loc("공식 공시", "Official Filings") : loc("국내주식 퀀트", "KR Stock Quant")));
+    document.getElementById("fxView").hidden = !isFx;
+    document.getElementById("brandTitle").textContent = isUs ? loc("미국주식 퀀트", "US Stock Quant") : (isCoin ? loc("코인 퀀트", "Crypto Quant") : (isDisc ? loc("공식 공시", "Official Filings") : (isFx ? loc("환율·거시지표", "FX & Macro") : loc("국내주식 퀀트", "KR Stock Quant"))));
     Array.prototype.forEach.call(document.querySelectorAll("#marketSwitch .mkt-tab"), function(b){
       b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === mode));
     });
@@ -2407,6 +2894,7 @@
     if(isUs){ paintUsMeta(); renderUsAll(); }
     else if(isCoin){ paintCoinMeta(); renderCoinAll(); }
     else if(isDisc){ renderDiscAll(); }
+    else if(isFx){ renderFxAll(); }
     else { paintMeta(); renderAll(); }
     window.scrollTo(0, 0);
   }
@@ -2423,10 +2911,10 @@
   function applyDynLabels(){
     [COMPS, PRESETS, SORTS, US_COMPONENTS, US_PRESETS, US_SORTS, COIN_COMPONENTS, COIN_PRESETS, COIN_SORTS].forEach(localizeArr);
   }
-  var EN_DESC = "A quant screener built from real price and financial metrics for 110 KOSPI/KOSDAQ stocks, SEC EDGAR financial and earnings metrics for 45 US large caps, price and momentum metrics for the top 50 coins by market cap, and the latest official filings from OpenDART and SEC EDGAR.";
+  var EN_DESC = "A quant screener built from real price and financial metrics for 110 KOSPI/KOSDAQ stocks, SEC EDGAR financial and earnings metrics for 45 US large caps, price and momentum metrics for the top 50 coins by market cap, the latest official filings from OpenDART and SEC EDGAR, and FX rates and macro indicators from Frankfurter API, the ECB and the U.S. Treasury.";
   function applyLang(){
     document.documentElement.lang = isEn() ? "en" : "ko";
-    document.title = loc("국내주식·미국주식·코인·공시 퀀트 스크리너", "KR & US Stock + Crypto + Filings Quant Screener");
+    document.title = loc("국내주식·미국주식·코인·공시·환율 퀀트 스크리너", "KR & US Stocks + Crypto + Filings + FX Macro Screener");
     var md = document.querySelector('meta[name="description"]');
     if(md){
       if(md.__koDesc == null) md.__koDesc = md.getAttribute("content") || "";
@@ -2435,7 +2923,7 @@
     applyStaticLang();
     applyDynLabels();
     var bt = document.getElementById("brandTitle");
-    if(bt) bt.textContent = mode === "us" ? loc("미국주식 퀀트", "US Stock Quant") : (mode === "crypto" ? loc("코인 퀀트", "Crypto Quant") : (mode === "disc" ? loc("공식 공시", "Official Filings") : loc("국내주식 퀀트", "KR Stock Quant")));
+    if(bt) bt.textContent = mode === "us" ? loc("미국주식 퀀트", "US Stock Quant") : (mode === "crypto" ? loc("코인 퀀트", "Crypto Quant") : (mode === "disc" ? loc("공식 공시", "Official Filings") : (mode === "fx" ? loc("환율·거시지표", "FX & Macro") : loc("국내주식 퀀트", "KR Stock Quant"))));
     var btns = document.querySelectorAll("#langSwitch button");
     Array.prototype.forEach.call(btns, function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === LANG));
@@ -2450,6 +2938,7 @@
     if(mode === "us"){ paintUsMeta(); renderUsAll(); }
     else if(mode === "crypto"){ paintCoinMeta(); renderCoinAll(); }
     else if(mode === "disc"){ renderDiscAll(); }
+    else if(mode === "fx"){ renderFxAll(); }
     else { paintMeta(); renderAll(); }
   }
   function setLang(l){
@@ -2568,6 +3057,32 @@
     renderDiscAll();
     tryExternalDisc(true);
 
+    /* 환율·거시지표(Frankfurter · ECB · U.S. Treasury) 초기화 */
+    var fxDirEl = document.getElementById("fxDir");
+    if(fxDirEl){
+      Array.prototype.forEach.call(fxDirEl.querySelectorAll("button"), function(b){
+        b.addEventListener("click", function(){ fxCalcState.dir = b.getAttribute("data-dir"); renderFxCalc(); });
+      });
+    }
+    var fxCurEl = document.getElementById("fxCur");
+    if(fxCurEl){
+      fxCurEl.addEventListener("change", function(){ fxCalcState.cur = fxCurEl.value; renderFxCalc(); });
+    }
+    var fxAmtEl = document.getElementById("fxAmount");
+    if(fxAmtEl){
+      fxAmtEl.value = fxCalcState.amount;
+      fxAmtEl.addEventListener("input", function(){
+        var v = fxAmtEl.value.replace(/[^0-9.]/g, "");
+        var parts = v.split(".");
+        if(parts.length > 2) v = parts[0] + "." + parts.slice(1).join("");
+        if(v !== fxAmtEl.value) fxAmtEl.value = v;
+        fxCalcState.amount = v;
+        renderFxCalc();
+      });
+    }
+    renderFxAll();
+    tryExternalFx(true);
+
     /* 저장된 언어(기본 한국어) 적용 */
     applyLang();
 
@@ -2602,6 +3117,15 @@
       setQuery: function(v){ var qEl = document.getElementById("dQ"); if(qEl) qEl.value = v; discState.q = v; syncDiscSearchWrap(); renderDiscChips(); renderDiscList(); },
       titleKo: discUsTitleKo,
       setMode: setMode, mode: function(){ return mode; }, setLang: setLang
+    };
+    window.__fxquant = {
+      data: function(){ return FX_DATA; },
+      ecos: function(){ return FX_ECOS; },
+      setMode: setMode, mode: function(){ return mode; },
+      setDir: function(d){ fxCalcState.dir = d === "fromKrw" ? "fromKrw" : "toKrw"; renderFxCalc(); },
+      setCur: function(c){ fxCalcState.cur = c; var sel = document.getElementById("fxCur"); if(sel) sel.value = c; renderFxCalc(); },
+      setAmount: function(v){ fxCalcState.amount = String(v); var inp = document.getElementById("fxAmount"); if(inp) inp.value = String(v); renderFxCalc(); },
+      usdKrw: usdKrwRate
     };
   }
 

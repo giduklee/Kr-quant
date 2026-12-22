@@ -1,0 +1,1167 @@
+{
+ "meta": {
+  "title": "환율·거시지표 데이터 (Frankfurter API · ECB · U.S. Treasury · 한국은행 ECOS)",
+  "generatedAt": "2026-12-22T15:16:29+09:00",
+  "generatedAtKst": "2026-12-22 15:16:29",
+  "baseDate": "2026-12-22",
+  "historyDays": 30,
+  "fxCount": 6,
+  "macroCount": 6,
+  "ecosEnabled": true,
+  "ecosCount": 6,
+  "fxOrder": [
+   "usd_krw",
+   "jpy100_krw",
+   "eur_krw",
+   "cny_krw",
+   "gbp_krw",
+   "hkd_krw"
+  ],
+  "sources": [
+   {
+    "id": "frankfurter",
+    "name": "Frankfurter API",
+    "nameEn": "Frankfurter API",
+    "url": "https://frankfurter.dev/",
+    "license": "무료 · API 키 없음 · 상업적 이용 가능 (ECB 일별 기준환율 기반)",
+    "licenseEn": "Free · no API key · commercial use allowed (ECB daily reference rates)"
+   },
+   {
+    "id": "ecb",
+    "name": "유럽중앙은행(ECB) Data Portal",
+    "nameEn": "European Central Bank (ECB) Data Portal",
+    "url": "https://data.ecb.europa.eu/",
+    "license": "공개 통계 · 무료 · 출처 표시 조건 이용",
+    "licenseEn": "Public statistics · free · reuse with attribution"
+   },
+   {
+    "id": "ust",
+    "name": "U.S. Department of the Treasury",
+    "nameEn": "U.S. Department of the Treasury",
+    "url": "https://home.treasury.gov/",
+    "license": "미국 정부 공공 데이터 (Public Domain)",
+    "licenseEn": "U.S. government public data (public domain)"
+   },
+   {
+    "id": "ecos",
+    "name": "한국은행 ECOS",
+    "nameEn": "Bank of Korea ECOS",
+    "url": "https://ecos.bok.or.kr/",
+    "license": "한국은행이 직접 작성한 통계 · 출처 표시 조건 상업적 이용 가능",
+    "licenseEn": "Statistics compiled by the Bank of Korea · commercial use allowed with attribution"
+   }
+  ],
+  "endpoints": [
+   "https://api.frankfurter.dev/v2/rates?base={base}&quotes=KRW&from={YYYY-MM-DD}&to={YYYY-MM-DD}",
+   "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.{DFR|MRR_FR}.LEV?lastNObservations=400&format=csvdata",
+   "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={YYYY}",
+   "https://ecos.bok.or.kr/api/StatisticTableList/{ECOS_API_KEY}/json/kr/1/1000/",
+   "https://ecos.bok.or.kr/api/StatisticSearch/{ECOS_API_KEY}/json/kr/1/2000/{statCode}/{cycle}/{start}/{end}/{itemCode}"
+  ],
+  "macroErrors": [],
+  "ecosErrors": [],
+  "ecosNote": "한국은행 ECOS Open API에서 수집한 한국은행이 직접 작성한 통계만 표시합니다(한국은행 기준금리 · 국고채 3년/10년 · CD 91일 · 소비자심리지수 · 기대인플레이션율). 한국은행 통계정보이용지침상 출처를 표시하면 상업적 이용이 가능하며, 타 기관 작성 통계(서울외국환중개 환율·한국거래소 지표 등)는 수집하지 않습니다. 환율은 Frankfurter API(ECB 기준환율)를 사용합니다.",
+  "ecosNoteEn": "Shows only statistics compiled by the Bank of Korea, collected via the Bank of Korea ECOS Open API (BOK Base Rate · KTB 3Y/10Y yields · CD 91D · Consumer Sentiment Index · Inflation Expectations). Under the BOK's statistics terms of use, commercial use is allowed with attribution; statistics compiled by other institutions (e.g. SMBS exchange rates, KRX indices) are not collected. Exchange rates come from the Frankfurter API (ECB reference rates).",
+  "note": "환율은 Frankfurter API v2(ECB 일별 기준환율)에서 API 키 없이 무료로 수집한 값입니다. ECB 정책금리(예치금리·기준금리)는 ECB Data Portal 공개 통계, 미국 국채 수익률은 U.S. Treasury Daily Treasury Par Yield Curve Rates(미국 정부 공공 데이터)입니다. 한국 지표는 한국은행 ECOS Open API에서 한국은행이 직접 작성한 통계(기준금리·시장금리·소비자심리지수·기대인플레이션율)만 수집했습니다. 변동률은 전일·7일 전·30일 전 기준환율 대비이며, 실제 은행·카드사 환전 고시와 차이가 있을 수 있습니다. 투자 참고용 자료이며 투자 권유가 아닙니다.",
+  "noteEn": "Exchange rates are collected from the Frankfurter API v2 (ECB daily reference rates), free with no API key. ECB policy rates come from the ECB Data Portal, and U.S. Treasury yields from the U.S. Treasury Daily Treasury Par Yield Curve Rates (U.S. government public data). Korean indicators come from the Bank of Korea ECOS Open API and include only statistics compiled by the Bank of Korea (base rate, market rates, consumer sentiment index, inflation expectations). Changes are measured against the previous day, 7 days ago and 30 days ago. Actual bank/card exchange rates may differ. For reference only; not investment advice."
+ },
+ "fxOrder": [
+  "usd_krw",
+  "jpy100_krw",
+  "eur_krw",
+  "cny_krw",
+  "gbp_krw",
+  "hkd_krw"
+ ],
+ "fx": {
+  "usd_krw": {
+   "id": "usd_krw",
+   "pair": "USD/KRW",
+   "base": "USD",
+   "quote": "KRW",
+   "unit": 1,
+   "nameKo": "미국 달러",
+   "nameEn": "US Dollar",
+   "rate": 1338.54,
+   "date": "2026-12-22",
+   "prevDate": "2026-12-21",
+   "prev": 1339.87,
+   "chg1d": -0.1,
+   "chg7d": 0.41,
+   "chg30d": 0.07,
+   "high30": 1347.69,
+   "highDate": "2026-12-17",
+   "low30": 1316.68,
+   "lowDate": "2026-12-07",
+   "history": [
+    [
+     "2026-11-22",
+     1337.63
+    ],
+    [
+     "2026-11-23",
+     1344.12
+    ],
+    [
+     "2026-11-24",
+     1343.65
+    ],
+    [
+     "2026-11-25",
+     1344.04
+    ],
+    [
+     "2026-11-26",
+     1344.08
+    ],
+    [
+     "2026-11-27",
+     1339.63
+    ],
+    [
+     "2026-11-28",
+     1337.95
+    ],
+    [
+     "2026-11-29",
+     1337.39
+    ],
+    [
+     "2026-11-30",
+     1332.42
+    ],
+    [
+     "2026-12-01",
+     1327.87
+    ],
+    [
+     "2026-12-02",
+     1327.07
+    ],
+    [
+     "2026-12-03",
+     1323.64
+    ],
+    [
+     "2026-12-04",
+     1320.71
+    ],
+    [
+     "2026-12-05",
+     1320.29
+    ],
+    [
+     "2026-12-06",
+     1320.15
+    ],
+    [
+     "2026-12-07",
+     1316.68
+    ],
+    [
+     "2026-12-08",
+     1317.0
+    ],
+    [
+     "2026-12-09",
+     1319.54
+    ],
+    [
+     "2026-12-10",
+     1320.98
+    ],
+    [
+     "2026-12-11",
+     1324.27
+    ],
+    [
+     "2026-12-12",
+     1324.76
+    ],
+    [
+     "2026-12-13",
+     1325.06
+    ],
+    [
+     "2026-12-14",
+     1324.26
+    ],
+    [
+     "2026-12-15",
+     1333.06
+    ],
+    [
+     "2026-12-16",
+     1346.64
+    ],
+    [
+     "2026-12-17",
+     1347.69
+    ],
+    [
+     "2026-12-18",
+     1345.23
+    ],
+    [
+     "2026-12-19",
+     1344.86
+    ],
+    [
+     "2026-12-20",
+     1344.71
+    ],
+    [
+     "2026-12-21",
+     1339.87
+    ],
+    [
+     "2026-12-22",
+     1338.54
+    ]
+   ]
+  },
+  "jpy100_krw": {
+   "id": "jpy100_krw",
+   "pair": "JPY(100)/KRW",
+   "base": "JPY",
+   "quote": "KRW",
+   "unit": 100,
+   "nameKo": "일본 엔 (100엔당)",
+   "nameEn": "Japanese Yen (per 100)",
+   "rate": 827.75,
+   "date": "2026-12-22",
+   "prevDate": "2026-12-21",
+   "prev": 828.57,
+   "chg1d": -0.1,
+   "chg7d": 0.55,
+   "chg30d": -1.49,
+   "high30": 845.03,
+   "highDate": "2026-11-23",
+   "low30": 819.08,
+   "lowDate": "2026-12-07",
+   "history": [
+    [
+     "2026-11-22",
+     840.23
+    ],
+    [
+     "2026-11-23",
+     845.03
+    ],
+    [
+     "2026-11-24",
+     843.91
+    ],
+    [
+     "2026-11-25",
+     843.58
+    ],
+    [
+     "2026-11-26",
+     843.85
+    ],
+    [
+     "2026-11-27",
+     840.35
+    ],
+    [
+     "2026-11-28",
+     839.13
+    ],
+    [
+     "2026-11-29",
+     838.62
+    ],
+    [
+     "2026-11-30",
+     834.69
+    ],
+    [
+     "2026-12-01",
+     830.76
+    ],
+    [
+     "2026-12-02",
+     826.03
+    ],
+    [
+     "2026-12-03",
+     823.11
+    ],
+    [
+     "2026-12-04",
+     821.26
+    ],
+    [
+     "2026-12-05",
+     820.71
+    ],
+    [
+     "2026-12-06",
+     820.59
+    ],
+    [
+     "2026-12-07",
+     819.08
+    ],
+    [
+     "2026-12-08",
+     820.08
+    ],
+    [
+     "2026-12-09",
+     819.64
+    ],
+    [
+     "2026-12-10",
+     819.33
+    ],
+    [
+     "2026-12-11",
+     820.82
+    ],
+    [
+     "2026-12-12",
+     821.07
+    ],
+    [
+     "2026-12-13",
+     821.09
+    ],
+    [
+     "2026-12-14",
+     819.52
+    ],
+    [
+     "2026-12-15",
+     823.26
+    ],
+    [
+     "2026-12-16",
+     831.05
+    ],
+    [
+     "2026-12-17",
+     832.02
+    ],
+    [
+     "2026-12-18",
+     832.18
+    ],
+    [
+     "2026-12-19",
+     832.09
+    ],
+    [
+     "2026-12-20",
+     832.1
+    ],
+    [
+     "2026-12-21",
+     828.57
+    ],
+    [
+     "2026-12-22",
+     827.75
+    ]
+   ]
+  },
+  "eur_krw": {
+   "id": "eur_krw",
+   "pair": "EUR/KRW",
+   "base": "EUR",
+   "quote": "KRW",
+   "unit": 1,
+   "nameKo": "유로",
+   "nameEn": "Euro",
+   "rate": 1433.19,
+   "date": "2026-12-22",
+   "prevDate": "2026-12-21",
+   "prev": 1434.53,
+   "chg1d": -0.09,
+   "chg7d": 0.01,
+   "chg30d": -2.44,
+   "high30": 1475.24,
+   "highDate": "2026-11-23",
+   "low30": 1426.91,
+   "lowDate": "2026-12-07",
+   "history": [
+    [
+     "2026-11-22",
+     1469.09
+    ],
+    [
+     "2026-11-23",
+     1475.24
+    ],
+    [
+     "2026-11-24",
+     1470.55
+    ],
+    [
+     "2026-11-25",
+     1471.62
+    ],
+    [
+     "2026-11-26",
+     1473.82
+    ],
+    [
+     "2026-11-27",
+     1468.9
+    ],
+    [
+     "2026-11-28",
+     1466.91
+    ],
+    [
+     "2026-11-29",
+     1466.01
+    ],
+    [
+     "2026-11-30",
+     1455.72
+    ],
+    [
+     "2026-12-01",
+     1447.77
+    ],
+    [
+     "2026-12-02",
+     1443.75
+    ],
+    [
+     "2026-12-03",
+     1434.76
+    ],
+    [
+     "2026-12-04",
+     1429.47
+    ],
+    [
+     "2026-12-05",
+     1428.55
+    ],
+    [
+     "2026-12-06",
+     1428.3
+    ],
+    [
+     "2026-12-07",
+     1426.91
+    ],
+    [
+     "2026-12-08",
+     1429.45
+    ],
+    [
+     "2026-12-09",
+     1433.77
+    ],
+    [
+     "2026-12-10",
+     1435.76
+    ],
+    [
+     "2026-12-11",
+     1432.63
+    ],
+    [
+     "2026-12-12",
+     1432.7
+    ],
+    [
+     "2026-12-13",
+     1432.04
+    ],
+    [
+     "2026-12-14",
+     1427.68
+    ],
+    [
+     "2026-12-15",
+     1433.02
+    ],
+    [
+     "2026-12-16",
+     1445.95
+    ],
+    [
+     "2026-12-17",
+     1441.95
+    ],
+    [
+     "2026-12-18",
+     1440.89
+    ],
+    [
+     "2026-12-19",
+     1440.45
+    ],
+    [
+     "2026-12-20",
+     1440.09
+    ],
+    [
+     "2026-12-21",
+     1434.53
+    ],
+    [
+     "2026-12-22",
+     1433.19
+    ]
+   ]
+  },
+  "cny_krw": {
+   "id": "cny_krw",
+   "pair": "CNY/KRW",
+   "base": "CNY",
+   "quote": "KRW",
+   "unit": 1,
+   "nameKo": "중국 위안",
+   "nameEn": "Chinese Yuan",
+   "rate": 199.82,
+   "date": "2026-12-22",
+   "prevDate": "2026-12-21",
+   "prev": 200.0,
+   "chg1d": -0.09,
+   "chg7d": 0.29,
+   "chg30d": -0.33,
+   "high30": 201.7,
+   "highDate": "2026-11-26",
+   "low30": 197.63,
+   "lowDate": "2026-12-08",
+   "history": [
+    [
+     "2026-11-22",
+     200.49
+    ],
+    [
+     "2026-11-23",
+     201.59
+    ],
+    [
+     "2026-11-24",
+     201.67
+    ],
+    [
+     "2026-11-25",
+     201.59
+    ],
+    [
+     "2026-11-26",
+     201.7
+    ],
+    [
+     "2026-11-27",
+     201.25
+    ],
+    [
+     "2026-11-28",
+     201.05
+    ],
+    [
+     "2026-11-29",
+     201.0
+    ],
+    [
+     "2026-11-30",
+     200.34
+    ],
+    [
+     "2026-12-01",
+     199.62
+    ],
+    [
+     "2026-12-02",
+     199.36
+    ],
+    [
+     "2026-12-03",
+     198.86
+    ],
+    [
+     "2026-12-04",
+     198.31
+    ],
+    [
+     "2026-12-05",
+     198.22
+    ],
+    [
+     "2026-12-06",
+     198.11
+    ],
+    [
+     "2026-12-07",
+     197.66
+    ],
+    [
+     "2026-12-08",
+     197.63
+    ],
+    [
+     "2026-12-09",
+     197.91
+    ],
+    [
+     "2026-12-10",
+     198.02
+    ],
+    [
+     "2026-12-11",
+     198.39
+    ],
+    [
+     "2026-12-12",
+     198.44
+    ],
+    [
+     "2026-12-13",
+     198.57
+    ],
+    [
+     "2026-12-14",
+     198.27
+    ],
+    [
+     "2026-12-15",
+     199.25
+    ],
+    [
+     "2026-12-16",
+     200.98
+    ],
+    [
+     "2026-12-17",
+     200.99
+    ],
+    [
+     "2026-12-18",
+     200.75
+    ],
+    [
+     "2026-12-19",
+     200.7
+    ],
+    [
+     "2026-12-20",
+     200.71
+    ],
+    [
+     "2026-12-21",
+     200.0
+    ],
+    [
+     "2026-12-22",
+     199.82
+    ]
+   ]
+  },
+  "gbp_krw": {
+   "id": "gbp_krw",
+   "pair": "GBP/KRW",
+   "base": "GBP",
+   "quote": "KRW",
+   "unit": 1,
+   "nameKo": "영국 파운드",
+   "nameEn": "British Pound",
+   "rate": 1712.36,
+   "date": "2026-12-22",
+   "prevDate": "2026-12-21",
+   "prev": 1714.08,
+   "chg1d": -0.1,
+   "chg7d": -0.11,
+   "chg30d": -2.41,
+   "high30": 1761.15,
+   "highDate": "2026-11-26",
+   "low30": 1710.26,
+   "lowDate": "2026-12-07",
+   "history": [
+    [
+     "2026-11-22",
+     1754.66
+    ],
+    [
+     "2026-11-23",
+     1760.42
+    ],
+    [
+     "2026-11-24",
+     1757.85
+    ],
+    [
+     "2026-11-25",
+     1759.19
+    ],
+    [
+     "2026-11-26",
+     1761.15
+    ],
+    [
+     "2026-11-27",
+     1757.94
+    ],
+    [
+     "2026-11-28",
+     1756.09
+    ],
+    [
+     "2026-11-29",
+     1755.28
+    ],
+    [
+     "2026-11-30",
+     1743.13
+    ],
+    [
+     "2026-12-01",
+     1735.05
+    ],
+    [
+     "2026-12-02",
+     1731.14
+    ],
+    [
+     "2026-12-03",
+     1721.2
+    ],
+    [
+     "2026-12-04",
+     1714.79
+    ],
+    [
+     "2026-12-05",
+     1713.59
+    ],
+    [
+     "2026-12-06",
+     1713.41
+    ],
+    [
+     "2026-12-07",
+     1710.26
+    ],
+    [
+     "2026-12-08",
+     1712.16
+    ],
+    [
+     "2026-12-09",
+     1719.15
+    ],
+    [
+     "2026-12-10",
+     1721.48
+    ],
+    [
+     "2026-12-11",
+     1717.8
+    ],
+    [
+     "2026-12-12",
+     1717.65
+    ],
+    [
+     "2026-12-13",
+     1716.9
+    ],
+    [
+     "2026-12-14",
+     1710.91
+    ],
+    [
+     "2026-12-15",
+     1714.25
+    ],
+    [
+     "2026-12-16",
+     1725.91
+    ],
+    [
+     "2026-12-17",
+     1722.18
+    ],
+    [
+     "2026-12-18",
+     1721.72
+    ],
+    [
+     "2026-12-19",
+     1721.34
+    ],
+    [
+     "2026-12-20",
+     1721.13
+    ],
+    [
+     "2026-12-21",
+     1714.08
+    ],
+    [
+     "2026-12-22",
+     1712.36
+    ]
+   ]
+  },
+  "hkd_krw": {
+   "id": "hkd_krw",
+   "pair": "HKD/KRW",
+   "base": "HKD",
+   "quote": "KRW",
+   "unit": 1,
+   "nameKo": "홍콩 달러",
+   "nameEn": "Hong Kong Dollar",
+   "rate": 170.77,
+   "date": "2026-12-22",
+   "prevDate": "2026-12-21",
+   "prev": 170.93,
+   "chg1d": -0.09,
+   "chg7d": 0.42,
+   "chg30d": 0.15,
+   "high30": 171.92,
+   "highDate": "2026-12-17",
+   "low30": 167.93,
+   "lowDate": "2026-12-07",
+   "history": [
+    [
+     "2026-11-22",
+     170.51
+    ],
+    [
+     "2026-11-23",
+     171.34
+    ],
+    [
+     "2026-11-24",
+     171.24
+    ],
+    [
+     "2026-11-25",
+     171.32
+    ],
+    [
+     "2026-11-26",
+     171.38
+    ],
+    [
+     "2026-11-27",
+     170.91
+    ],
+    [
+     "2026-11-28",
+     170.72
+    ],
+    [
+     "2026-11-29",
+     170.66
+    ],
+    [
+     "2026-11-30",
+     170.05
+    ],
+    [
+     "2026-12-01",
+     169.38
+    ],
+    [
+     "2026-12-02",
+     169.23
+    ],
+    [
+     "2026-12-03",
+     168.85
+    ],
+    [
+     "2026-12-04",
+     168.48
+    ],
+    [
+     "2026-12-05",
+     168.43
+    ],
+    [
+     "2026-12-06",
+     168.41
+    ],
+    [
+     "2026-12-07",
+     167.93
+    ],
+    [
+     "2026-12-08",
+     168.02
+    ],
+    [
+     "2026-12-09",
+     168.41
+    ],
+    [
+     "2026-12-10",
+     168.59
+    ],
+    [
+     "2026-12-11",
+     168.98
+    ],
+    [
+     "2026-12-12",
+     169.05
+    ],
+    [
+     "2026-12-13",
+     169.09
+    ],
+    [
+     "2026-12-14",
+     168.98
+    ],
+    [
+     "2026-12-15",
+     170.06
+    ],
+    [
+     "2026-12-16",
+     171.79
+    ],
+    [
+     "2026-12-17",
+     171.92
+    ],
+    [
+     "2026-12-18",
+     171.59
+    ],
+    [
+     "2026-12-19",
+     171.54
+    ],
+    [
+     "2026-12-20",
+     171.52
+    ],
+    [
+     "2026-12-21",
+     170.93
+    ],
+    [
+     "2026-12-22",
+     170.77
+    ]
+   ]
+  }
+ },
+ "macro": [
+  {
+   "id": "ecb_dfr",
+   "region": "EU",
+   "group": "policy",
+   "nameKo": "ECB 예치금리",
+   "nameEn": "ECB Deposit Rate",
+   "value": 2.5,
+   "unit": "%",
+   "date": "2026-12-22",
+   "lastChangeDate": "2026-09-16",
+   "prevValue": 2.25,
+   "chgBp": 25.0
+  },
+  {
+   "id": "ecb_mrr",
+   "region": "EU",
+   "group": "policy",
+   "nameKo": "ECB 기준금리",
+   "nameEn": "ECB Main Refi Rate",
+   "value": 2.65,
+   "unit": "%",
+   "date": "2026-12-22",
+   "lastChangeDate": "2026-09-16",
+   "prevValue": 2.4,
+   "chgBp": 25.0
+  },
+  {
+   "id": "ust_2y",
+   "region": "US",
+   "group": "bond",
+   "nameKo": "미국 국채 2년물",
+   "nameEn": "U.S. 2Y Treasury",
+   "value": 4.86,
+   "unit": "%",
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 4.81,
+   "chg": 0.05,
+   "chgBp": 5.0,
+   "chg1wBp": 14.0,
+   "chg1mBp": 23.0
+  },
+  {
+   "id": "ust_10y",
+   "region": "US",
+   "group": "bond",
+   "nameKo": "미국 국채 10년물",
+   "nameEn": "U.S. 10Y Treasury",
+   "value": 5.02,
+   "unit": "%",
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 4.98,
+   "chg": 0.04,
+   "chgBp": 4.0,
+   "chg1wBp": 16.0,
+   "chg1mBp": 10.0
+  },
+  {
+   "id": "ust_30y",
+   "region": "US",
+   "group": "bond",
+   "nameKo": "미국 국채 30년물",
+   "nameEn": "U.S. 30Y Treasury",
+   "value": 5.41,
+   "unit": "%",
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 5.37,
+   "chg": 0.04,
+   "chgBp": 4.0,
+   "chg1wBp": 17.0,
+   "chg1mBp": 10.0
+  },
+  {
+   "id": "ust_10y2y",
+   "region": "US",
+   "group": "spread",
+   "nameKo": "미 장단기 금리차",
+   "nameEn": "U.S. 10Y−2Y Spread",
+   "value": 0.16,
+   "unit": "%p",
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 0.17,
+   "chg": -0.01,
+   "chgBp": -1.0
+  }
+ ],
+ "ecos": [
+  {
+   "id": "kr_base_rate",
+   "region": "KR",
+   "group": "policy",
+   "source": "한국은행 ECOS",
+   "statCode": "722Y001",
+   "itemCode": "0101000",
+   "cycle": "D",
+   "nameKo": "한국은행 기준금리",
+   "nameEn": "BOK Base Rate",
+   "value": 3.25,
+   "unit": "%",
+   "decimals": 2,
+   "date": "2026-12-19",
+   "lastChangeDate": "2026-11-26",
+   "prevValue": 3.0,
+   "chgBp": 25.0
+  },
+  {
+   "id": "kr_ktb3y",
+   "region": "KR",
+   "group": "bond",
+   "source": "한국은행 ECOS",
+   "statCode": "817Y002",
+   "itemCode": "010200000",
+   "cycle": "D",
+   "nameKo": "국고채 3년",
+   "nameEn": "KTB 3Y Yield",
+   "value": 3.528,
+   "unit": "%",
+   "decimals": 2,
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 3.543,
+   "chg": -0.015,
+   "chgBp": -1.5,
+   "chg1wBp": -3.0,
+   "chg1mBp": -11.4
+  },
+  {
+   "id": "kr_ktb10y",
+   "region": "KR",
+   "group": "bond",
+   "source": "한국은행 ECOS",
+   "statCode": "817Y002",
+   "itemCode": "010210000",
+   "cycle": "D",
+   "nameKo": "국고채 10년",
+   "nameEn": "KTB 10Y Yield",
+   "value": 3.671,
+   "unit": "%",
+   "decimals": 2,
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 3.677,
+   "chg": -0.006,
+   "chgBp": -0.6,
+   "chg1wBp": 4.8,
+   "chg1mBp": -18.6
+  },
+  {
+   "id": "kr_cd91",
+   "region": "KR",
+   "group": "bond",
+   "source": "한국은행 ECOS",
+   "statCode": "817Y002",
+   "itemCode": "010502000",
+   "cycle": "D",
+   "nameKo": "CD 91일",
+   "nameEn": "CD 91D Rate",
+   "value": 3.42,
+   "unit": "%",
+   "decimals": 2,
+   "date": "2026-12-21",
+   "prevDate": "2026-12-18",
+   "prev": 3.42,
+   "chg": 0.0,
+   "chgBp": 0.0,
+   "chg1wBp": 0.0,
+   "chg1mBp": 3.0
+  },
+  {
+   "id": "kr_csi",
+   "region": "KR",
+   "group": "index",
+   "source": "한국은행 ECOS",
+   "statCode": "511Y002",
+   "itemCode": "FME",
+   "cycle": "M",
+   "nameKo": "소비자심리지수(CSI)",
+   "nameEn": "Consumer Sentiment (CSI)",
+   "value": 103.1,
+   "unit": "",
+   "decimals": 1,
+   "date": "2026-11",
+   "prevDate": "2026-10",
+   "prev": 105.4,
+   "chg": -2.3,
+   "chgUnit": "p",
+   "chgYoY": -9.2
+  },
+  {
+   "id": "kr_infl_exp",
+   "region": "KR",
+   "group": "inflation",
+   "source": "한국은행 ECOS",
+   "statCode": "511Y003",
+   "itemCode": "FMB",
+   "cycle": "M",
+   "nameKo": "기대인플레이션율(1년)",
+   "nameEn": "Inflation Exp. (1Y)",
+   "value": 2.6,
+   "unit": "%",
+   "decimals": 1,
+   "date": "2026-11",
+   "prevDate": "2026-10",
+   "prev": 2.7,
+   "chg": -0.1,
+   "chgUnit": "%p",
+   "chgYoY": 0.0
+  }
+ ]
+}

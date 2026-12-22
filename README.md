@@ -1,9 +1,9 @@
-# 국내주식·미국주식·코인·공식 공시 퀀트 스크리너 (프로토타입)
+# 국내주식·미국주식·코인·공식 공시·환율·거시지표 퀀트 스크리너 (프로토타입)
 
-코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**, 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**, 코인마켓캡 시가총액 상위 50개 코인의 **시세·모멘텀 지표**, OpenDART·SEC EDGAR의 **공식 공시 115건**을 모아, 전략별로 골라 보는 모바일 웹앱입니다.
-상단의 시장 전환 탭에서 **🇰🇷 국내주식**과 **🇺🇸 미국주식 (SEC 재무)**, **🪙 코인**, **📰 공시**를 오갈 수 있습니다.
+코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**, 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**, 코인마켓캡 시가총액 상위 50개 코인의 **시세·모멘텀 지표**, OpenDART·SEC EDGAR의 **공식 공시 115건**, 그리고 Frankfurter API·ECB·미국 재무부·한국은행 ECOS의 **환율·거시지표**(6개 통화 환율·30일 추이·환율 계산기·글로벌 금리·한국은행 ECOS 지표)를 모아, 전략별로 골라 보는 모바일 웹앱입니다.
+상단의 시장 전환 탭에서 **🇰🇷 국내주식**, **🇺🇸 미국주식 (SEC 재무)**, **🪙 코인**, **📰 공시**, **💱 환율·거시** 5개 탭을 오갈 수 있습니다(모바일 600px 이하에서는 짧은 라벨).
 안드로이드 WebView 앱에 넣거나 GitHub Pages에 그대로 올릴 수 있게 **파일 한 장짜리 HTML**로 만들었습니다.
-한국어 / EN 전환 버튼으로 4개 탭 전체가 새로고침 없이 바뀌며, 한국어 모드에서는 미국 SEC 공시 제목(8-K·10-Q·10-K 항목)을 한국어로 풀이해 보여 줍니다.
+한국어 / EN 전환 버튼으로 5개 탭 전체가 새로고침 없이 바뀌며, 한국어 모드에서는 미국 SEC 공시 제목(8-K·10-Q·10-K 항목)을 한국어로 풀이해 보여 줍니다. 코인·미국주식 카드와 상세 창에는 최신 USD/KRW 기준환율로 계산한 **원화 환산 참고가**도 표시합니다.
 
 ## 바로 보기
 
@@ -26,6 +26,8 @@
 | `fetch_crypto_quant.py` | 코인 데이터 수집 스크립트 (CoinMarketCap v1 listings/latest 1회 호출=1크레딧, API 키는 환경변수 `CMC_API_KEY`로만 읽음) |
 | `disclosures_data.json` | 공식 공시 데이터 원본 (국내 OpenDART 60건 · 미국 SEC EDGAR 55건, 총 115건). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
 | `fetch_disclosures.py` | 공식 공시 수집 스크립트 (OpenDART 전자공시 · SEC EDGAR 10-K/10-Q/8-K, API 키는 환경변수로만 읽음) |
+| `macro_fx_data.json` | 환율·거시지표 원본 (Frankfurter API 환율 6개 통화·30일 추이 · ECB 정책금리 · 미국 국채 수익률 · 한국은행 ECOS 6개 지표). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
+| `fetch_macro_fx.py` | 환율·거시지표 수집 스크립트 (Frankfurter API · ECB Data Portal · U.S. Treasury · 한국은행 ECOS, ECOS_API_KEY는 환경변수로만 읽음) |
 
 ## 데이터 새로 고치기 (영업일 다음 날 13시 이후에 돌리면 전날 종가 기준)
 
@@ -83,7 +85,7 @@ OPENDART_API_KEY=<OpenDART 인증키> python3 fetch_disclosures.py --out disclos
 ## 안드로이드 앱(WebView)으로 감쌀 때
 
 - `assets/index.html` = 이 저장소의 `index.html`
-- `assets/kr_quant_data.json` · `assets/us_quant_data.json` · `assets/crypto_quant_data.json` · `assets/disclosures_data.json` = 데이터 파일 (같은 폴더에 두면 앱이 자동으로 읽습니다)
+- `assets/kr_quant_data.json` · `assets/us_quant_data.json` · `assets/crypto_quant_data.json` · `assets/disclosures_data.json` · `assets/macro_fx_data.json` = 데이터 파일 (같은 폴더에 두면 앱이 자동으로 읽습니다)
 - WebView 설정에서 `setJavaScriptEnabled(true)`, `setDomStorageEnabled(true)`만 켜면 됩니다.
 
 ## 퀀트 점수 계산법 (🇰🇷 국내주식)
@@ -110,7 +112,7 @@ OPENDART_API_KEY=<OpenDART 인증키> python3 fetch_disclosures.py --out disclos
 - 영업이익 태그(`OperatingIncomeLoss`)가 없는 종목(금융업 등 13종목)은 영업이익률을 `–`로 표시하고 점수에서 제외합니다. 자기자본이 음수인 종목(MCD·ABBV)은 ROE·부채비율을 `–`로 표시합니다. 희석 EPS 태그가 없는 종목(V·BRK-B)은 EPS를 `–`로 표시합니다.
 - 종합 점수(0~100)는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균이며, 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다. 금융업종은 부채비율이 사업모델상 크므로 부채안정성 항목을 점수에서 제외합니다.
 - ExxonMobil 은 2026년 지주회사 재편으로 새 CIK(ExxonMobil Holdings Corporation)의 10-Q와 전신 CIK(Exxon Mobil Corporation)의 10-K/10-Q를 합쳐 계산했습니다(공시 각주에 표시).
-- 종목을 누르면 상세 화면에서 최근 공시 기준일·양식, 매출·영업이익·순이익·자기자본·부채비율·EPS·주당배당금과 **SEC EDGAR 원문 공시 링크**를 볼 수 있습니다.
+- 종목을 누르면 상세 화면에서 최근 공시 기준일·양식, 매출·영업이익·순이익·자기자본·부채비율·EPS·주당배당금과 **SEC EDGAR 원문 공시 링크**를 볼 수 있습니다. 카드·상세의 원화 환산 참고가는 환율 탭의 USD/KRW 기준환율(Frankfurter API)로 계산한 참고값입니다.
 
 ## 데이터 출처와 한계 (🪙 코인 탭)
 
@@ -119,7 +121,7 @@ OPENDART_API_KEY=<OpenDART 인증키> python3 fetch_disclosures.py --out disclos
 - 스테이블코인은 `tags` 에 `stablecoin`(또는 `usd-stablecoin`·`fiat-stablecoin`·`asset-backed-stablecoin`·`algorithmic-stablecoin`)이 있거나 달러 스테이블코인 티커인 경우 `isStablecoin: true` 로 표시합니다(이번 데이터 10종목: USDT·USDC·USDe·DAI·RLUSD·USDG·PYUSD·USD1·U·USDD).
 - 종합 점수(0~100, 비-스테이블코인 40종목 기준 백분위 가중평균): 중기 모멘텀(30일 등락률) 25% · 단기 모멘텀(7일 등락률) 20% · 장기 추세(90일 등락률) 15% · 유동성(24h 거래회전율) 20% · 규모 안정성(log10 시가총액) 20%. 스테이블코인은 `score: null`, `grade: '스테이블'` 로 점수에서 제외합니다.
 - 탭 필터: **전체(스테이블 제외)** · **메이저 Top 10** · **상승 모멘텀(7d+)** · **활발 거래(회전율 5%+)** · **스테이블 포함 전체**. 검색은 티커·코인명·슬러그, 정렬은 종합점수·시가총액·가격·24h/7d/30d 등락률·거래대금·거래회전율을 지원합니다.
-- 달러(USD) 기준으로 표시하며 원화 환산은 포함하지 않습니다. 카드를 누르면 상세 화면에서 1h·24h·7d·30d·60d·90d 등락률, 유통량·최대공급량, 점수 산출 내역과 **CoinMarketCap 원문 링크**를 볼 수 있습니다.
+- 달러(USD) 기준으로 표시하며, 카드·상세의 원화 환산 참고가는 환율 탭의 USD/KRW 기준환율(Frankfurter API)로 계산한 참고값입니다(실제 환전 환율과 다를 수 있음). 카드를 누르면 상세 화면에서 1h·24h·7d·30d·60d·90d 등락률, 유통량·최대공급량, 점수 산출 내역과 **CoinMarketCap 원문 링크**를 볼 수 있습니다.
 - **본 데이터는 참고용 자료이며 특정 코인의 매수·매도를 권유하지 않습니다.**
 
 ## 데이터 출처와 한계 (🇰🇷 국내주식)
@@ -143,3 +145,32 @@ OPENDART_API_KEY=<OpenDART 인증키> python3 fetch_disclosures.py --out disclos
 - 공시 카드에는 시장 배지(KR/US) · 공시일 · 카테고리 배지 · 티커·회사명 · 제목 · `원문 보기`(EN: `View Filing`) 링크가 표시되며, 링크는 새 창으로 `dart.fss.or.kr` / `sec.gov` 원문을 엽니다.
 - 한국어 모드의 미국 공시 제목은 SEC 8-K/10-Q/10-K 항목명을 쉬운 한국어로 풀이한 것이고 원문 영문 제목을 함께 표시합니다. EN 모드에서는 원문 영문 제목 그대로 표시합니다.
 - **본 화면은 공개 공시 원문 링크를 정리한 참고용 자료이며, 투자 권유가 아닙니다.**
+
+## 환율·거시지표(Frankfurter · ECB · U.S. Treasury · 한국은행 ECOS) 데이터 새로 고치기
+
+```bash
+python3 fetch_macro_fx.py --out macro_fx_data.json --inline-html index.html
+ECOS_API_KEY=<한국은행 ECOS 인증키> python3 fetch_macro_fx.py --out macro_fx_data.json --inline-html index.html
+```
+
+- **환율 (Frankfurter API v2)** — API 키 없이 무료·상업적 이용 가능(ECB 일별 기준환율 기반). `https://api.frankfurter.dev/v2/rates?base={base}&quotes=KRW&from=…&to=…`로 **USD/KRW · JPY(100)/KRW · EUR/KRW · CNY/KRW · GBP/KRW · HKD/KRW** 6개 통화의 최신 기준환율과 최근 30일 일별 추이를 받아 전일/7일/30일 변동률과 30일 최고·최저를 계산합니다.
+- **ECB 정책금리 (ECB Data Portal)** — 예치금리(DFR)·기준금리(MRR_FR)를 공개 통계 API(`data-api.ecb.europa.eu`, 키 없음)에서 받아 최근 변경일과 변경 폭(bp)을 계산합니다. ECB 응답이 느려 최근 400개 영업일만 요청하고 타임아웃·재시도를 둡니다.
+- **미국 국채 수익률 (U.S. Department of the Treasury)** — `home.treasury.gov`의 Daily Treasury Par Yield Curve Rates(미국 정부 공공 데이터, Public Domain)에서 2년·10년·30년물과 10Y−2Y 장단기 금리차를 가져옵니다.
+- **한국은행 ECOS** — 환경변수 `ECOS_API_KEY`가 있을 때만 `ecos.bok.or.kr` Open API를 호출합니다. **한국은행이 직접 작성한 통계만** 수집하며, `StatisticTableList`의 작성기관(`ORG_NAME`)이 `한국은행`인 표만 허용합니다(기준금리는 표 목록의 `ORG_NAME`이 비어 있으나 표·항목명이 ‘한국은행 기준금리’인 한국은행 자체 통계로 확인되어 허용).
+  - 한국은행 기준금리 (`722Y001` · 항목 `0101000` · 일별)
+  - 시장금리(일별) (`817Y002` · 국고채 3년 `010200000` · 국고채 10년 `010210000` · CD 91일 `010502000`)
+  - 소비자심리지수 CSI (`511Y002` · `FME` · 월별) · 기대인플레이션율 1년 (`511Y003` · `FMB` · 월별)
+  - **타 기관 작성 표(서울외국환중개 원/달러 환율, 한국거래소 지표 등)는 상업적 이용에 별도 승인이 필요하므로 수집하지 않습니다.** 환율은 계속 Frankfurter API를 사용합니다.
+  - **보안:** `ECOS_API_KEY`는 `os.environ`에서만 읽고 로그·에러 메시지·파일·JSON·HTML·커밋 어디에도 남기지 않습니다. 요청 URL에 키가 들어가므로 오류 메시지는 URL 없이 타입·상태코드만 기록하고, 키가 섞일 수 있는 문자열은 `[redacted]`로 가립니다.
+- `--inline-html index.html`을 주면 HTML 안 `<!-- MACRO_FX_DATA_START -->` ~ `<!-- MACRO_FX_DATA_END -->` 사이의 `<script id="macro-fx-data" type="application/json">` 블록만 바꿉니다. 기존 `kr-quant-data` · `US_QUANT_DATA_START/END` · `CRYPTO_QUANT_DATA_START/END` · `DISCLOSURES_DATA_START/END` 블록은 그대로 유지됩니다.
+- `ECOS_API_KEY`가 없거나 ECOS 요청이 실패하면 ECOS 항목만 건너뛰고 `meta.ecosErrors`에 기록합니다. 앱은 이때 “한국은행 ECOS 연동 시 추가 가능” 안내 박스를 보여 줍니다.
+- 산출 JSON: `{ meta, fxOrder, fx: { usd_krw, … }, macro: [ECB·미국 국채], ecos: [한국은행 지표] }`.
+
+## 데이터 출처와 한계 (💱 환율·거시 탭)
+
+- **환율 카드**: 현재가(원화), 전일/7일/30일 변동률, 최근 30일 SVG 스파크라인, 30일 최고·최저. 30일 추이는 최근 30일(30일 전 ~ 기준일) 일별 값입니다.
+- **환율 계산기**: 달러·엔·유로·위안·파운드·홍콩달러 ↔ 원화 양방향 계산(적용 환율·기준일 표시).
+- **글로벌 금리·거시**: ECB 예치금리·기준금리, 미국 국채 2년·10년·30년물, 10Y−2Y 금리차.
+- **한국은행 ECOS**: 한국은행 기준금리(변경일·변경폭), 국고채 3년/10년·CD 91일(전일 대비 bp), 소비자심리지수·기대인플레이션율(전월 대비).
+- **원화 환산 참고가**: 코인 탭과 미국주식 탭의 카드·상세 창에 최신 USD/KRW 기준환율로 계산한 참고가를 표시합니다.
+- 일별 고시 기준환율은 실제 은행·카드사 환전 고시와 차이가 있을 수 있으며, **본 탭은 공개 지표를 정리한 참고용 자료로 투자 권유가 아닙니다.**
