@@ -69,7 +69,7 @@
   }
   .head-row{display:flex;align-items:center;gap:10px}
   .brand{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-  .brand b{font-size:21px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .brand b{font-size:21px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand span{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .icon-btn{
     width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);
@@ -270,7 +270,7 @@
   /* ── 시장 전환 탭 · 미국주식(SEC 재무) 탭 ── */
   [hidden]{display:none!important}
   .market-switch{display:flex;gap:6px;background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:4px;margin-bottom:10px}
-  .mkt-tab{flex:1 1 0%;min-width:0;padding:9px 8px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink-2);white-space:nowrap;text-align:center;letter-spacing:-.02em}
+  .mkt-tab{flex:1 1 0%;min-width:0;padding:9px 8px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink-2);white-space:nowrap;text-align:center;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
   .mkt-tab[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
   .mkt-tab[data-mode="kr"]{flex:1.05 1 0%}
   .mkt-tab[data-mode="us"]{flex:1.5 1 0%}
@@ -314,7 +314,16 @@
   .edgar-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);color:var(--ink);font-size:14.5px;font-weight:800;text-decoration:none;line-height:1.35}
   .edgar-links a span{color:var(--accent);font-weight:800;font-size:12.5px;white-space:nowrap}
   .edgar-links a:active{background:var(--card)}
+  /* ── 언어 전환 (한국어 / EN) ── */
+  .lang-switch{display:flex;flex:none;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px;height:44px}
+  .lang-switch button{height:36px;padding:0 9px;border-radius:11px;font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  .lang-switch button:active{transform:scale(.97)}
   @media (max-width:430px){
+    .head-row{gap:6px}
+    .brand b{font-size:18px}
+    .lang-switch{padding:2px;height:40px;border-radius:12px}
+    .lang-switch button{height:34px;padding:0 7px;font-size:12px}
     .market-switch{gap:4px;padding:3px}
     .mkt-tab{font-size:12px;padding:9px 2px;letter-spacing:-.04em}
     .mkt-tab[data-mode="kr"]{flex:1.05 1 0%}
@@ -332,14 +341,18 @@
 <header class="app">
   <div class="wrap">
     <div class="market-switch" id="marketSwitch" role="tablist" aria-label="시장 전환">
-      <button class="mkt-tab" data-mode="kr" role="tab" aria-selected="true">🇰🇷 국내주식</button>
-      <button class="mkt-tab" data-mode="us" role="tab" aria-selected="false">🇺🇸 미국주식 (SEC 재무)</button>
-      <button class="mkt-tab" data-mode="crypto" role="tab" aria-selected="false">🪙 코인</button>
+      <button class="mkt-tab" data-mode="kr" role="tab" aria-selected="true" data-i18n="tabKr">🇰🇷 국내주식</button>
+      <button class="mkt-tab" data-mode="us" role="tab" aria-selected="false" data-i18n="tabUs">🇺🇸 미국주식 (SEC 재무)</button>
+      <button class="mkt-tab" data-mode="crypto" role="tab" aria-selected="false" data-i18n="tabCrypto">🪙 코인</button>
     </div>
     <div class="head-row">
       <div class="brand">
         <b id="brandTitle">국내주식 퀀트</b>
         <span id="asof">데이터 불러오는 중…</span>
+      </div>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="언어 선택">
+        <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <button class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="테마">🌙</button>
     </div>
@@ -351,7 +364,7 @@
           <button class="clear" id="qClear" aria-label="검색어 지우기">✕</button>
         </div>
         <button class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="panel">
-          필터<span class="dot"></span>
+          <span data-i18n="filterBtn">필터</span><span class="dot"></span>
         </button>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="전략 프리셋"></div>
@@ -362,20 +375,20 @@
 
 <div class="wrap" id="krView">
   <div class="summary">
-    <div><b id="cnt">0</b>종목 <span id="cntNote"></span></div>
+    <div><b id="cnt">0</b><span data-i18n="unitStocks">종목</span> <span id="cntNote"></span></div>
     <div class="right" id="sortNote"></div>
   </div>
   <main id="list" aria-live="polite"></main>
   <footer class="disclaimer">
-    <b>본 앱은 공개된 재무·시세 지표를 정리해 제공하는 참고용 도구이며, 특정 종목의 매수·매도를 권유하지 않습니다.</b>
-    퀀트 점수는 입력된 지표를 상대 비교한 값으로 미래 수익을 보장하지 않습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.
+    <b data-i18n="krDiscB">본 앱은 공개된 재무·시세 지표를 정리해 제공하는 참고용 도구이며, 특정 종목의 매수·매도를 권유하지 않습니다.</b>
+    <span data-i18n="krDiscText">퀀트 점수는 입력된 지표를 상대 비교한 값으로 미래 수익을 보장하지 않습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.</span>
     <div class="source-note" id="sourceNote">
-      <b>데이터 출처: 금융위원회 (공공데이터포털 OpenAPI · 주식시세정보 / KRX상장종목정보 / 기업 재무정보) · 금융감독원 (OpenDART 전자공시 · 배당 및 금융업 재무정보)</b>
-      <span class="src-list">· 주식시세정보·KRX상장종목정보: 공공누리 제1유형(출처표시) / 기업 재무정보: 이용허락범위 제한 없음 / OpenDART 전자공시: 금융감독원 제공(상업적 이용 가능) 조건으로 이용합니다.</span>
-      <span class="src-list">· 데이터는 일 1회 갱신되며 <b>영업일 기준 전일 데이터</b>입니다. (금융위원회 안내: 기준일로부터 영업일 하루 뒤 13시 이후 반영)</span>
-      <span class="src-list">· PER·PBR은 시세 기준일 시가총액 ÷ 최근 확정 사업연도(연결 우선, 없으면 별도) 당기순이익·자본총계, ROE는 당기순이익 ÷ 자본총계로 계산했습니다.</span>
-      <span class="src-list">· 배당수익률은 OpenDART 사업보고서의 주당 현금배당금(보통주) ÷ 현재가로 계산했고, 은행·보험·증권 등 금융업 종목의 재무제표는 OpenDART 전자공시에서 보완했습니다.</span>
-      <span class="src-list">· 52주 최고/최저·외국인 보유율은 제공 API가 없어 –로 표시합니다.</span>
+      <b data-i18n="krSrcB">데이터 출처: 금융위원회 (공공데이터포털 OpenAPI · 주식시세정보 / KRX상장종목정보 / 기업 재무정보) · 금융감독원 (OpenDART 전자공시 · 배당 및 금융업 재무정보)</b>
+      <span class="src-list" data-i18n="krSrc1">· 주식시세정보·KRX상장종목정보: 공공누리 제1유형(출처표시) / 기업 재무정보: 이용허락범위 제한 없음 / OpenDART 전자공시: 금융감독원 제공(상업적 이용 가능) 조건으로 이용합니다.</span>
+      <span class="src-list" data-i18n="krSrc2">· 데이터는 일 1회 갱신되며 <b>영업일 기준 전일 데이터</b>입니다. (금융위원회 안내: 기준일로부터 영업일 하루 뒤 13시 이후 반영)</span>
+      <span class="src-list" data-i18n="krSrc3">· PER·PBR은 시세 기준일 시가총액 ÷ 최근 확정 사업연도(연결 우선, 없으면 별도) 당기순이익·자본총계, ROE는 당기순이익 ÷ 자본총계로 계산했습니다.</span>
+      <span class="src-list" data-i18n="krSrc4">· 배당수익률은 OpenDART 사업보고서의 주당 현금배당금(보통주) ÷ 현재가로 계산했고, 은행·보험·증권 등 금융업 종목의 재무제표는 OpenDART 전자공시에서 보완했습니다.</span>
+      <span class="src-list" data-i18n="krSrc5">· 52주 최고/최저·외국인 보유율은 제공 API가 없어 –로 표시합니다.</span>
     </div>
     <div class="data-line" id="dataLine"></div>
   </footer>
@@ -383,7 +396,7 @@
 
 <div class="wrap" id="usView" hidden>
   <div class="us-banner">
-    <b>🇺🇸 미국주식 (SEC 재무)</b> · 출처: U.S. SEC EDGAR (10-K/10-Q) · 무료/상업적 이용 가능 · 주가 시세(PER/PBR/배당수익률) 미포함
+    <b data-i18n="usBannerB">🇺🇸 미국주식 (SEC 재무)</b><span data-i18n="usBannerRest"> · 출처: U.S. SEC EDGAR (10-K/10-Q) · 무료/상업적 이용 가능 · 주가 시세(PER/PBR/배당수익률) 미포함</span>
   </div>
   <div class="kpis" id="usKpis"></div>
   <div class="us-controls">
@@ -399,19 +412,19 @@
     </div>
   </div>
   <div class="summary">
-    <div><b id="usCnt">0</b>종목 <span id="usCntNote"></span></div>
+    <div><b id="usCnt">0</b><span data-i18n="unitStocks">종목</span> <span id="usCntNote"></span></div>
     <div class="right" id="usFilterNote"></div>
   </div>
   <main id="usList" aria-live="polite"></main>
   <footer class="disclaimer">
-    <b>본 앱은 U.S. SEC EDGAR 공시 재무·실적 지표를 정리해 제공하는 참고용 도구이며, 특정 종목의 매수·매도를 권유하지 않습니다.</b>
-    퀀트 점수는 입력된 지표를 상대 비교한 값으로 미래 수익을 보장하지 않습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.
+    <b data-i18n="usDiscB">본 앱은 U.S. SEC EDGAR 공시 재무·실적 지표를 정리해 제공하는 참고용 도구이며, 특정 종목의 매수·매도를 권유하지 않습니다.</b>
+    <span data-i18n="usDiscText">퀀트 점수는 입력된 지표를 상대 비교한 값으로 미래 수익을 보장하지 않습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.</span>
     <div class="source-note" id="usSourceNote">
-      <b>데이터 출처: U.S. SEC EDGAR (data.sec.gov companyfacts XBRL · 10-K/10-Q)</b>
-      <span class="src-list">· 미국 증권거래위원회(SEC) EDGAR 공개 데이터로 무료·상업적 이용이 가능하며, SEC Fair Access 규칙(초당 5회 이하 요청 · User-Agent 명시)을 지켜 수집합니다.</span>
-      <span class="src-list">· 주가 시세(PER·PBR·배당수익률)는 포함하지 않으며, 10-K/10-Q 공시 재무·실적 값만 사용합니다.</span>
-      <span class="src-list">· 최신 10-Q가 최신 10-K보다 최근이면 '최근 회계연도 + 당기 누적(YTD) − 전년 동기 누적'으로 TTM을 구성합니다. ROE=최신 순이익 ÷ 최신 자기자본, 영업이익률·순이익률=각 이익 ÷ 매출, 부채비율=총부채 ÷ 자기자본입니다.</span>
-      <span class="src-list">· 종합 점수(0~100)는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균이며, 값이 없는 항목은 빼고 남은 가중치를 다시 나눕니다. 금융업종은 부채안정성 항목을 점수에서 제외합니다.</span>
+      <b data-i18n="usSrcB">데이터 출처: U.S. SEC EDGAR (data.sec.gov companyfacts XBRL · 10-K/10-Q)</b>
+      <span class="src-list" data-i18n="usSrc1">· 미국 증권거래위원회(SEC) EDGAR 공개 데이터로 무료·상업적 이용이 가능하며, SEC Fair Access 규칙(초당 5회 이하 요청 · User-Agent 명시)을 지켜 수집합니다.</span>
+      <span class="src-list" data-i18n="usSrc2">· 주가 시세(PER·PBR·배당수익률)는 포함하지 않으며, 10-K/10-Q 공시 재무·실적 값만 사용합니다.</span>
+      <span class="src-list" data-i18n="usSrc3">· 최신 10-Q가 최신 10-K보다 최근이면 '최근 회계연도 + 당기 누적(YTD) − 전년 동기 누적'으로 TTM을 구성합니다. ROE=최신 순이익 ÷ 최신 자기자본, 영업이익률·순이익률=각 이익 ÷ 매출, 부채비율=총부채 ÷ 자기자본입니다.</span>
+      <span class="src-list" data-i18n="usSrc4">· 종합 점수(0~100)는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균이며, 값이 없는 항목은 빼고 남은 가중치를 다시 나눕니다. 금융업종은 부채안정성 항목을 점수에서 제외합니다.</span>
     </div>
     <div class="data-line" id="usDataLine"></div>
   </footer>
@@ -419,7 +432,7 @@
 
 <div class="wrap" id="cryptoView" hidden>
   <div class="c-banner">
-    <b>🪙 코인</b> · 출처: CoinMarketCap API (Basic) · 시가총액 상위 50종목 · 데이터 기준 <span id="cBannerAsOf">–</span> · 투자 참고용
+    <b data-i18n="cBannerB">🪙 코인</b><span data-i18n="cBannerMid"> · 출처: CoinMarketCap API (Basic) · 시가총액 상위 50종목 · 데이터 기준</span> <span id="cBannerAsOf">–</span><span data-i18n="cBannerTail"> · 투자 참고용</span>
   </div>
   <div class="kpis" id="cKpis"></div>
   <div class="us-controls">
@@ -434,19 +447,19 @@
     </div>
   </div>
   <div class="summary">
-    <div><b id="cCnt">0</b>종목 <span id="cCntNote"></span></div>
+    <div><b id="cCnt">0</b><span data-i18n="unitCoins">종목</span> <span id="cCntNote"></span></div>
     <div class="right" id="cFilterNote"></div>
   </div>
   <main id="cList" aria-live="polite"></main>
   <footer class="disclaimer">
-    <b>본 앱은 CoinMarketCap 공개 시세·공급량 지표를 정리해 제공하는 참고용 도구이며, 특정 코인의 매수·매도를 권유하지 않습니다.</b>
-    퀀트 점수는 입력된 지표를 상대 비교한 값으로 미래 수익을 보장하지 않습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.
+    <b data-i18n="cDiscB">본 앱은 CoinMarketCap 공개 시세·공급량 지표를 정리해 제공하는 참고용 도구이며, 특정 코인의 매수·매도를 권유하지 않습니다.</b>
+    <span data-i18n="cDiscText">퀀트 점수는 입력된 지표를 상대 비교한 값으로 미래 수익을 보장하지 않습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.</span>
     <div class="source-note" id="cSourceNote">
-      <b>데이터 출처: CoinMarketCap API (Basic · v1 listings/latest) · 시가총액 상위 50종목</b>
-      <span class="src-list">· CoinMarketCap Basic 플랜 무료 API(월 15,000크레딧)로 수집했으며, 요청 1회(1크레딧)로 상위 50종목을 받아옵니다.</span>
-      <span class="src-list">· 종합 점수(0~100)는 스테이블코인을 뺀 코인 안에서의 백분위 가중평균입니다: 중기 모멘텀(30일 등락률) 25% · 단기 모멘텀(7일 등락률) 20% · 장기 추세(90일 등락률) 15% · 유동성(24h 거래대금 ÷ 시가총액) 20% · 규모 안정성(log 시가총액) 20%.</span>
-      <span class="src-list">· 값이 없는 항목은 빼고 남은 가중치를 다시 나눠 계산하며, 스테이블코인은 달러 페그로 모멘텀 지표가 왜곡되므로 점수에서 제외합니다(score=null, grade=스테이블).</span>
-      <span class="src-list">· 유통비율은 유통량 ÷ 최대공급량(최대공급량이 없으면 총공급량)입니다. 달러(USD) 기준 표시이며 원화 환산은 포함하지 않습니다.</span>
+      <b data-i18n="cSrcB">데이터 출처: CoinMarketCap API (Basic · v1 listings/latest) · 시가총액 상위 50종목</b>
+      <span class="src-list" data-i18n="cSrc1">· CoinMarketCap Basic 플랜 무료 API(월 15,000크레딧)로 수집했으며, 요청 1회(1크레딧)로 상위 50종목을 받아옵니다.</span>
+      <span class="src-list" data-i18n="cSrc2">· 종합 점수(0~100)는 스테이블코인을 뺀 코인 안에서의 백분위 가중평균입니다: 중기 모멘텀(30일 등락률) 25% · 단기 모멘텀(7일 등락률) 20% · 장기 추세(90일 등락률) 15% · 유동성(24h 거래대금 ÷ 시가총액) 20% · 규모 안정성(log 시가총액) 20%.</span>
+      <span class="src-list" data-i18n="cSrc3">· 값이 없는 항목은 빼고 남은 가중치를 다시 나눠 계산하며, 스테이블코인은 달러 페그로 모멘텀 지표가 왜곡되므로 점수에서 제외합니다(score=null, grade=스테이블).</span>
+      <span class="src-list" data-i18n="cSrc4">· 유통비율은 유통량 ÷ 최대공급량(최대공급량이 없으면 총공급량)입니다. 달러(USD) 기준 표시이며 원화 환산은 포함하지 않습니다.</span>
     </div>
     <div class="data-line" id="cDataLine"></div>
   </footer>
@@ -473,6 +486,88 @@
 (function(){
   "use strict";
 
+  /* ───────────────────────── 언어 (한국어 / English) ───────────────────────── */
+  var LANG = "ko";
+  function isEn(){ return LANG === "en"; }
+  function loc(ko, en){ return LANG === "en" ? en : ko; }
+  function sourceModeText(m){
+    if(m === "내장 데이터") return loc("내장 데이터", "Built-in data");
+    if(m === "외부 JSON 연동") return loc("외부 JSON 연동", "External JSON");
+    return m;
+  }
+  var STATIC_EN = {
+    tabKr: "🇰🇷 KR Stocks",
+    tabUs: "🇺🇸 US Stocks (SEC)",
+    tabCrypto: "🪙 Crypto",
+    filterBtn: "Filter",
+    unitStocks: " stocks",
+    unitCoins: " coins",
+    krDiscB: "This app is a reference tool that organizes public financial and market data. It does not recommend buying or selling any specific stock.",
+    krDiscText: "Quant scores are relative comparisons of input metrics and do not guarantee future returns. Investment decisions and their outcomes are your own responsibility.",
+    krSrcB: "Data sources: Financial Services Commission (Public Data Portal OpenAPI · Stock Price Info / KRX Listed Info / Company Financial Info) · Financial Supervisory Service (OpenDART electronic disclosure · dividends and financials for financial companies)",
+    krSrc1: "· Stock Price Info / KRX Listed Info: Korea Open Government License Type 1 (attribution) / Company Financial Info: no restriction on use / OpenDART: provided by FSS (commercial use allowed).",
+    krSrc2: "· Data is updated once a day and reflects <b>the previous trading day</b>. (FSC notice: reflected after 13:00 one business day after the reference date)",
+    krSrc3: "· PER/PBR = market cap on the price date ÷ net income and total equity of the latest fiscal year (consolidated preferred, otherwise separate); ROE = net income ÷ total equity.",
+    krSrc4: "· Dividend yield = cash dividend per common share from OpenDART annual reports ÷ current price. Financial statements for banks, insurers and brokerages are supplemented from OpenDART disclosures.",
+    krSrc5: "· 52-week high/low and foreign ownership are not available from the API and are shown as –.",
+    usBannerB: "🇺🇸 US Stocks (SEC)",
+    usBannerRest: " · Source: U.S. SEC EDGAR (10-K/10-Q) · Free/commercial use · Excludes market prices (PER/PBR/dividend yield)",
+    usDiscB: "This app is a reference tool that organizes U.S. SEC EDGAR financial and earnings filing metrics. It does not recommend buying or selling any specific stock.",
+    usDiscText: "Quant scores are relative comparisons of input metrics and do not guarantee future returns. Investment decisions and their outcomes are your own responsibility.",
+    usSrcB: "Data source: U.S. SEC EDGAR (data.sec.gov companyfacts XBRL · 10-K/10-Q)",
+    usSrc1: "· U.S. SEC EDGAR public data is free for commercial use; collected in compliance with SEC Fair Access (≤ 5 requests/sec · User-Agent identified).",
+    usSrc2: "· Excludes market prices (PER, PBR, dividend yield); uses only financial and earnings figures from 10-K/10-Q filings.",
+    usSrc3: "· When the latest 10-Q is newer than the latest 10-K, TTM = latest fiscal year + current YTD − prior-year YTD. ROE = latest net income ÷ latest equity; operating/net margin = each profit ÷ revenue; debt ratio = total liabilities ÷ equity.",
+    usSrc4: "· Overall score (0–100) is a percentile weighted average: ROE 25% · operating margin 20% · net margin 20% · revenue growth 20% · debt stability 15%. Missing metrics are excluded and remaining weights renormalized. Financial companies exclude debt stability.",
+    cBannerB: "🪙 Crypto",
+    cBannerMid: " · Source: CoinMarketCap API (Basic) · Top 50 by market cap · Data as of",
+    cBannerTail: " · For reference only",
+    cDiscB: "This app is a reference tool that organizes public CoinMarketCap price and supply metrics. It does not recommend buying or selling any specific coin.",
+    cDiscText: "Quant scores are relative comparisons of input metrics and do not guarantee future returns. Investment decisions and their outcomes are your own responsibility.",
+    cSrcB: "Data source: CoinMarketCap API (Basic · v1 listings/latest) · Top 50 by market cap",
+    cSrc1: "· Collected via the free CoinMarketCap Basic API plan (15,000 credits/month); one request (1 credit) fetches the top 50 coins.",
+    cSrc2: "· Overall score (0–100) is a percentile weighted average across non-stablecoin coins: medium-term momentum (30d change) 25% · short-term momentum (7d change) 20% · long-term trend (90d change) 15% · liquidity (24h volume ÷ market cap) 20% · size stability (log market cap) 20%.",
+    cSrc3: "· Missing metrics are excluded and remaining weights renormalized; stablecoins are excluded from scoring because their USD peg distorts momentum metrics (score=null, grade=stable).",
+    cSrc4: "· Supply ratio = circulating supply ÷ max supply (total supply if no max). Values are shown in USD; KRW conversion is not included."
+  };
+  var ATTR_EN = {
+    marketSwitch: { "aria-label": "Market switch" },
+    q: { "placeholder": "Search name or code", "aria-label": "Search stocks" },
+    qClear: { "aria-label": "Clear search" },
+    tabs: { "aria-label": "Strategy presets" },
+    panel: { "aria-label": "Filter & sort" },
+    usQ: { "placeholder": "Search ticker or company (e.g. NVDA)", "aria-label": "Search US stocks" },
+    usQClear: { "aria-label": "Clear search" },
+    usChips: { "aria-label": "US stock filters" },
+    usSector: { "aria-label": "Select sector" },
+    usSort: { "aria-label": "Sort" },
+    cQ: { "placeholder": "Search ticker or coin (e.g. BTC, ETH)", "aria-label": "Search coins" },
+    cQClear: { "aria-label": "Clear search" },
+    cChips: { "aria-label": "Coin filters" },
+    cSort: { "aria-label": "Sort coins" },
+    sheetClose: { "aria-label": "Close" }
+  };
+  function applyStaticLang(){
+    var els = document.querySelectorAll("[data-i18n]");
+    for(var i = 0; i < els.length; i++){
+      var el = els[i], key = el.getAttribute("data-i18n");
+      if(el.__koHtml == null) el.__koHtml = el.innerHTML;
+      if(LANG === "en" && STATIC_EN[key] !== undefined) el.innerHTML = STATIC_EN[key];
+      else el.innerHTML = el.__koHtml;
+    }
+    var ids = Object.keys(ATTR_EN);
+    for(var j = 0; j < ids.length; j++){
+      var e = document.getElementById(ids[j]);
+      if(!e) continue;
+      if(!e.__koAttrs) e.__koAttrs = {};
+      var map = ATTR_EN[ids[j]];
+      for(var a in map){
+        if(!(a in e.__koAttrs)) e.__koAttrs[a] = e.getAttribute(a) || "";
+        e.setAttribute(a, LANG === "en" ? map[a] : e.__koAttrs[a]);
+      }
+    }
+  }
+
   /* ───────────────────────── 데이터 ───────────────────────── */
   var DATA = JSON.parse(document.getElementById("kr-quant-data").textContent);
   var META = DATA.meta || {};
@@ -484,10 +579,10 @@
 
   var W = { value: 0.35, quality: 0.30, dividend: 0.20, momentum: 0.15 };
   var COMPS = [
-    { key:"value",    label:"가치",   w:W.value,    desc:"PER·PBR이 낮을수록 높은 점수" },
-    { key:"quality",  label:"퀄리티", w:W.quality,  desc:"ROE·영업이익률이 높을수록 높은 점수" },
-    { key:"dividend", label:"배당",   w:W.dividend, desc:"배당수익률이 높을수록 높은 점수" },
-    { key:"momentum", label:"모멘텀", w:W.momentum, desc:"52주 가격 범위에서 현재가가 높을수록 높은 점수" }
+    { key:"value",    label:"가치",   labelEn:"Value",    w:W.value,    desc:"PER·PBR이 낮을수록 높은 점수", descEn:"Lower PER/PBR gives a higher score" },
+    { key:"quality",  label:"퀄리티", labelEn:"Quality",  w:W.quality,  desc:"ROE·영업이익률이 높을수록 높은 점수", descEn:"Higher ROE/operating margin gives a higher score" },
+    { key:"dividend", label:"배당",   labelEn:"Dividend", w:W.dividend, desc:"배당수익률이 높을수록 높은 점수", descEn:"Higher dividend yield gives a higher score" },
+    { key:"momentum", label:"모멘텀", labelEn:"Momentum", w:W.momentum, desc:"52주 가격 범위에서 현재가가 높을수록 높은 점수", descEn:"Higher current price within the 52-week range gives a higher score" }
   ];
 
   /* ───────────────────────── 숫자·포맷 도우미 ───────────────────────── */
@@ -500,14 +595,66 @@
     return p.join(".");
   }
   function pct(n, d){ return isNum(n) ? fmt(n, d === undefined ? 2 : d) + "%" : "–"; }
-  function won(n){ return isNum(n) ? fmt(n, 0) + "원" : "–"; }
+  function won(n){ return isNum(n) ? (LANG === "en" ? "₩" + fmt(n, 0) : fmt(n, 0) + "원") : "–"; }
+  function krw(v, d){
+    if(!isNum(v)) return "–";
+    var t = fmt(v, d === undefined ? 0 : d);
+    return LANG === "en" ? "₩" + t : t + "원";
+  }
   function capText(eok){
     if(!isNum(eok)) return "–";
+    if(LANG === "en"){
+      if(eok >= 10000){
+        var joE = eok / 10000;
+        return "₩" + (joE >= 100 ? fmt(joE, 0) : fmt(joE, 1)) + "T";
+      }
+      return "₩" + fmt(eok / 10, 1) + "B";
+    }
     if(eok >= 10000){
       var jo = eok / 10000;
       return (jo >= 100 ? fmt(jo, 0) : fmt(jo, 1)) + "조";
     }
     return fmt(eok, 0) + "억";
+  }
+  function ptsText(n){ return LANG === "en" ? n + " pts" : n + "점"; }
+  function basisText(v){
+    if(v == null) return "";
+    if(LANG !== "en") return String(v);
+    return String(v)
+      .replace(/(\d{4})\s*사업연도\s*연결/, "FY$1 consolidated")
+      .replace(/(\d{4})\s*사업연도\s*별도/, "FY$1 separate")
+      .replace(/(\d{4})\s*사업연도/, "FY$1")
+      .replace(/(\d{4})\s*회계연도/, "FY$1");
+  }
+  var US_SECTOR_EN = {
+    "에너지":"Energy", "산업재":"Industrials", "커뮤니케이션":"Communication Services",
+    "임의소비재":"Consumer Discretionary", "금융":"Financials", "필수소비재":"Consumer Staples",
+    "헬스케어":"Healthcare", "정보기술":"Information Technology"
+  };
+  function sectorText(v){ return LANG === "en" ? (US_SECTOR_EN[v] || v) : v; }
+  function periodBasisText(t){
+    if(LANG !== "en" || !t) return t || "";
+    return String(t)
+      .replace(/\((\d{4}-\d{2}-\d{2}) 기준/g, "(as of $1")
+      .replace(/최근 회계연도 \+ Q(\d) 누적 − 전년 동기 누적/g, "latest FY + Q$1 YTD − prior-year YTD")
+      .replace(/최근 4개 분기 누적\(TTM\)/g, "Last 4 quarters (TTM)")
+      .replace(/최신 분기 배당 (\$[\d.]+) × 4 \(연환산/g, "Latest quarterly dividend $1 × 4 (annualized")
+      .replace(/최근 회계연도/g, "Latest fiscal year")
+      .replace(/(\d{4}-\d{2}-\d{2}) 기준/g, "as of $1");
+  }
+  function liabilitiesBasisText(t){
+    if(LANG !== "en" || !t) return t || "";
+    return String(t).replace("(계산)", "(calculated)").replace("(부채총계)", "(total liabilities)");
+  }
+  var US_BASIS_NOTE_EN = {
+    "지주회사 재편으로 새 CIK(0002115436)의 최근 10-Q와 전신 CIK(0000034088, Exxon Mobil Corporation)의 10-K/10-Q 를 합쳐 계산":
+      "Combined from recent 10-Qs of the new CIK (0002115436) and 10-K/10-Qs of the predecessor CIK (0000034088, Exxon Mobil Corporation) after the holding-company reorganization",
+    "최신 분기(10-Q)와 최근 회계연도(10-K)의 기준이 달라(스핀오프·중단영업 재작성 등) 최근 회계연도 기준으로 표시":
+      "Shown on the latest fiscal-year basis because the latest quarter (10-Q) and latest fiscal year (10-K) use different bases (spin-off, discontinued-operations restatement, etc.)"
+  };
+  function basisNoteText(t){
+    if(LANG !== "en" || !t) return t || "";
+    return US_BASIS_NOTE_EN[t] || t;
   }
   function signClass(v){ if(!isNum(v) || Math.abs(v) < 0.005) return "flat"; return v > 0 ? "up" : "down"; }
   function signText(v, d){
@@ -582,26 +729,26 @@
 
   /* ───────────────────────── 상태 ───────────────────────── */
   var PRESETS = [
-    { id:"total",   name:"종합 퀀트",   emoji:"🏆", hint:"가치·퀄리티·배당·모멘텀 합산 점수 순",
+    { id:"total",   name:"종합 퀀트",   nameEn:"Overall Quant", emoji:"🏆", hint:"가치·퀄리티·배당·모멘텀 합산 점수 순", hintEn:"Combined value, quality, dividend & momentum score",
       f:{ market:"ALL", perMax:null, pbrMax:null, roeMin:null, divMin:null, sort:"score" } },
-    { id:"value",   name:"저평가 가치", emoji:"💎", hint:"PER 10배 이하 · PBR 1.5배 이하",
+    { id:"value",   name:"저평가 가치", nameEn:"Value", emoji:"💎", hint:"PER 10배 이하 · PBR 1.5배 이하", hintEn:"PER ≤ 10 · PBR ≤ 1.5",
       f:{ market:"ALL", perMax:10, pbrMax:1.5, roeMin:null, divMin:null, sort:"value" } },
-    { id:"dividend",name:"고배당",      emoji:"💰", hint:"배당수익률 3% 이상",
+    { id:"dividend",name:"고배당",      nameEn:"High Dividend", emoji:"💰", hint:"배당수익률 3% 이상", hintEn:"Dividend yield ≥ 3%",
       f:{ market:"ALL", perMax:null, pbrMax:null, roeMin:null, divMin:3, sort:"divYield" } },
-    { id:"quality", name:"퀄리티",      emoji:"🧬", hint:"ROE 15% 이상 · PBR 3배 이하",
+    { id:"quality", name:"퀄리티",      nameEn:"Quality", emoji:"🧬", hint:"ROE 15% 이상 · PBR 3배 이하", hintEn:"ROE ≥ 15% · PBR ≤ 3",
       f:{ market:"ALL", perMax:null, pbrMax:3, roeMin:15, divMin:null, sort:"quality" } }
   ];
   var SORTS = [
-    { id:"score",    name:"종합 퀀트 점수",     get:function(s){ return s.score; }, dir:-1 },
-    { id:"value",    name:"가치 점수",         get:function(s){ return s.parts.value; }, dir:-1 },
-    { id:"quality",  name:"퀄리티 점수",       get:function(s){ return s.parts.quality; }, dir:-1 },
-    { id:"divYield", name:"배당수익률 높은순",  get:function(s){ return s.divYield; }, dir:-1 },
-    { id:"per",      name:"PER 낮은순",        get:function(s){ return (isNum(s.per) && s.per > 0) ? s.per : null; }, dir:1 },
-    { id:"pbr",      name:"PBR 낮은순",        get:function(s){ return (isNum(s.pbr) && s.pbr > 0) ? s.pbr : null; }, dir:1 },
-    { id:"roe",      name:"ROE 높은순",        get:function(s){ return s.roe; }, dir:-1 },
-    { id:"cap",      name:"시가총액 큰순",      get:function(s){ return s.marketCapEok; }, dir:-1 },
-    { id:"change",   name:"등락률 높은순",      get:function(s){ return s.change; }, dir:-1 },
-    { id:"name",     name:"이름 가나다순",      get:function(s){ return s.name; }, dir:1 }
+    { id:"score",    name:"종합 퀀트 점수",     nameEn:"Overall Quant Score", get:function(s){ return s.score; }, dir:-1 },
+    { id:"value",    name:"가치 점수",         nameEn:"Value Score", get:function(s){ return s.parts.value; }, dir:-1 },
+    { id:"quality",  name:"퀄리티 점수",       nameEn:"Quality Score", get:function(s){ return s.parts.quality; }, dir:-1 },
+    { id:"divYield", name:"배당수익률 높은순",  nameEn:"Dividend Yield (High)", get:function(s){ return s.divYield; }, dir:-1 },
+    { id:"per",      name:"PER 낮은순",        nameEn:"PER (Low)", get:function(s){ return (isNum(s.per) && s.per > 0) ? s.per : null; }, dir:1 },
+    { id:"pbr",      name:"PBR 낮은순",        nameEn:"PBR (Low)", get:function(s){ return (isNum(s.pbr) && s.pbr > 0) ? s.pbr : null; }, dir:1 },
+    { id:"roe",      name:"ROE 높은순",        nameEn:"ROE (High)", get:function(s){ return s.roe; }, dir:-1 },
+    { id:"cap",      name:"시가총액 큰순",      nameEn:"Market Cap (High)", get:function(s){ return s.marketCapEok; }, dir:-1 },
+    { id:"change",   name:"등락률 높은순",      nameEn:"Change % (High)", get:function(s){ return s.change; }, dir:-1 },
+    { id:"name",     name:"이름 가나다순",      nameEn:"Name (A–Z)", get:function(s){ return s.name; }, dir:1 }
   ];
   var STORE_KEY = "krquant.v1";
   var state = {
@@ -679,7 +826,7 @@
     el.innerHTML = PRESETS.map(function(p){
       var na = (p.id === "dividend" && !hasMetric("divYield"));
       return '<button class="tab" role="tab" data-preset="' + p.id + '" aria-selected="' + (state.preset === p.id) + '"' +
-        (na ? ' title="배당수익률 지표가 현재 데이터 출처에서 제공되지 않습니다"' : '') + '>' +
+        (na ? ' title="' + loc("배당수익률 지표가 현재 데이터 출처에서 제공되지 않습니다", "Dividend yield is not available from the current data source") + '"' : '') + '>' +
         '<span aria-hidden="true">' + p.emoji + '</span>' + esc(p.name) +
         '<span class="n' + (na ? ' na' : '') + '">' + (na ? '–' : presetCount(p)) + '</span></button>';
     }).join("");
@@ -691,7 +838,7 @@
   /* ───────────────────────── 렌더: 필터 패널 ───────────────────────── */
   function slider(id, label, min, max, step, val, fmtFn, zeroLabel, disabled){
     var v = isNum(val) ? val : min;
-    var outText = disabled ? "제공 자료 없음" : (v <= min ? (zeroLabel || label + " 제한 없음") : fmtFn(v));
+    var outText = disabled ? loc("제공 자료 없음", "Not available") : (v <= min ? (zeroLabel || label + loc(" 제한 없음", " No limit")) : fmtFn(v));
     return '<div class="field"><div class="field-top"><label for="' + id + '">' + label + '</label>' +
       '<output id="' + id + 'Out">' + outText + '</output></div>' +
       '<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '" ' +
@@ -702,25 +849,27 @@
     var pbrVal = isNum(state.pbrMax) ? state.pbrMax : 0;
     var roeVal = isNum(state.roeMin) ? state.roeMin : -10;
     var divVal = isNum(state.divMin) ? state.divMin : 0;
+    var noLimit = loc("제한 없음", "No limit");
+    var suffixX = loc("배", "x");
     document.getElementById("panel").innerHTML =
       '<div class="grab"><i></i></div>' +
-      '<div class="panel-head"><b>필터·정렬</b><button class="x" id="fX" aria-label="필터 닫기">✕</button></div>' +
-      '<div class="field"><div class="field-top"><label>시장</label></div>' +
-        '<div style="display:flex;gap:8px" role="group" aria-label="시장 선택">' +
-        [["ALL","전체"],["KOSPI","KOSPI"],["KOSDAQ","KOSDAQ"]].map(function(m){
+      '<div class="panel-head"><b>' + loc("필터·정렬", "Filter & Sort") + '</b><button class="x" id="fX" aria-label="' + loc("필터 닫기", "Close filter") + '">✕</button></div>' +
+      '<div class="field"><div class="field-top"><label>' + loc("시장", "Market") + '</label></div>' +
+        '<div style="display:flex;gap:8px" role="group" aria-label="' + loc("시장 선택", "Select market") + '">' +
+        [["ALL",loc("전체","All")],["KOSPI","KOSPI"],["KOSDAQ","KOSDAQ"]].map(function(m){
           return '<button class="tab" data-market="' + m[0] + '" aria-selected="' + (state.market === m[0]) + '" style="flex:1;justify-content:center">' + m[1] + '</button>';
         }).join("") + '</div></div>' +
-      slider("fPer", "PER 상한", 0, 50, 1, perVal, function(v){ return "≤ " + v + "배"; }, "제한 없음") +
-      slider("fPbr", "PBR 상한", 0, 10, 0.1, pbrVal, function(v){ return "≤ " + v.toFixed(1) + "배"; }, "제한 없음") +
-      slider("fRoe", "ROE 하한", -10, 60, 1, roeVal, function(v){ return "≥ " + v + "%"; }, "제한 없음") +
-      slider("fDiv", "최소 배당수익률" + (hasMetric("divYield") ? "" : " (자료 없음)"), 0, 8, 0.5, divVal, function(v){ return "≥ " + v.toFixed(1) + "%"; }, "제한 없음", !hasMetric("divYield")) +
-      '<div class="field"><div class="field-top"><label for="fSort">정렬</label></div>' +
+      slider("fPer", loc("PER 상한", "Max PER"), 0, 50, 1, perVal, function(v){ return "≤ " + v + suffixX; }, noLimit) +
+      slider("fPbr", loc("PBR 상한", "Max PBR"), 0, 10, 0.1, pbrVal, function(v){ return "≤ " + v.toFixed(1) + suffixX; }, noLimit) +
+      slider("fRoe", loc("ROE 하한", "Min ROE"), -10, 60, 1, roeVal, function(v){ return "≥ " + v + "%"; }, noLimit) +
+      slider("fDiv", loc("최소 배당수익률", "Min Dividend Yield") + (hasMetric("divYield") ? "" : loc(" (자료 없음)", " (n/a)")), 0, 8, 0.5, divVal, function(v){ return "≥ " + v.toFixed(1) + "%"; }, noLimit, !hasMetric("divYield")) +
+      '<div class="field"><div class="field-top"><label for="fSort">' + loc("정렬", "Sort") + '</label></div>' +
         '<select id="fSort">' + SORTS.map(function(s){
           return '<option value="' + s.id + '"' + (state.sort === s.id ? " selected" : "") + '>' + s.name + '</option>';
         }).join("") + '</select></div>' +
-      '<div class="panel-foot"><button class="ghost" id="fReset">조건 초기화</button>' +
+      '<div class="panel-foot"><button class="ghost" id="fReset">' + loc("조건 초기화", "Reset filters") + '</button>' +
         '<div class="cnt-line" id="fCnt"></div>' +
-        '<button class="ghost apply" id="fClose">결과 보기</button></div>';
+        '<button class="ghost apply" id="fClose">' + loc("결과 보기", "View results") + '</button></div>';
 
     Array.prototype.forEach.call(document.querySelectorAll("#panel [data-market]"), function(b){
       b.addEventListener("click", function(){ state.market = b.getAttribute("data-market"); markPresetDirty(); renderAll(); });
@@ -736,16 +885,16 @@
       });
       el.addEventListener("change", function(){ renderTabs(); });
     }
-    hook("fPer", "perMax", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? "제한 없음" : "≤ " + v + "배"; });
-    hook("fPbr", "pbrMax", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? "제한 없음" : "≤ " + (+v).toFixed(1) + "배"; });
-    hook("fRoe", "roeMin", function(v){ var n = +v; return n <= -10 ? null : n; }, function(v){ return +v <= -10 ? "제한 없음" : "≥ " + v + "%"; });
-    hook("fDiv", "divMin", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? "제한 없음" : "≥ " + (+v).toFixed(1) + "%"; });
+    hook("fPer", "perMax", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? noLimit : "≤ " + v + suffixX; });
+    hook("fPbr", "pbrMax", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? noLimit : "≤ " + (+v).toFixed(1) + suffixX; });
+    hook("fRoe", "roeMin", function(v){ var n = +v; return n <= -10 ? null : n; }, function(v){ return +v <= -10 ? noLimit : "≥ " + v + "%"; });
+    hook("fDiv", "divMin", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? noLimit : "≥ " + (+v).toFixed(1) + "%"; });
     var sel = document.getElementById("fSort");
     if(sel) sel.addEventListener("change", function(){ state.sort = sel.value; markPresetDirty(); renderList(); renderTabs(); updatePanelCount(); });
     var rs = document.getElementById("fReset");
     if(rs) rs.addEventListener("click", function(){
       state.market = "ALL"; state.perMax = null; state.pbrMax = null; state.roeMin = null; state.divMin = null;
-      state.sort = "score"; state.preset = "custom"; renderAll(); toast("필터를 초기화했습니다");
+      state.sort = "score"; state.preset = "custom"; renderAll(); toast(loc("필터를 초기화했습니다", "Filters reset"));
     });
     var cl = document.getElementById("fClose");
     if(cl) cl.addEventListener("click", function(){ togglePanel(false); });
@@ -755,7 +904,7 @@
   }
   function updatePanelCount(){
     var el = document.getElementById("fCnt");
-    if(el) el.textContent = filtered().length + "종목 보기";
+    if(el){ var n = filtered().length; el.textContent = loc(n + "종목 보기", "View " + n + " stocks"); }
   }
   function markPresetDirty(){
     var p = null;
@@ -795,32 +944,35 @@
     if(isNum(s.per) && s.per > 0) met.push('<span class="m"><i>PER</i><b>' + fmt(s.per, s.per >= 100 ? 0 : 2) + '</b></span>');
     if(isNum(s.pbr)) met.push('<span class="m"><i>PBR</i><b>' + fmt(s.pbr, 2) + '</b></span>');
     if(isNum(s.roe)) met.push('<span class="m"><i>ROE</i><b>' + fmt(s.roe, 1) + '%</b></span>');
-    if(isNum(s.divYield) && s.divYield > 0) met.push('<span class="m"><i>배당</i><b>' + fmt(s.divYield, 2) + '%</b></span>');
-    if(isNum(s.marketCapEok)) met.push('<span class="m"><i>시총</i><b>' + capText(s.marketCapEok) + '</b></span>');
+    if(isNum(s.divYield) && s.divYield > 0) met.push('<span class="m"><i>' + loc("배당", "Div") + '</i><b>' + fmt(s.divYield, 2) + '%</b></span>');
+    if(isNum(s.marketCapEok)) met.push('<span class="m"><i>' + loc("시총", "Mkt Cap") + '</i><b>' + capText(s.marketCapEok) + '</b></span>');
     var sc = isNum(s.score) ? Math.round(s.score) : null;
     var scHTML = sc === null
-      ? '<div class="score"><span class="badge" style="background:var(--card-2);color:var(--ink-3)">점수 산출 불가</span></div>'
+      ? '<div class="score"><span class="badge" style="background:var(--card-2);color:var(--ink-3)">' + loc("점수 산출 불가", "No score") + '</span></div>'
       : '<div class="score"><div class="bar"><span style="width:' + sc + '%"></span></div>' +
-        '<div class="badge">' + gradeShort(sc) + '</div><b>' + sc + '점</b></div>';
-    return '<button class="row" data-code="' + esc(s.code) + '" aria-label="' + esc(s.name) + ' 상세 보기">' +
+        '<div class="badge">' + gradeShort(sc) + '</div><b>' + ptsText(sc) + '</b></div>';
+    return '<button class="row" data-code="' + esc(s.code) + '" aria-label="' + esc(s.name) + loc(" 상세 보기", " — view details") + '">' +
       '<div class="row-top">' +
         '<span class="rank' + (i < 3 ? " top" : "") + '">' + (i + 1) + '</span>' +
         '<div class="nm"><b>' + esc(s.name) + '</b><div class="sub">' + esc(s.market) + ' · ' + esc(s.code) + '</div></div>' +
-        '<div class="px"><b>' + fmt(s.price, 0) + '원</b><span class="chg ' + cls + '">' + signText(s.change) + '</span></div>' +
+        '<div class="px"><b>' + krw(s.price, 0) + '</b><span class="chg ' + cls + '">' + signText(s.change) + '</span></div>' +
       '</div>' +
       (met.length ? '<div class="metrics">' + met.join("") + '</div>' : '') + scHTML +
       '</button>';
   }
   function gradeShort(sc){
-    if(sc >= 80) return "매우 우수"; if(sc >= 70) return "우수";
-    if(sc >= 55) return "양호"; if(sc >= 40) return "보통"; return "낮음";
+    if(sc >= 80) return loc("매우 우수", "Top");
+    if(sc >= 70) return loc("우수", "Strong");
+    if(sc >= 55) return loc("양호", "Good");
+    if(sc >= 40) return loc("보통", "Fair");
+    return loc("낮음", "Weak");
   }
   function gradeLong(sc){
-    if(sc >= 80) return "최상위권 — 전략 지표가 고르게 좋습니다";
-    if(sc >= 70) return "상위권 — 핵심 지표가 대체로 우수합니다";
-    if(sc >= 55) return "중상위권 — 일부 지표가 양호합니다";
-    if(sc >= 40) return "중위권 — 지표가 엇갈립니다";
-    return "하위권 — 전략 지표가 대체로 약합니다";
+    if(sc >= 80) return loc("최상위권 — 전략 지표가 고르게 좋습니다", "Top tier — strategy metrics are consistently strong");
+    if(sc >= 70) return loc("상위권 — 핵심 지표가 대체로 우수합니다", "Upper tier — key metrics are mostly strong");
+    if(sc >= 55) return loc("중상위권 — 일부 지표가 양호합니다", "Above average — several metrics are solid");
+    if(sc >= 40) return loc("중위권 — 지표가 엇갈립니다", "Middle tier — metrics are mixed");
+    return loc("하위권 — 전략 지표가 대체로 약합니다", "Lower tier — strategy metrics are mostly weak");
   }
 
   function renderList(){
@@ -828,7 +980,7 @@
     var cnt = document.getElementById("cnt");
     var note = document.getElementById("cntNote");
     cnt.textContent = rows.length;
-    note.textContent = "/ 전체 " + ALL.length + "종목";
+    note.textContent = loc("/ 전체 " + ALL.length + "종목", "/ " + ALL.length + " total");
     var sortDef = SORTS[0];
     for(var i=0;i<SORTS.length;i++) if(SORTS[i].id === state.sort) sortDef = SORTS[i];
     document.getElementById("sortNote").textContent = sortDef.name + " ▾";
@@ -837,10 +989,10 @@
     if(!rows.length){
       var noDiv = (state.preset === "dividend" && !hasMetric("divYield"));
       var emptyMsg = noDiv
-        ? "배당수익률 지표는 현재 데이터 출처에서 제공하지 않아<br>고배당 종목을 찾을 수 없습니다."
-        : "조건에 맞는 종목이 없습니다.<br>필터를 조금 넓혀 보세요.";
+        ? loc("배당수익률 지표는 현재 데이터 출처에서 제공하지 않아<br>고배당 종목을 찾을 수 없습니다.", "Dividend yield is not available from the current data source,<br>so high-dividend stocks cannot be listed.")
+        : loc("조건에 맞는 종목이 없습니다.<br>필터를 조금 넓혀 보세요.", "No stocks match your filters.<br>Try broadening them.");
       list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>' + emptyMsg + '</p>' +
-        '<button class="btn-primary" id="emptyReset">' + (noDiv ? "종합 퀀트 보기" : "필터 초기화") + '</button></div>';
+        '<button class="btn-primary" id="emptyReset">' + (noDiv ? loc("종합 퀀트 보기", "Show Overall Quant") : loc("필터 초기화", "Reset filters")) + '</button></div>';
       var er = document.getElementById("emptyReset");
       if(er) er.addEventListener("click", function(){ applyPreset("total"); });
       return;
@@ -873,7 +1025,7 @@
       var val = isNum(v) ? Math.round(v) : null;
       var txt = componentNote(s, c.key, v);
       return '<div class="comp"><div class="comp-top"><div>' + c.label + ' <span style="font-weight:600">(' + Math.round(c.w * 100) + '%)</span></div>' +
-        '<span>' + (val === null ? "자료 없음" : val + "점") + '</span></div>' +
+        '<span>' + (val === null ? loc("자료 없음", "No data") : ptsText(val)) + '</span></div>' +
         '<div class="bar"><span style="width:' + (val === null ? 0 : val) + '%"></span></div>' +
         '<p>' + txt + '</p></div>';
     }).join("");
@@ -882,7 +1034,9 @@
     if(!isNum(v)) return null;
     var r = rankOf(dist, v) * 100;
     var p = lowBetter ? 100 - r : r;
-    var word = p >= 80 ? "상위 " + Math.round(100 - p) + "%" : (p <= 20 ? "하위 " + Math.round(p) + "%" : "중간권(" + Math.round(p) + "점)");
+    var word = LANG === "en"
+      ? (p >= 80 ? "top " + Math.round(100 - p) + "%" : (p <= 20 ? "bottom " + Math.round(p) + "%" : "middle (" + Math.round(p) + " pts)"))
+      : (p >= 80 ? "상위 " + Math.round(100 - p) + "%" : (p <= 20 ? "하위 " + Math.round(p) + "%" : "중간권(" + Math.round(p) + "점)"));
     return { pos: p, text: word, n: dist.length };
   }
   function componentNote(s, key, v){
@@ -890,43 +1044,64 @@
       var out = [];
       if(isNum(s.per) && s.per > 0){
         var rp = pctLine(s.per, DIST.per, true);
-        out.push("PER " + fmt(s.per, 2) + "배 → " + (rp.pos >= 50 ? "상대적으로 낮은 편(낮을수록 가치주)" : "상대적으로 높은 편") + " [" + rankWords(rp.pos, true) + "]");
-      } else out.push("PER 자료 없음(적자 또는 미제공)");
+        out.push(LANG === "en"
+          ? "PER " + fmt(s.per, 2) + "x → relatively low (lower is better for value) [" + rankWords(rp.pos, true) + "]"
+          : "PER " + fmt(s.per, 2) + "배 → " + (rp.pos >= 50 ? "상대적으로 낮은 편(낮을수록 가치주)" : "상대적으로 높은 편") + " [" + rankWords(rp.pos, true) + "]");
+      } else out.push(loc("PER 자료 없음(적자 또는 미제공)", "No PER data (loss or not available)"));
       if(isNum(s.pbr) && s.pbr > 0){
         var rb = pctLine(s.pbr, DIST.pbr, true);
-        out.push("PBR " + fmt(s.pbr, 2) + "배 → 순자산 대비 " + (rp2(s.pbr)) + " [" + rankWords(rb.pos, true) + "]");
+        out.push(LANG === "en"
+          ? "PBR " + fmt(s.pbr, 2) + "x → vs. book value: " + rp2(s.pbr) + " [" + rankWords(rb.pos, true) + "]"
+          : "PBR " + fmt(s.pbr, 2) + "배 → 순자산 대비 " + (rp2(s.pbr)) + " [" + rankWords(rb.pos, true) + "]");
       }
       return out.join("<br>");
     }
     if(key === "quality"){
       var q = [];
-      q.push(isNum(s.roe) ? "ROE " + fmt(s.roe, 2) + "% (" + (s.finYear || "최근") + " 회계연도) [" + rankWords(pctLine(s.roe, DIST.roe).pos) + "]" : "ROE 자료 없음");
-      q.push(isNum(s.opMargin) ? "영업이익률 " + fmt(s.opMargin, 2) + "% [" + rankWords(pctLine(s.opMargin, DIST.opMargin).pos) + "]" : "영업이익률 자료 없음");
+      q.push(isNum(s.roe)
+        ? loc("ROE " + fmt(s.roe, 2) + "% (" + (s.finYear || "최근") + " 회계연도) [" + rankWords(pctLine(s.roe, DIST.roe).pos) + "]",
+              "ROE " + fmt(s.roe, 2) + "% (" + (s.finYear ? "FY" + s.finYear : "latest") + ") [" + rankWords(pctLine(s.roe, DIST.roe).pos) + "]")
+        : loc("ROE 자료 없음", "No ROE data"));
+      q.push(isNum(s.opMargin)
+        ? loc("영업이익률 " + fmt(s.opMargin, 2) + "% [" + rankWords(pctLine(s.opMargin, DIST.opMargin).pos) + "]",
+              "Operating margin " + fmt(s.opMargin, 2) + "% [" + rankWords(pctLine(s.opMargin, DIST.opMargin).pos) + "]")
+        : loc("영업이익률 자료 없음", "No operating margin data"));
       return q.join("<br>");
     }
     if(key === "dividend"){
       if(isNum(s.divYield) && s.divYield > 0){
-        return "배당수익률 " + fmt(s.divYield, 2) + "%" + (isNum(s.dps) ? " (주당 " + fmt(s.dps, 0) + "원, " + (s.divBasis || "") + " 기준)" : "") +
-          " [" + rankWords(pctLine(s.divYield, DIST.divYield).pos) + "]";
+        return LANG === "en"
+          ? "Dividend yield " + fmt(s.divYield, 2) + "%" + (isNum(s.dps) ? " (DPS " + krw(s.dps, 0) + ", " + basisText(s.divBasis) + " basis)" : "") +
+            " [" + rankWords(pctLine(s.divYield, DIST.divYield).pos) + "]"
+          : "배당수익률 " + fmt(s.divYield, 2) + "%" + (isNum(s.dps) ? " (주당 " + fmt(s.dps, 0) + "원, " + (s.divBasis || "") + " 기준)" : "") +
+            " [" + rankWords(pctLine(s.divYield, DIST.divYield).pos) + "]";
       }
-      return metaUnavailable("divYield") ? "배당수익률은 현재 데이터 출처에서 제공하지 않는 항목입니다." : "배당 지급 이력이 없거나 OpenDART 배당 공시 자료가 없습니다.";
+      return metaUnavailable("divYield")
+        ? loc("배당수익률은 현재 데이터 출처에서 제공하지 않는 항목입니다.", "Dividend yield is not provided by the current data source.")
+        : loc("배당 지급 이력이 없거나 OpenDART 배당 공시 자료가 없습니다.", "No dividend history or OpenDART dividend disclosure available.");
     }
     if(key === "momentum"){
       if(isNum(s.range52Pos)){
-        return "52주 범위 내 현재가 위치 " + fmt(s.range52Pos, 1) + "% (최저 " + fmt(s.low52, 0) + "원 ~ 최고 " + fmt(s.high52, 0) + "원)";
+        return loc("52주 범위 내 현재가 위치 " + fmt(s.range52Pos, 1) + "% (최저 " + fmt(s.low52, 0) + "원 ~ 최고 " + fmt(s.high52, 0) + "원)",
+                   "Position in 52-week range " + fmt(s.range52Pos, 1) + "% (low " + krw(s.low52, 0) + " – high " + krw(s.high52, 0) + ")");
       }
-      return metaUnavailable("range52Pos") ? "52주 최고·최저가는 제공 API에 없는 항목입니다." : "52주 가격 범위 자료가 없습니다.";
+      return metaUnavailable("range52Pos")
+        ? loc("52주 최고·최저가는 제공 API에 없는 항목입니다.", "52-week high/low is not available from the data API.")
+        : loc("52주 가격 범위 자료가 없습니다.", "No 52-week range data.");
     }
     return "";
   }
-  function rp2(pbr){ return pbr < 1 ? "저평가(1배 미만)" : (pbr < 2 ? "1~2배 구간" : "2배 이상"); }
+  function rp2(pbr){
+    if(LANG === "en") return pbr < 1 ? "undervalued (<1x)" : (pbr < 2 ? "1–2x range" : "above 2x");
+    return pbr < 1 ? "저평가(1배 미만)" : (pbr < 2 ? "1~2배 구간" : "2배 이상");
+  }
   function rankWords(pos, lowBetter){
-    if(!isNum(pos)) return "비교 불가";
-    if(pos >= 90) return "매우 우수";
-    if(pos >= 70) return "우수";
-    if(pos >= 45) return "보통";
-    if(pos >= 25) return "다소 약함";
-    return "약함";
+    if(!isNum(pos)) return loc("비교 불가", "N/A");
+    if(pos >= 90) return loc("매우 우수", "Top");
+    if(pos >= 70) return loc("우수", "Strong");
+    if(pos >= 45) return loc("보통", "Fair");
+    if(pos >= 25) return loc("다소 약함", "Somewhat weak");
+    return loc("약함", "Weak");
   }
 
   function openSheet(code){
@@ -940,65 +1115,77 @@
       '<circle cx="59" cy="59" r="51" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" ' +
         'stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - (sc === null ? 0 : sc) / 100)) + '"/></svg>' +
       '<div class="val"><b>' + (sc === null ? "–" : sc) + '</b></div></div>' +
-      '<div class="ring-cap">100점 만점</div>';
+      '<div class="ring-cap">' + loc("100점 만점", "out of 100") + '</div>';
 
     var cls = signClass(s.change);
     var rows = [];
+    var en = LANG === "en";
+    var uWon = en ? "" : '<small>원</small>';
+    var uBae = en ? "" : '<small>배</small>';
+    var uPct = '<small>%</small>';
     function cell(k, v){ rows.push('<div><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'); }
-    cell("현재가", fmt(s.price, 0) + '<small>원</small>');
-    cell("등락률", '<span class="' + cls + '">' + signText(s.change) + '</span>');
-    cell("시가총액", capText(s.marketCapEok));
-    cell("거래대금", isNum(s.tradeValueEok) ? capText(s.tradeValueEok) : "–");
-    cell("PER", (isNum(s.per) && s.per > 0) ? fmt(s.per, 2) + '<small>배</small>' : "–");
-    cell("PBR", isNum(s.pbr) ? fmt(s.pbr, 2) + '<small>배</small>' : "–");
-    cell("EPS", isNum(s.eps) ? fmt(s.eps, 0) + '<small>원</small>' : "–");
-    cell("BPS", isNum(s.bps) ? fmt(s.bps, 0) + '<small>원</small>' : "–");
-    cell("ROE", isNum(s.roe) ? fmt(s.roe, 2) + '<small>%</small>' : "–");
-    cell("영업이익률", isNum(s.opMargin) ? fmt(s.opMargin, 2) + '<small>%</small>' : "–");
-    cell("배당수익률", isNum(s.divYield) ? fmt(s.divYield, 2) + '<small>%</small>' : "–");
-    cell("주당배당금", isNum(s.dps) ? fmt(s.dps, 0) + '<small>원</small>' : "–");
-    cell("52주 최고", isNum(s.high52) ? fmt(s.high52, 0) + '<small>원</small>' : "–");
-    cell("52주 최저", isNum(s.low52) ? fmt(s.low52, 0) + '<small>원</small>' : "–");
-    cell("외국인 보유율", isNum(s.foreignRate) ? fmt(s.foreignRate, 2) + '<small>%</small>' : "–");
-    cell("부채비율", isNum(s.debtRatio) ? fmt(s.debtRatio, 1) + '<small>%</small>' : "–");
+    function cellWon(v, d){ return isNum(v) ? (en ? krw(v, d) : fmt(v, d === undefined ? 0 : d) + uWon) : "–"; }
+    cell(loc("현재가", "Price"), cellWon(s.price, 0));
+    cell(loc("등락률", "Change"), '<span class="' + cls + '">' + signText(s.change) + '</span>');
+    cell(loc("시가총액", "Market Cap"), capText(s.marketCapEok));
+    cell(loc("거래대금", "Trading Value"), isNum(s.tradeValueEok) ? capText(s.tradeValueEok) : "–");
+    cell("PER", (isNum(s.per) && s.per > 0) ? fmt(s.per, 2) + uBae : "–");
+    cell("PBR", isNum(s.pbr) ? fmt(s.pbr, 2) + uBae : "–");
+    cell("EPS", cellWon(s.eps, 0));
+    cell("BPS", cellWon(s.bps, 0));
+    cell("ROE", isNum(s.roe) ? fmt(s.roe, 2) + uPct : "–");
+    cell(loc("영업이익률", "Operating Margin"), isNum(s.opMargin) ? fmt(s.opMargin, 2) + uPct : "–");
+    cell(loc("배당수익률", "Dividend Yield"), isNum(s.divYield) ? fmt(s.divYield, 2) + uPct : "–");
+    cell(loc("주당배당금", "DPS"), cellWon(s.dps, 0));
+    cell(loc("52주 최고", "52W High"), cellWon(s.high52, 0));
+    cell(loc("52주 최저", "52W Low"), cellWon(s.low52, 0));
+    cell(loc("외국인 보유율", "Foreign Ownership"), isNum(s.foreignRate) ? fmt(s.foreignRate, 2) + uPct : "–");
+    cell(loc("부채비율", "Debt Ratio"), isNum(s.debtRatio) ? fmt(s.debtRatio, 1) + uPct : "–");
     if(s.finYear){
-      cell("매출액", isNum(s.revenue) ? capText(s.revenue) : "–");
-      cell("영업이익", isNum(s.opProfit) ? capText(s.opProfit) : "–");
-      cell("당기순이익", isNum(s.netIncome) ? capText(s.netIncome) : "–");
-      cell("자산총계", isNum(s.totalAssets) ? capText(s.totalAssets) : "–");
-      cell("부채총계", isNum(s.totalLiab) ? capText(s.totalLiab) : "–");
-      cell("자본총계", isNum(s.totalEquity) ? capText(s.totalEquity) : "–");
+      cell(loc("매출액", "Revenue"), isNum(s.revenue) ? capText(s.revenue) : "–");
+      cell(loc("영업이익", "Operating Income"), isNum(s.opProfit) ? capText(s.opProfit) : "–");
+      cell(loc("당기순이익", "Net Income"), isNum(s.netIncome) ? capText(s.netIncome) : "–");
+      cell(loc("자산총계", "Total Assets"), isNum(s.totalAssets) ? capText(s.totalAssets) : "–");
+      cell(loc("부채총계", "Total Liabilities"), isNum(s.totalLiab) ? capText(s.totalLiab) : "–");
+      cell(loc("자본총계", "Total Equity"), isNum(s.totalEquity) ? capText(s.totalEquity) : "–");
     }
 
     var basis = [];
-    if(s.perBasis) basis.push("PER·PBR " + s.perBasis);
-    if(s.divBasis) basis.push("배당 " + s.divBasis);
-    if(s.finYear) basis.push("ROE·이익률 " + s.finYear + " 회계연도");
-    if(s.finYear) basis.push("EPS·BPS 상장주식수 기준");
+    if(s.perBasis) basis.push("PER·PBR " + basisText(s.perBasis));
+    if(s.divBasis) basis.push(loc("배당 ", "Dividend ") + basisText(s.divBasis));
+    if(s.finYear) basis.push(loc("ROE·이익률 " + s.finYear + " 회계연도", "ROE & margins: FY" + s.finYear));
+    if(s.finYear) basis.push(loc("EPS·BPS 상장주식수 기준", "EPS/BPS based on shares outstanding"));
     var extraNotes = "";
     if(!s.finYear && META.noFinancials){
-      extraNotes += '<div class="src">※ 이 종목은 금융위원회 기업 재무정보 API와 금융감독원 OpenDART 전자공시에서 재무제표를 찾지 못해 재무·밸류에이션 지표를 –로 표시합니다.</div>';
+      extraNotes += '<div class="src">' + loc("※ 이 종목은 금융위원회 기업 재무정보 API와 금융감독원 OpenDART 전자공시에서 재무제표를 찾지 못해 재무·밸류에이션 지표를 –로 표시합니다.",
+        "※ Financial statements for this stock were not found in the FSC company financial API or FSS OpenDART disclosures, so financial and valuation metrics are shown as –.") + '</div>';
     }
     if(metaUnavailable("divYield")){
-      extraNotes += '<div class="src">※ ' + esc(META.unavailableNote || "배당수익률·52주 최고/최저·외국인 보유율은 제공 API에 없어 –로 표시합니다.") + '</div>';
+      extraNotes += '<div class="src">' + loc("※ " + esc(META.unavailableNote || "배당수익률·52주 최고/최저·외국인 보유율은 제공 API에 없어 –로 표시합니다."),
+        "※ Dividend yield, 52-week high/low and foreign ownership are not available from the data API and are shown as –.") + '</div>';
     }
     var miss = [];
-    if(!hasMetric("divYield")) miss.push("배당");
-    if(!hasMetric("range52Pos")) miss.push("모멘텀(52주 범위)");
-    var missNote = miss.length ? (" 현재 데이터 출처에서는 " + miss.join("·") + " 지표가 제공되지 않아 해당 항목을 빼고 계산합니다.") : "";
+    if(!hasMetric("divYield")) miss.push(loc("배당", "dividend yield"));
+    if(!hasMetric("range52Pos")) miss.push(loc("모멘텀(52주 범위)", "momentum (52-week range)"));
+    var missNote = miss.length
+      ? loc(" 현재 데이터 출처에서는 " + miss.join("·") + " 지표가 제공되지 않아 해당 항목을 빼고 계산합니다.",
+            " The current data source does not provide " + miss.join(", ") + ", so those metrics are excluded from the score.")
+      : "";
 
     document.getElementById("sheetBody").innerHTML =
       '<div class="sheet-head"><div class="t">' + esc(s.market) + ' · ' + esc(s.code) + '</div>' +
         '<h2 id="sheetTitle">' + esc(s.name) + '</h2>' +
-        '<div class="price-line"><b>' + fmt(s.price, 0) + '원</b><span class="' + cls + '">' + signText(s.change) + '</span></div></div>' +
+        '<div class="price-line"><b>' + krw(s.price, 0) + '</b><span class="' + cls + '">' + signText(s.change) + '</span></div></div>' +
       '<div class="ring-wrap"><div class="ring-col">' + ring + '</div>' +
-        '<div class="txt"><b>' + (sc === null ? "퀀트 점수 산출 불가" : "종합 퀀트 " + gradeShort(sc)) + '</b>' +
-        '<p>' + (sc === null ? "가치·퀄리티 지표가 없어 점수를 내지 않았습니다." : gradeLong(sc) + " (비교 대상 " + ALL.length + "종목)") + '</p></div></div>' +
-      '<div class="sec"><h3>점수 근거</h3>' + compRows(s) +
-        '<div class="note">가중치: 가치 35% · 퀄리티 30% · 배당 20% · 모멘텀 15%. 자료가 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다.' + missNote + '</div></div>' +
-      '<div class="sec"><h3>주요 지표</h3><div class="grid">' + rows.join("") + '</div>' +
-        '<div class="src">지표 기준: ' + (basis.join(" · ") || "–") + (s.roeSource === "derived(PBR/PER)" ? " · ROE는 PBR/PER로 환산" : "") + '</div>' + extraNotes + '</div>' +
-      '<div class="sec"><div class="note" style="border:1px solid var(--line)">이 화면은 공개 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.</div></div>' +
+        '<div class="txt"><b>' + (sc === null ? loc("퀀트 점수 산출 불가", "Quant score unavailable") : loc("종합 퀀트 ", "Overall Quant: ") + gradeShort(sc)) + '</b>' +
+        '<p>' + (sc === null ? loc("가치·퀄리티 지표가 없어 점수를 내지 않았습니다.", "Score not calculated because value/quality metrics are missing.") : gradeLong(sc) + loc(" (비교 대상 " + ALL.length + "종목)", " (compared against " + ALL.length + " stocks)")) + '</p></div></div>' +
+      '<div class="sec"><h3>' + loc("점수 근거", "Score Breakdown") + '</h3>' + compRows(s) +
+        '<div class="note">' + loc("가중치: 가치 35% · 퀄리티 30% · 배당 20% · 모멘텀 15%. 자료가 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다.",
+          "Weights: Value 35% · Quality 30% · Dividend 20% · Momentum 15%. Missing metrics are excluded and remaining weights are renormalized.") + missNote + '</div></div>' +
+      '<div class="sec"><h3>' + loc("주요 지표", "Key Metrics") + '</h3><div class="grid">' + rows.join("") + '</div>' +
+        '<div class="src">' + loc("지표 기준: ", "Metric basis: ") + (basis.join(" · ") || "–") + (s.roeSource === "derived(PBR/PER)" ? loc(" · ROE는 PBR/PER로 환산", " · ROE derived from PBR/PER") : "") + '</div>' + extraNotes + '</div>' +
+      '<div class="sec"><div class="note" style="border:1px solid var(--line)">' + loc("이 화면은 공개 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.",
+        "This screen summarizes public metrics for reference only. It is not a recommendation to buy or sell; investment decisions and results are your own.") + '</div></div>' +
       '<div style="height:8px"></div>';
 
     var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
@@ -1030,7 +1217,9 @@
     document.documentElement.setAttribute("data-theme", mode);
     var b = document.getElementById("themeBtn");
     b.textContent = mode === "dark" ? "☀️" : (mode === "light" ? "🌙" : "🌗");
-    b.setAttribute("aria-label", "테마: " + (mode === "dark" ? "다크" : mode === "light" ? "라이트" : "시스템"));
+    b.setAttribute("aria-label", loc("테마: " + (mode === "dark" ? "다크" : mode === "light" ? "라이트" : "시스템"),
+      "Theme: " + (mode === "dark" ? "Dark" : mode === "light" ? "Light" : "System")));
+    b.setAttribute("title", loc("테마", "Theme"));
     try{ localStorage.setItem("krquant.theme", mode); }catch(e){}
   }
 
@@ -1065,12 +1254,12 @@
       if(ext && ext !== embedded && mergeExternal(json)){
         SOURCE_MODE = "외부 JSON 연동";
         paintMeta(); renderAll();
-        toast("최신 데이터로 갱신했습니다 (" + ext + ")");
+        toast(loc("최신 데이터로 갱신했습니다 (" + ext + ")", "Updated to latest data (" + ext + ")"));
       } else if(!silent){
-        toast("이미 최신 데이터입니다");
+        toast(loc("이미 최신 데이터입니다", "Already up to date"));
       }
     }).catch(function(){
-      if(!silent) toast("외부 JSON을 읽을 수 없어 내장 데이터를 씁니다");
+      if(!silent) toast(loc("외부 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external JSON; using built-in data"));
     });
   }
 
@@ -1079,14 +1268,14 @@
     var asOf = META.generatedAtKst || "–";
     var priceDate = META.priceAsOf || META.baseDate || String(asOf).split(" ")[0];
     var total = META.count || ALL.length;
-    if(mode === "kr") document.getElementById("asof").textContent = "시세 " + priceDate + " 기준 · " + total + "종목";
+    if(mode === "kr") document.getElementById("asof").textContent = loc("시세 " + priceDate + " 기준 · " + total + "종목", "Prices as of " + priceDate + " · " + total + " stocks");
     document.getElementById("dataLine").innerHTML =
-      '<span class="pill">시세 기준일 ' + esc(priceDate) + ' (영업일 전일)</span>' +
-      '<span class="pill">갱신 ' + esc(asOf) + ' KST</span>' +
-      '<span class="pill">' + esc(String(total)) + '종목 (KOSPI ' + esc(String((META.byMarket || {}).KOSPI || "–")) + ' · KOSDAQ ' + esc(String((META.byMarket || {}).KOSDAQ || "–")) + ')</span>' +
-      '<span class="pill" title="' + esc((META.source || {}).attribution || ATTRIBUTION) + '">출처: 금융위원회 OpenAPI · 금융감독원 OpenDART</span>' +
-      '<span class="pill" id="srcMode">' + esc(SOURCE_MODE) + '</span>' +
-      '<button class="pill" id="refreshBtn" style="font-weight:800;color:var(--accent)">↻ 새로고침</button>';
+      '<span class="pill">' + loc("시세 기준일 " + esc(priceDate) + " (영업일 전일)", "Price date " + esc(priceDate) + " (prev. trading day)") + '</span>' +
+      '<span class="pill">' + loc("갱신 ", "Updated ") + esc(asOf) + ' KST</span>' +
+      '<span class="pill">' + loc(esc(String(total)) + "종목 (KOSPI ", esc(String(total)) + " stocks (KOSPI ") + esc(String((META.byMarket || {}).KOSPI || "–")) + ' · KOSDAQ ' + esc(String((META.byMarket || {}).KOSDAQ || "–")) + ')</span>' +
+      '<span class="pill" title="' + (isEn() ? "Data source: FSC Public Data Portal OpenAPI · FSS OpenDART" : esc((META.source || {}).attribution || ATTRIBUTION)) + '">' + loc("출처: 금융위원회 OpenAPI · 금융감독원 OpenDART", "Source: FSC OpenAPI · FSS OpenDART") + '</span>' +
+      '<span class="pill" id="srcMode">' + esc(sourceModeText(SOURCE_MODE)) + '</span>' +
+      '<button class="pill" id="refreshBtn" style="font-weight:800;color:var(--accent)">' + loc("↻ 새로고침", "↻ Refresh") + '</button>';
     var rb = document.getElementById("refreshBtn");
     if(rb) rb.addEventListener("click", function(){ tryExternal(false); });
   }
@@ -1101,27 +1290,27 @@
   var US_ALL = (US_DATA.stocks || []).slice();
   var US_WEIGHTS = US_META.scoreWeights || { roe: 0.25, opMargin: 0.20, netMargin: 0.20, revGrowth: 0.20, debt: 0.15 };
   var US_COMPONENTS = [
-    { key: "roe",       label: "ROE",        w: US_WEIGHTS.roe },
-    { key: "opMargin",  label: "영업이익률", w: US_WEIGHTS.opMargin },
-    { key: "netMargin", label: "순이익률",   w: US_WEIGHTS.netMargin },
-    { key: "revGrowth", label: "매출성장률", w: US_WEIGHTS.revGrowth },
-    { key: "debt",      label: "부채안정성", w: US_WEIGHTS.debt }
+    { key: "roe",       label: "ROE",         labelEn: "ROE",              w: US_WEIGHTS.roe },
+    { key: "opMargin",  label: "영업이익률",  labelEn: "Operating Margin", w: US_WEIGHTS.opMargin },
+    { key: "netMargin", label: "순이익률",    labelEn: "Net Margin",       w: US_WEIGHTS.netMargin },
+    { key: "revGrowth", label: "매출성장률",  labelEn: "Revenue Growth",   w: US_WEIGHTS.revGrowth },
+    { key: "debt",      label: "부채안정성",  labelEn: "Debt Stability",   w: US_WEIGHTS.debt }
   ];
   var US_PRESETS = [
-    { id: "all",      name: "전체",     emoji: "📊", f: {} },
-    { id: "quality",  name: "우량",     emoji: "🏆", hint: "ROE 15% 이상",        f: { roeMin: 15 } },
-    { id: "growth",   name: "고성장",   emoji: "🚀", hint: "매출성장률 10% 이상", f: { growthMin: 10 } },
-    { id: "margin",   name: "고수익",   emoji: "💰", hint: "영업이익률 20% 이상", f: { opMarginMin: 20 } },
-    { id: "dividend", name: "배당 지급", emoji: "🏦", hint: "주당배당금이 있는 종목", f: { dividend: true } }
+    { id: "all",      name: "전체",     nameEn: "All",     emoji: "📊", f: {} },
+    { id: "quality",  name: "우량",     nameEn: "Quality",     emoji: "🏆", hint: "ROE 15% 이상",        hintEn: "ROE ≥ 15%",            f: { roeMin: 15 } },
+    { id: "growth",   name: "고성장",   nameEn: "High Growth", emoji: "🚀", hint: "매출성장률 10% 이상", hintEn: "Revenue growth ≥ 10%", f: { growthMin: 10 } },
+    { id: "margin",   name: "고수익",   nameEn: "High Margin", emoji: "💰", hint: "영업이익률 20% 이상", hintEn: "Operating margin ≥ 20%", f: { opMarginMin: 20 } },
+    { id: "dividend", name: "배당 지급", nameEn: "Dividend Payers", emoji: "🏦", hint: "주당배당금이 있는 종목", hintEn: "Companies paying dividends", f: { dividend: true } }
   ];
   var US_SORTS = [
-    { id: "score",         name: "종합점수 높은순",    get: function(s){ return s.score; }, dir: -1 },
-    { id: "roe",           name: "ROE 높은순",        get: function(s){ return s.roe; }, dir: -1 },
-    { id: "opMargin",      name: "영업이익률 높은순",  get: function(s){ return s.opMargin; }, dir: -1 },
-    { id: "revenueGrowth", name: "매출성장률 높은순",  get: function(s){ return s.revenueGrowth; }, dir: -1 },
-    { id: "debtRatio",     name: "부채비율 낮은순",    get: function(s){ return s.debtRatio; }, dir: 1 },
-    { id: "netIncome",     name: "순이익 큰순",        get: function(s){ return s.netIncome; }, dir: -1 },
-    { id: "dps",           name: "주당배당금 높은순",  get: function(s){ return s.dps; }, dir: -1 }
+    { id: "score",         name: "종합점수 높은순",    nameEn: "Overall Score (High)",    get: function(s){ return s.score; }, dir: -1 },
+    { id: "roe",           name: "ROE 높은순",        nameEn: "ROE (High)",              get: function(s){ return s.roe; }, dir: -1 },
+    { id: "opMargin",      name: "영업이익률 높은순",  nameEn: "Operating Margin (High)", get: function(s){ return s.opMargin; }, dir: -1 },
+    { id: "revenueGrowth", name: "매출성장률 높은순",  nameEn: "Revenue Growth (High)",   get: function(s){ return s.revenueGrowth; }, dir: -1 },
+    { id: "debtRatio",     name: "부채비율 낮은순",    nameEn: "Debt Ratio (Low)",        get: function(s){ return s.debtRatio; }, dir: 1 },
+    { id: "netIncome",     name: "순이익 큰순",        nameEn: "Net Income (High)",       get: function(s){ return s.netIncome; }, dir: -1 },
+    { id: "dps",           name: "주당배당금 높은순",  nameEn: "DPS (High)",              get: function(s){ return s.dps; }, dir: -1 }
   ];
   var usState = { preset: "all", q: "", sector: "ALL", sort: "score" };
   var mode = "kr";
@@ -1187,10 +1376,10 @@
     var n = US_META.count || US_ALL.length;
     var opCnt = US_ALL.filter(function(s){ return isNum(s.opMargin); }).length;
     var cards = [
-      ["수집 종목", String(n), "종목", "미국 대형주 " + (US_META.requestedCount || US_ALL.length) + "종목 요청"],
-      ["최신 공시 기준일", String(US_META.latestFilingEnd || "–"), "", "최신 공시일 " + (US_META.latestFilingDate || "–")],
-      ["평균 ROE", isNum(US_META.avgRoe) ? fmt(US_META.avgRoe, 1) : "–", "%", "전체 " + n + "종목 단순평균"],
-      ["평균 영업이익률", isNum(US_META.avgOpMargin) ? fmt(US_META.avgOpMargin, 1) : "–", "%", "영업이익 태그 " + opCnt + "종목 평균"]
+      [loc("수집 종목", "Stocks"), String(n), loc("종목", " stocks"), loc("미국 대형주 " + (US_META.requestedCount || US_ALL.length) + "종목 요청", "Requested " + (US_META.requestedCount || US_ALL.length) + " US large caps")],
+      [loc("최신 공시 기준일", "Latest Filing Period"), String(US_META.latestFilingEnd || "–"), "", loc("최신 공시일 " + (US_META.latestFilingDate || "–"), "Latest filed " + (US_META.latestFilingDate || "–"))],
+      [loc("평균 ROE", "Avg ROE"), isNum(US_META.avgRoe) ? fmt(US_META.avgRoe, 1) : "–", "%", loc("전체 " + n + "종목 단순평균", "Simple average of " + n + " stocks")],
+      [loc("평균 영업이익률", "Avg Operating Margin"), isNum(US_META.avgOpMargin) ? fmt(US_META.avgOpMargin, 1) : "–", "%", loc("영업이익 태그 " + opCnt + "종목 평균", "Average of " + opCnt + " stocks with an operating income tag")]
     ];
     host.innerHTML = cards.map(function(c){
       return '<div class="kpi"><div class="k">' + esc(c[0]) + '</div><div class="v">' + esc(c[1]) + (c[2] ? '<small>' + esc(c[2]) + '</small>' : '') + '</div><div class="sub">' + esc(c[3]) + '</div></div>';
@@ -1210,22 +1399,26 @@
   }
   function renderUsSelects(){
     var sec = document.getElementById("usSector");
-    if(sec && !sec.getAttribute("data-init")){
-      var opts = ['<option value="ALL">전체 섹터</option>'];
+    if(sec){
+      var opts = ['<option value="ALL">' + loc("전체 섹터", "All Sectors") + '</option>'];
       usSectorList().forEach(function(s){
         var c = (US_META.bySector || {})[s] || 0;
-        opts.push('<option value="' + esc(s) + '">' + esc(s) + ' (' + c + ')</option>');
+        opts.push('<option value="' + esc(s) + '">' + esc(sectorText(s)) + ' (' + c + ')</option>');
       });
       sec.innerHTML = opts.join("");
-      sec.setAttribute("data-init", "1");
-      sec.addEventListener("change", function(){ usState.sector = sec.value; renderUsChips(); renderUsList(); });
+      if(!sec.__bound){
+        sec.__bound = true;
+        sec.addEventListener("change", function(){ usState.sector = sec.value; renderUsChips(); renderUsList(); });
+      }
     }
     if(sec) sec.value = usState.sector;
     var so = document.getElementById("usSort");
-    if(so && !so.getAttribute("data-init")){
+    if(so){
       so.innerHTML = US_SORTS.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
-      so.setAttribute("data-init", "1");
-      so.addEventListener("change", function(){ usState.sort = so.value; renderUsList(); });
+      if(!so.__bound){
+        so.__bound = true;
+        so.addEventListener("change", function(){ usState.sort = so.value; renderUsList(); });
+      }
     }
     if(so) so.value = usState.sort;
   }
@@ -1237,19 +1430,19 @@
   function usRowHTML(s, i){
     var met = [];
     if(isNum(s.roe)) met.push('<span class="m"><i>ROE</i><b>' + fmt(s.roe, 1) + '%</b></span>');
-    if(isNum(s.opMargin)) met.push('<span class="m"><i>영업이익률</i><b>' + fmt(s.opMargin, 1) + '%</b></span>');
-    if(isNum(s.revenueGrowth)) met.push('<span class="m"><i>매출성장</i><b>' + signText(s.revenueGrowth, 1) + '</b></span>');
-    if(isNum(s.debtRatio)) met.push('<span class="m"><i>부채비율</i><b>' + fmt(s.debtRatio, 1) + '%</b></span>');
-    if(isNum(s.dps) && s.dps > 0) met.push('<span class="m"><i>배당</i><b>' + usdShare(s.dps) + '</b></span>');
+    if(isNum(s.opMargin)) met.push('<span class="m"><i>' + loc("영업이익률", "Op. Margin") + '</i><b>' + fmt(s.opMargin, 1) + '%</b></span>');
+    if(isNum(s.revenueGrowth)) met.push('<span class="m"><i>' + loc("매출성장", "Rev. Growth") + '</i><b>' + signText(s.revenueGrowth, 1) + '</b></span>');
+    if(isNum(s.debtRatio)) met.push('<span class="m"><i>' + loc("부채비율", "Debt Ratio") + '</i><b>' + fmt(s.debtRatio, 1) + '%</b></span>');
+    if(isNum(s.dps) && s.dps > 0) met.push('<span class="m"><i>' + loc("배당", "Div") + '</i><b>' + usdShare(s.dps) + '</b></span>');
     var sc = isNum(s.score) ? Math.round(s.score) : null;
     var scHTML = sc === null
-      ? '<div class="score"><span class="badge" style="background:var(--card-2);color:var(--ink-3)">점수 산출 불가</span></div>'
+      ? '<div class="score"><span class="badge" style="background:var(--card-2);color:var(--ink-3)">' + loc("점수 산출 불가", "No score") + '</span></div>'
       : '<div class="score"><div class="bar"><span style="width:' + sc + '%"></span></div>' +
-        '<div class="badge">' + gradeShort(sc) + '</div><b>' + sc + '점</b></div>';
+        '<div class="badge">' + gradeShort(sc) + '</div><b>' + ptsText(sc) + '</b></div>';
     var lf = s.latestFiling || {};
-    var subBits = [s.name || s.ticker, s.sector, lf.form, lf.end].filter(function(x){ return x; });
-    var revLbl = s.periodKind === "ttm" ? "매출 TTM" : ("매출 FY" + (s.fy || ""));
-    return '<button class="row us-row" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(s.ticker + " " + (s.name || "")) + ' 상세 보기">' +
+    var subBits = [s.name || s.ticker, sectorText(s.sector), lf.form, lf.end].filter(function(x){ return x; });
+    var revLbl = s.periodKind === "ttm" ? loc("매출 TTM", "Revenue TTM") : (loc("매출 FY", "Revenue FY") + (s.fy || ""));
+    return '<button class="row us-row" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(s.ticker + " " + (s.name || "")) + loc(" 상세 보기", " — view details") + '">' +
       '<div class="row-top">' +
         '<span class="rank' + (i < 3 ? " top" : "") + '">' + (i + 1) + '</span>' +
         '<div class="nm"><b>' + esc(s.ticker) + '</b><div class="sub">' + esc(subBits.join(" · ")) + '</div></div>' +
@@ -1263,18 +1456,18 @@
     var cnt = document.getElementById("usCnt");
     if(!cnt) return;
     cnt.textContent = rows.length;
-    document.getElementById("usCntNote").textContent = "/ 전체 " + US_ALL.length + "종목";
+    document.getElementById("usCntNote").textContent = loc("/ 전체 " + US_ALL.length + "종목", "/ " + US_ALL.length + " total");
     var p = usPresetDef(usState.preset);
     var bits = [p.name];
     if(p.hint) bits.push(p.hint);
-    if(usState.sector !== "ALL") bits.push(usState.sector);
+    if(usState.sector !== "ALL") bits.push(sectorText(usState.sector));
     if(usState.q.trim()) bits.push('"' + usState.q.trim() + '"');
     var sd = US_SORTS[0];
     for(var i=0;i<US_SORTS.length;i++) if(US_SORTS[i].id === usState.sort) sd = US_SORTS[i];
     document.getElementById("usFilterNote").textContent = sd.name + " · " + bits.join(" · ");
     var list = document.getElementById("usList");
     if(!rows.length){
-      list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>조건에 맞는 미국주식이 없습니다.<br>필터를 조금 넓혀 보세요.</p><button class="btn-primary" id="usEmptyReset">필터 초기화</button></div>';
+      list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>' + loc("조건에 맞는 미국주식이 없습니다.<br>필터를 조금 넓혀 보세요.", "No US stocks match your filters.<br>Try broadening them.") + '</p><button class="btn-primary" id="usEmptyReset">' + loc("필터 초기화", "Reset filters") + '</button></div>';
       var er = document.getElementById("usEmptyReset");
       if(er) er.addEventListener("click", function(){
         usState.preset = "all"; usState.sector = "ALL"; usState.q = ""; usState.sort = "score";
@@ -1298,19 +1491,19 @@
     var el = document.getElementById("usDataLine");
     if(!el) return;
     el.innerHTML =
-      '<span class="pill">공시 기준일 ' + esc(US_META.latestFilingEnd || "–") + '</span>' +
-      '<span class="pill">갱신 ' + esc(US_META.generatedAtKst || "–") + ' KST</span>' +
-      '<span class="pill">' + esc(String(US_META.count || US_ALL.length)) + '종목</span>' +
-      '<span class="pill">출처: U.S. SEC EDGAR companyfacts</span>' +
-      '<span class="pill">' + esc(US_SOURCE_MODE) + '</span>' +
-      '<button class="pill" id="usRefreshBtn" style="font-weight:800;color:var(--accent)">↻ 새로고침</button>';
+      '<span class="pill">' + loc("공시 기준일 ", "Filing date ") + esc(US_META.latestFilingEnd || "–") + '</span>' +
+      '<span class="pill">' + loc("갱신 ", "Updated ") + esc(US_META.generatedAtKst || "–") + ' KST</span>' +
+      '<span class="pill">' + loc(esc(String(US_META.count || US_ALL.length)) + "종목", esc(String(US_META.count || US_ALL.length)) + " stocks") + '</span>' +
+      '<span class="pill">' + loc("출처: U.S. SEC EDGAR companyfacts", "Source: U.S. SEC EDGAR companyfacts") + '</span>' +
+      '<span class="pill">' + esc(sourceModeText(US_SOURCE_MODE)) + '</span>' +
+      '<button class="pill" id="usRefreshBtn" style="font-weight:800;color:var(--accent)">' + loc("↻ 새로고침", "↻ Refresh") + '</button>';
     var rb = document.getElementById("usRefreshBtn");
     if(rb) rb.addEventListener("click", function(){ tryExternalUs(false); });
   }
   function paintUsMeta(){
     var el = document.getElementById("asof");
     if(!el) return;
-    el.textContent = "공시 " + (US_META.latestFilingEnd || "–") + " 기준 · " + (US_META.count || US_ALL.length) + "종목";
+    el.textContent = loc("공시 " + (US_META.latestFilingEnd || "–") + " 기준 · " + (US_META.count || US_ALL.length) + "종목", "Filings as of " + (US_META.latestFilingEnd || "–") + " · " + (US_META.count || US_ALL.length) + " stocks");
   }
   function renderUsAll(){
     renderUsKpis();
@@ -1341,30 +1534,41 @@
         if(sec) sec.removeAttribute("data-init");
         if(usState.sector !== "ALL" && usSectorList().indexOf(usState.sector) < 0) usState.sector = "ALL";
         renderUsAll();
-        toast("미국주식 최신 데이터로 갱신했습니다 (" + ext + ")");
+        toast(loc("미국주식 최신 데이터로 갱신했습니다 (" + ext + ")", "Updated to latest US stock data (" + ext + ")"));
       } else if(!silent){
-        toast("이미 최신 미국주식 데이터입니다");
+        toast(loc("이미 최신 미국주식 데이터입니다", "US stock data is already up to date"));
       }
     }).catch(function(){
-      if(!silent) toast("외부 미국주식 JSON을 읽을 수 없어 내장 데이터를 씁니다");
+      if(!silent) toast(loc("외부 미국주식 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external US stock JSON; using built-in data"));
     });
   }
   function usCompNote(s, c){
     var v = s.parts ? s.parts[c.key] : null;
     var valTxt = "";
+    var en = LANG === "en";
     if(c.key === "roe"){
-      valTxt = isNum(s.roe) ? "ROE " + fmt(s.roe, 2) + "%" : (isNum(s.equity) && s.equity <= 0 ? "자기자본이 음수라 ROE를 계산하지 않습니다" : "ROE 자료 없음");
+      valTxt = isNum(s.roe) ? "ROE " + fmt(s.roe, 2) + "%" : (isNum(s.equity) && s.equity <= 0
+        ? loc("자기자본이 음수라 ROE를 계산하지 않습니다", "Negative equity; ROE not calculated")
+        : loc("ROE 자료 없음", "No ROE data"));
     } else if(c.key === "opMargin"){
-      valTxt = isNum(s.opMargin) ? "영업이익률 " + fmt(s.opMargin, 2) + "%" : (s.isFinancial ? "금융업종은 영업이익 태그가 없어 이 항목을 제외합니다" : "영업이익(OperatingIncomeLoss) 공시 태그가 없어 이 항목을 제외합니다");
+      valTxt = isNum(s.opMargin) ? loc("영업이익률 ", "Operating margin ") + fmt(s.opMargin, 2) + "%" : (s.isFinancial
+        ? loc("금융업종은 영업이익 태그가 없어 이 항목을 제외합니다", "Financials have no operating income tag; excluded")
+        : loc("영업이익(OperatingIncomeLoss) 공시 태그가 없어 이 항목을 제외합니다", "No OperatingIncomeLoss tag in filings; excluded"));
     } else if(c.key === "netMargin"){
-      valTxt = isNum(s.netMargin) ? "순이익률 " + fmt(s.netMargin, 2) + "%" : "순이익률 자료 없음";
+      valTxt = isNum(s.netMargin) ? loc("순이익률 ", "Net margin ") + fmt(s.netMargin, 2) + "%" : loc("순이익률 자료 없음", "No net margin data");
     } else if(c.key === "revGrowth"){
-      valTxt = isNum(s.revenueGrowth) ? "매출성장률 " + signText(s.revenueGrowth, 2) + " (전년 동기 대비)" : "매출성장률 자료 없음";
+      valTxt = isNum(s.revenueGrowth) ? loc("매출성장률 " + signText(s.revenueGrowth, 2) + " (전년 동기 대비)", "Revenue growth " + signText(s.revenueGrowth, 2) + " (YoY)") : loc("매출성장률 자료 없음", "No revenue growth data");
     } else if(c.key === "debt"){
-      valTxt = (s.isFinancial && !isNum(s.debtRatio)) ? "금융업종은 부채비율이 사업모델상 커서 부채안정성 항목을 제외합니다" : (isNum(s.debtRatio) ? "부채비율 " + fmt(s.debtRatio, 1) + "% (낮을수록 높은 점수)" : (isNum(s.equity) && s.equity <= 0 ? "자기자본이 음수라 부채비율을 계산하지 않습니다" : "부채비율 자료 없음"));
+      valTxt = (s.isFinancial && !isNum(s.debtRatio))
+        ? loc("금융업종은 부채비율이 사업모델상 커서 부채안정성 항목을 제외합니다", "Financials naturally carry high leverage; debt stability excluded")
+        : (isNum(s.debtRatio)
+            ? loc("부채비율 " + fmt(s.debtRatio, 1) + "% (낮을수록 높은 점수)", "Debt ratio " + fmt(s.debtRatio, 1) + "% (lower is better)")
+            : (isNum(s.equity) && s.equity <= 0
+                ? loc("자기자본이 음수라 부채비율을 계산하지 않습니다", "Negative equity; debt ratio not calculated")
+                : loc("부채비율 자료 없음", "No debt ratio data")));
     }
-    if(s.isFinancial && c.key === "debt" && isNum(s.debtRatio)) valTxt = "금융업종은 부채비율이 사업모델상 커서 부채안정성 항목을 제외합니다 (부채비율 " + fmt(s.debtRatio, 1) + "%)";
-    var rankTxt = isNum(v) ? " · 상대 백분위 " + Math.round(v) + "점" : "";
+    if(s.isFinancial && c.key === "debt" && isNum(s.debtRatio)) valTxt = loc("금융업종은 부채비율이 사업모델상 커서 부채안정성 항목을 제외합니다 (부채비율 " + fmt(s.debtRatio, 1) + "%)", "Financials naturally carry high leverage; debt stability excluded (debt ratio " + fmt(s.debtRatio, 1) + "%)");
+    var rankTxt = isNum(v) ? loc(" · 상대 백분위 " + Math.round(v) + "점", " · percentile " + Math.round(v) + " pts") : "";
     return valTxt + rankTxt;
   }
   function openUsSheet(ticker){
@@ -1378,13 +1582,13 @@
       '<circle cx="59" cy="59" r="51" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" ' +
         'stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - (sc === null ? 0 : sc) / 100)) + '"/></svg>' +
       '<div class="val"><b>' + (sc === null ? "–" : sc) + '</b></div></div>' +
-      '<div class="ring-cap">100점 만점</div>';
+      '<div class="ring-cap">' + loc("100점 만점", "out of 100") + '</div>';
 
     var compHtml = US_COMPONENTS.map(function(c){
       var v = s.parts ? s.parts[c.key] : null;
       var val = isNum(v) ? Math.round(v) : null;
       return '<div class="comp"><div class="comp-top"><div>' + c.label + ' <span style="font-weight:600">(' + Math.round(c.w * 100) + '%)</span></div>' +
-        '<span>' + (val === null ? "제외" : val + "점") + '</span></div>' +
+        '<span>' + (val === null ? loc("제외", "Excluded") : ptsText(val)) + '</span></div>' +
         '<div class="bar"><span style="width:' + (val === null ? 0 : val) + '%"></span></div>' +
         '<p>' + usCompNote(s, c) + '</p></div>';
     }).join("");
@@ -1393,54 +1597,56 @@
     var lf = s.latestFiling || {}, af = s.annualFiling || {}, q = s.quarter || {};
     var rows = [];
     function cell(k, v){ rows.push('<div><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'); }
-    cell("최근 공시 양식", esc(lf.form || "–"));
-    cell("공시 기준일", esc(lf.end || "–"));
-    cell("공시일(filed)", esc(lf.filed || "–"));
-    cell("회계연도", esc(lf.fy ? String(lf.fy) + (lf.fp ? " " + lf.fp : "") : (s.fy ? "FY" + s.fy : "–")));
-    cell("기준 기간", esc(s.periodBasis || "–"));
-    cell("매출액", fmtUsd(s.revenue));
-    cell("영업이익", isNum(s.operatingIncome) ? fmtUsd(s.operatingIncome) : "–");
-    cell("순이익", isNum(s.netIncome) ? fmtUsd(s.netIncome) : "–");
-    cell("자기자본", fmtUsd(s.equity));
-    cell("부채총계", fmtUsd(s.liabilities));
-    cell("부채비율", isNum(s.debtRatio) ? fmt(s.debtRatio, 1) + '<small>%</small>' : "–");
+    cell(loc("최근 공시 양식", "Latest Form"), esc(lf.form || "–"));
+    cell(loc("공시 기준일", "Period End"), esc(lf.end || "–"));
+    cell(loc("공시일(filed)", "Filed"), esc(lf.filed || "–"));
+    cell(loc("회계연도", "Fiscal Year"), esc(lf.fy ? String(lf.fy) + (lf.fp ? " " + lf.fp : "") : (s.fy ? "FY" + s.fy : "–")));
+    cell(loc("기준 기간", "Period Basis"), esc(periodBasisText(s.periodBasis) || "–"));
+    cell(loc("매출액", "Revenue"), fmtUsd(s.revenue));
+    cell(loc("영업이익", "Operating Income"), isNum(s.operatingIncome) ? fmtUsd(s.operatingIncome) : "–");
+    cell(loc("순이익", "Net Income"), isNum(s.netIncome) ? fmtUsd(s.netIncome) : "–");
+    cell(loc("자기자본", "Equity"), fmtUsd(s.equity));
+    cell(loc("부채총계", "Total Liabilities"), fmtUsd(s.liabilities));
+    cell(loc("부채비율", "Debt Ratio"), isNum(s.debtRatio) ? fmt(s.debtRatio, 1) + '<small>%</small>' : "–");
     cell("ROE", isNum(s.roe) ? fmt(s.roe, 2) + '<small>%</small>' : "–");
-    cell("영업이익률", isNum(s.opMargin) ? fmt(s.opMargin, 2) + '<small>%</small>' : "–");
-    cell("순이익률", isNum(s.netMargin) ? fmt(s.netMargin, 2) + '<small>%</small>' : "–");
-    cell("매출성장률(YoY)", isNum(s.revenueGrowth) ? signText(s.revenueGrowth, 2) : "–");
-    cell("희석 EPS", isNum(s.epsDiluted) ? "$" + fmt(s.epsDiluted, 2) : "–");
-    cell("주당배당금", isNum(s.dps) ? "$" + fmt(s.dps, 2) : "–");
-    cell("최근 분기 매출", isNum(q.revenue) ? fmtUsd(q.revenue) : "–");
-    cell("최근 분기 매출 YoY", isNum(q.revenueYoY) ? signText(q.revenueYoY, 1) : "–");
-    cell("최근 분기 EPS", isNum(q.epsDiluted) ? "$" + fmt(q.epsDiluted, 2) : "–");
+    cell(loc("영업이익률", "Operating Margin"), isNum(s.opMargin) ? fmt(s.opMargin, 2) + '<small>%</small>' : "–");
+    cell(loc("순이익률", "Net Margin"), isNum(s.netMargin) ? fmt(s.netMargin, 2) + '<small>%</small>' : "–");
+    cell(loc("매출성장률(YoY)", "Revenue Growth (YoY)"), isNum(s.revenueGrowth) ? signText(s.revenueGrowth, 2) : "–");
+    cell(loc("희석 EPS", "Diluted EPS"), isNum(s.epsDiluted) ? "$" + fmt(s.epsDiluted, 2) : "–");
+    cell(loc("주당배당금", "DPS"), isNum(s.dps) ? "$" + fmt(s.dps, 2) : "–");
+    cell(loc("최근 분기 매출", "Latest Quarter Revenue"), isNum(q.revenue) ? fmtUsd(q.revenue) : "–");
+    cell(loc("최근 분기 매출 YoY", "Latest Quarter Rev. YoY"), isNum(q.revenueYoY) ? signText(q.revenueYoY, 1) : "–");
+    cell(loc("최근 분기 EPS", "Latest Quarter EPS"), isNum(q.epsDiluted) ? "$" + fmt(q.epsDiluted, 2) : "–");
 
     var srcLines = [];
-    if(s.dpsBasis) srcLines.push(esc("주당배당금 기준: " + s.dpsBasis));
-    else srcLines.push("배당 미지급 또는 배당 공시 태그 없음");
-    if(s.liabilitiesBasis) srcLines.push(esc("부채총계 기준: " + s.liabilitiesBasis));
-    if(isNum(s.equity) && s.equity <= 0) srcLines.push("자기자본이 음수라 ROE·부채비율을 계산하지 않습니다.");
-    if(s.equityEnd) srcLines.push(esc("자기자본·부채 기준일: " + s.equityEnd));
-    (s.basisNotes || []).forEach(function(n){ srcLines.push("※ " + esc(n)); });
+    if(s.dpsBasis) srcLines.push(esc(loc("주당배당금 기준: ", "DPS basis: ") + periodBasisText(s.dpsBasis)));
+    else srcLines.push(loc("배당 미지급 또는 배당 공시 태그 없음", "No dividend paid or no dividend disclosure tag"));
+    if(s.liabilitiesBasis) srcLines.push(esc(loc("부채총계 기준: ", "Total liabilities basis: ") + liabilitiesBasisText(s.liabilitiesBasis)));
+    if(isNum(s.equity) && s.equity <= 0) srcLines.push(loc("자기자본이 음수라 ROE·부채비율을 계산하지 않습니다.", "Negative equity; ROE and debt ratio not calculated."));
+    if(s.equityEnd) srcLines.push(esc(loc("자기자본·부채 기준일: ", "Equity/liabilities as of: ") + s.equityEnd));
+    (s.basisNotes || []).forEach(function(n){ srcLines.push("※ " + esc(basisNoteText(n))); });
 
     var links = [];
-    if(s.filingUrl) links.push('<a href="' + esc(s.filingUrl) + '" target="_blank" rel="noopener">최신 공시 원문 (' + esc(lf.form || "10-K/10-Q") + ' · ' + esc(lf.filed || "") + ')<span>SEC EDGAR ↗</span></a>');
-    if(af.url && af.url !== s.filingUrl) links.push('<a href="' + esc(af.url) + '" target="_blank" rel="noopener">최근 10-K 사업보고서 (' + esc(af.filed || "") + ')<span>SEC EDGAR ↗</span></a>');
-    if(s.edgarUrl) links.push('<a href="' + esc(s.edgarUrl) + '" target="_blank" rel="noopener">EDGAR 전체 공시 목록 (CIK ' + esc(s.cik) + ')<span>SEC EDGAR ↗</span></a>');
+    if(s.filingUrl) links.push('<a href="' + esc(s.filingUrl) + '" target="_blank" rel="noopener">' + loc("최신 공시 원문", "Latest filing") + ' (' + esc(lf.form || "10-K/10-Q") + ' · ' + esc(lf.filed || "") + ')<span>SEC EDGAR ↗</span></a>');
+    if(af.url && af.url !== s.filingUrl) links.push('<a href="' + esc(af.url) + '" target="_blank" rel="noopener">' + loc("최근 10-K 사업보고서", "Latest 10-K annual report") + ' (' + esc(af.filed || "") + ')<span>SEC EDGAR ↗</span></a>');
+    if(s.edgarUrl) links.push('<a href="' + esc(s.edgarUrl) + '" target="_blank" rel="noopener">' + loc("EDGAR 전체 공시 목록", "All EDGAR filings") + ' (CIK ' + esc(s.cik) + ')<span>SEC EDGAR ↗</span></a>');
 
     document.getElementById("sheetBody").innerHTML =
-      '<div class="sheet-head"><div class="t">' + esc(s.sector) + ' · ' + esc(s.ticker) + ' · CIK ' + esc(s.cik) + '</div>' +
+      '<div class="sheet-head"><div class="t">' + esc(sectorText(s.sector)) + ' · ' + esc(s.ticker) + ' · CIK ' + esc(s.cik) + '</div>' +
         '<h2 id="sheetTitle">' + esc(s.name || s.ticker) + '</h2>' +
-        '<div class="price-line"><b>' + fmtUsd(s.revenue) + '</b><span class="flat" style="font-size:13.5px">' + esc(s.periodBasis || "") + '</span></div></div>' +
+        '<div class="price-line"><b>' + fmtUsd(s.revenue) + '</b><span class="flat" style="font-size:13.5px">' + esc(periodBasisText(s.periodBasis) || "") + '</span></div></div>' +
       '<div class="ring-wrap"><div class="ring-col">' + ring + '</div>' +
-        '<div class="txt"><b>' + (sc === null ? "미국주식 퀀트 점수 산출 불가" : "미국주식 퀀트 " + gradeShort(sc)) + '</b>' +
-        '<p>' + (sc === null ? "비교할 재무 지표가 없어 점수를 내지 않았습니다." : gradeLong(sc) + " (비교 대상 " + US_ALL.length + "종목)") + '</p></div></div>' +
-      '<div class="sec"><h3>점수 근거</h3>' + compHtml +
-        '<div class="note">가중치: ' + weightNote + '. 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다.</div></div>' +
-      '<div class="sec"><h3>주요 지표 (SEC 공시 기준)</h3><div class="grid">' + rows.join("") + '</div>' +
+        '<div class="txt"><b>' + (sc === null ? loc("미국주식 퀀트 점수 산출 불가", "US Stock Quant score unavailable") : loc("미국주식 퀀트 ", "US Stock Quant: ") + gradeShort(sc)) + '</b>' +
+        '<p>' + (sc === null ? loc("비교할 재무 지표가 없어 점수를 내지 않았습니다.", "Score not calculated because comparable financials are missing.") : gradeLong(sc) + loc(" (비교 대상 " + US_ALL.length + "종목)", " (compared against " + US_ALL.length + " stocks)")) + '</p></div></div>' +
+      '<div class="sec"><h3>' + loc("점수 근거", "Score Breakdown") + '</h3>' + compHtml +
+        '<div class="note">' + loc("가중치: ", "Weights: ") + weightNote + loc(". 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다.", ". Missing metrics are excluded and remaining weights are renormalized.") + '</div></div>' +
+      '<div class="sec"><h3>' + loc("주요 지표 (SEC 공시 기준)", "Key Metrics (SEC filings)") + '</h3><div class="grid">' + rows.join("") + '</div>' +
         '<div class="src">' + srcLines.join("<br>") + '</div></div>' +
-      '<div class="sec"><h3>SEC EDGAR 원문 공시</h3><div class="edgar-links">' + links.join("") + '</div>' +
-        '<div class="src">※ 미국 주가 시세(PER·PBR·배당수익률)는 이 앱의 미국주식 탭에 포함하지 않습니다. 위 링크는 sec.gov 로 연결됩니다.</div></div>' +
-      '<div class="sec"><div class="note" style="border:1px solid var(--line)">이 화면은 공개된 재무·실적 공시 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.</div></div>' +
+      '<div class="sec"><h3>' + loc("SEC EDGAR 원문 공시", "SEC EDGAR Filings") + '</h3><div class="edgar-links">' + links.join("") + '</div>' +
+        '<div class="src">' + loc("※ 미국 주가 시세(PER·PBR·배당수익률)는 이 앱의 미국주식 탭에 포함하지 않습니다. 위 링크는 sec.gov 로 연결됩니다.",
+          "※ US market prices (PER, PBR, dividend yield) are not included in the US Stocks tab. Links above open sec.gov.") + '</div></div>' +
+      '<div class="sec"><div class="note" style="border:1px solid var(--line)">' + loc("이 화면은 공개된 재무·실적 공시 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.",
+        "This screen summarizes public financial filing metrics for reference only. It is not a recommendation to buy or sell; investment decisions and results are your own.") + '</div></div>' +
       '<div style="height:8px"></div>';
 
     var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
@@ -1459,28 +1665,28 @@
   var COIN_ALL = (COIN_DATA.coins || []).slice();
   var COIN_WEIGHTS = COIN_META.scoreWeights || { mid: 0.25, short: 0.20, long: 0.15, liquidity: 0.20, size: 0.20 };
   var COIN_COMPONENTS = [
-    { key: "mid",       label: "중기 모멘텀",    w: COIN_WEIGHTS.mid },
-    { key: "short",     label: "단기 모멘텀",    w: COIN_WEIGHTS.short },
-    { key: "long",      label: "장기 추세",      w: COIN_WEIGHTS.long },
-    { key: "liquidity", label: "유동성(회전율)", w: COIN_WEIGHTS.liquidity },
-    { key: "size",      label: "규모 안정성",    w: COIN_WEIGHTS.size }
+    { key: "mid",       label: "중기 모멘텀",     labelEn: "Medium-term Momentum", w: COIN_WEIGHTS.mid },
+    { key: "short",     label: "단기 모멘텀",     labelEn: "Short-term Momentum",  w: COIN_WEIGHTS.short },
+    { key: "long",      label: "장기 추세",       labelEn: "Long-term Trend",      w: COIN_WEIGHTS.long },
+    { key: "liquidity", label: "유동성(회전율)",  labelEn: "Liquidity (Turnover)", w: COIN_WEIGHTS.liquidity },
+    { key: "size",      label: "규모 안정성",     labelEn: "Size Stability",       w: COIN_WEIGHTS.size }
   ];
   var COIN_PRESETS = [
-    { id: "all",      name: "전체(스테이블 제외)",   emoji: "🪙", hint: "스테이블코인을 뺀 코인", f: { kind: "nonstable" } },
-    { id: "top10",    name: "메이저 Top 10",        emoji: "👑", hint: "CMC 시가총액 10위 이내 · 스테이블 제외", f: { kind: "top10" } },
-    { id: "momentum", name: "상승 모멘텀(7d+)",     emoji: "🚀", hint: "7일 등락률이 양수인 코인", f: { kind: "momentum" } },
-    { id: "active",   name: "활발 거래(회전율 5%+)", emoji: "🔥", hint: "24h 거래대금 ÷ 시가총액 ≥ 5%", f: { kind: "active" } },
-    { id: "allincl",  name: "스테이블 포함 전체",    emoji: "📊", hint: "스테이블코인까지 50종목", f: { kind: "allincl" } }
+    { id: "all",      name: "전체(스테이블 제외)",   nameEn: "All (excl. stablecoins)", emoji: "🪙", hint: "스테이블코인을 뺀 코인", hintEn: "Coins excluding stablecoins", f: { kind: "nonstable" } },
+    { id: "top10",    name: "메이저 Top 10",        nameEn: "Major Top 10",            emoji: "👑", hint: "CMC 시가총액 10위 이내 · 스테이블 제외", hintEn: "CMC market cap rank ≤ 10 · excl. stablecoins", f: { kind: "top10" } },
+    { id: "momentum", name: "상승 모멘텀(7d+)",     nameEn: "Positive Momentum (7d+)", emoji: "🚀", hint: "7일 등락률이 양수인 코인", hintEn: "Coins with positive 7-day change", f: { kind: "momentum" } },
+    { id: "active",   name: "활발 거래(회전율 5%+)", nameEn: "Active Trading (5%+ Turnover)", emoji: "🔥", hint: "24h 거래대금 ÷ 시가총액 ≥ 5%", hintEn: "24h volume ÷ market cap ≥ 5%", f: { kind: "active" } },
+    { id: "allincl",  name: "스테이블 포함 전체",    nameEn: "All incl. Stablecoins",   emoji: "📊", hint: "스테이블코인까지 50종목", hintEn: "All 50 coins including stablecoins", f: { kind: "allincl" } }
   ];
   var COIN_SORTS = [
-    { id: "score",     name: "종합점수 높은순",      get: function(s){ return s.score; }, dir: -1 },
-    { id: "marketCap", name: "시가총액 큰순",        get: function(s){ return s.marketCapUsd; }, dir: -1 },
-    { id: "price",     name: "가격 높은순",          get: function(s){ return s.priceUsd; }, dir: -1 },
-    { id: "change24h", name: "24h 등락률 높은순",    get: function(s){ return s.pctChange24h; }, dir: -1 },
-    { id: "change7d",  name: "7d 등락률 높은순",     get: function(s){ return s.pctChange7d; }, dir: -1 },
-    { id: "change30d", name: "30d 등락률 높은순",    get: function(s){ return s.pctChange30d; }, dir: -1 },
-    { id: "volume",    name: "24h 거래대금 큰순",    get: function(s){ return s.volume24hUsd; }, dir: -1 },
-    { id: "turnover",  name: "거래회전율 높은순",    get: function(s){ return s.volumeToMcapPct; }, dir: -1 }
+    { id: "score",     name: "종합점수 높은순",      nameEn: "Overall Score (High)", get: function(s){ return s.score; }, dir: -1 },
+    { id: "marketCap", name: "시가총액 큰순",        nameEn: "Market Cap (High)",    get: function(s){ return s.marketCapUsd; }, dir: -1 },
+    { id: "price",     name: "가격 높은순",          nameEn: "Price (High)",         get: function(s){ return s.priceUsd; }, dir: -1 },
+    { id: "change24h", name: "24h 등락률 높은순",    nameEn: "24h Change (High)",    get: function(s){ return s.pctChange24h; }, dir: -1 },
+    { id: "change7d",  name: "7d 등락률 높은순",     nameEn: "7d Change (High)",     get: function(s){ return s.pctChange7d; }, dir: -1 },
+    { id: "change30d", name: "30d 등락률 높은순",    nameEn: "30d Change (High)",    get: function(s){ return s.pctChange30d; }, dir: -1 },
+    { id: "volume",    name: "24h 거래대금 큰순",    nameEn: "24h Volume (High)",    get: function(s){ return s.volume24hUsd; }, dir: -1 },
+    { id: "turnover",  name: "거래회전율 높은순",    nameEn: "Turnover (High)",      get: function(s){ return s.volumeToMcapPct; }, dir: -1 }
   ];
   var coinState = { preset: "all", q: "", sort: "score" };
   var COIN_SOURCE_MODE = "내장 데이터";
@@ -1566,10 +1772,10 @@
     var nonStable = (COIN_META.nonStableCount != null) ? COIN_META.nonStableCount : COIN_ALL.filter(function(s){ return !s.isStablecoin; }).length;
     var stableCnt = (COIN_META.stableCount != null) ? COIN_META.stableCount : (total - nonStable);
     var cards = [
-      ["수집 종목", String(total), "종목", "제외 " + nonStable + " · 포함 " + total + " · 스테이블 " + stableCnt],
-      ["기준 시각", COIN_META.dataAsOfKstShort || "–", "KST", COIN_META.dataAsOfKst || "–"],
-      ["비트코인 가격 / 24h", fmtCoinPrice(COIN_META.btcPriceUsd), "", "BTC · 24h " + (isNum(COIN_META.btcPctChange24h) ? signText(COIN_META.btcPctChange24h, 2) : "–")],
-      ["상위 코인 평균 7일 등락률", isNum(COIN_META.avgChange7dTop10) ? signText(COIN_META.avgChange7dTop10, 2) : "–", "", "상위 10(스테이블 제외) 평균"]
+      [loc("수집 종목", "Coins"), String(total), loc("종목", " coins"), loc("제외 " + nonStable + " · 포함 " + total + " · 스테이블 " + stableCnt, "Scored " + nonStable + " · All " + total + " · Stable " + stableCnt)],
+      [loc("기준 시각", "Data As Of"), COIN_META.dataAsOfKstShort || "–", loc("KST", " KST"), COIN_META.dataAsOfKst || "–"],
+      [loc("비트코인 가격 / 24h", "Bitcoin Price / 24h"), fmtCoinPrice(COIN_META.btcPriceUsd), "", "BTC · 24h " + (isNum(COIN_META.btcPctChange24h) ? signText(COIN_META.btcPctChange24h, 2) : "–")],
+      [loc("상위 코인 평균 7일 등락률", "Top-10 Avg 7d Change"), isNum(COIN_META.avgChange7dTop10) ? signText(COIN_META.avgChange7dTop10, 2) : "–", "", loc("상위 10(스테이블 제외) 평균", "Top 10 (excl. stablecoins) average")]
     ];
     host.innerHTML = cards.map(function(c){
       return '<div class="kpi"><div class="k">' + esc(c[0]) + '</div><div class="v">' + esc(c[1]) + (c[2] ? '<small>' + esc(c[2]) + '</small>' : '') + '</div><div class="sub">' + esc(c[3]) + '</div></div>';
@@ -1589,10 +1795,12 @@
   }
   function renderCoinSelects(){
     var so = document.getElementById("cSort");
-    if(so && !so.getAttribute("data-init")){
+    if(so){
       so.innerHTML = COIN_SORTS.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
-      so.setAttribute("data-init", "1");
-      so.addEventListener("change", function(){ coinState.sort = so.value; renderCoinList(); });
+      if(!so.__bound){
+        so.__bound = true;
+        so.addEventListener("change", function(){ coinState.sort = so.value; renderCoinList(); });
+      }
     }
     if(so) so.value = coinState.sort;
   }
@@ -1603,30 +1811,30 @@
   }
   function coinRowHTML(s, i){
     var met = [];
-    if(isNum(s.marketCapUsd)) met.push('<span class="m"><i>시총</i><b>' + fmtCompactUsd(s.marketCapUsd) + '</b></span>');
-    if(isNum(s.volume24hUsd)) met.push('<span class="m"><i>24h 거래대금</i><b>' + fmtCompactUsd(s.volume24hUsd) + '</b></span>');
+    if(isNum(s.marketCapUsd)) met.push('<span class="m"><i>' + loc("시총", "Mkt Cap") + '</i><b>' + fmtCompactUsd(s.marketCapUsd) + '</b></span>');
+    if(isNum(s.volume24hUsd)) met.push('<span class="m"><i>' + loc("24h 거래대금", "24h Volume") + '</i><b>' + fmtCompactUsd(s.volume24hUsd) + '</b></span>');
     if(isNum(s.pctChange7d)) met.push('<span class="m"><i>7d</i><b><span class="' + signClass(s.pctChange7d) + '">' + signText(s.pctChange7d) + '</span></b></span>');
     if(isNum(s.pctChange30d)) met.push('<span class="m"><i>30d</i><b><span class="' + signClass(s.pctChange30d) + '">' + signText(s.pctChange30d) + '</span></b></span>');
-    if(isNum(s.volumeToMcapPct)) met.push('<span class="m"><i>회전율</i><b>' + fmt(s.volumeToMcapPct, 1) + '%</b></span>');
+    if(isNum(s.volumeToMcapPct)) met.push('<span class="m"><i>' + loc("회전율", "Turnover") + '</i><b>' + fmt(s.volumeToMcapPct, 1) + '%</b></span>');
     var sc = isNum(s.score) ? Math.round(s.score) : null;
     var scHTML;
     if(s.isStablecoin){
-      scHTML = '<div class="score"><span class="badge stable-badge">스테이블코인 · 점수 제외</span></div>';
+      scHTML = '<div class="score"><span class="badge stable-badge">' + loc("스테이블코인 · 점수 제외", "Stablecoin · Not scored") + '</span></div>';
     } else if(sc === null){
-      scHTML = '<div class="score"><span class="badge" style="background:var(--card-2);color:var(--ink-3)">점수 산출 불가</span></div>';
+      scHTML = '<div class="score"><span class="badge" style="background:var(--card-2);color:var(--ink-3)">' + loc("점수 산출 불가", "No score") + '</span></div>';
     } else {
       scHTML = '<div class="score"><div class="bar"><span style="width:' + sc + '%"></span></div>' +
-        '<div class="badge">' + gradeShort(sc) + '</div><b>' + sc + '점</b></div>';
+        '<div class="badge">' + gradeShort(sc) + '</div><b>' + ptsText(sc) + '</b></div>';
     }
     var subBits = [s.name || s.symbol];
     if(isNum(s.rank)) subBits.push("CMC #" + s.rank);
-    if(s.isStablecoin) subBits.push("스테이블");
+    if(s.isStablecoin) subBits.push(loc("스테이블", "stable"));
     var cls = signClass(s.pctChange24h);
-    return '<button class="row us-row c-row" data-symbol="' + esc(s.symbol) + '" aria-label="' + esc(s.symbol + " " + (s.name || "")) + ' 상세 보기">' +
+    return '<button class="row us-row c-row" data-symbol="' + esc(s.symbol) + '" aria-label="' + esc(s.symbol + " " + (s.name || "")) + loc(" 상세 보기", " — view details") + '">' +
       '<div class="row-top">' +
         '<span class="rank' + (i < 3 ? " top" : "") + '">' + (isNum(s.rank) ? s.rank : (i + 1)) + '</span>' +
         '<div class="nm"><b>' + esc(s.symbol) + '</b><div class="sub">' + esc(subBits.join(" · ")) + '</div></div>' +
-        '<div class="px"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="lbl">24h 등락률</span><span class="chg ' + cls + '">' + signText(s.pctChange24h) + '</span></div>' +
+        '<div class="px"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="lbl">' + loc("24h 등락률", "24h change") + '</span><span class="chg ' + cls + '">' + signText(s.pctChange24h) + '</span></div>' +
       '</div>' +
       (met.length ? '<div class="metrics">' + met.join("") + '</div>' : '') + scHTML +
       '</button>';
@@ -1638,7 +1846,7 @@
     cnt.textContent = rows.length;
     var nonStable = (COIN_META.nonStableCount != null) ? COIN_META.nonStableCount : COIN_ALL.filter(function(s){ return !s.isStablecoin; }).length;
     var stableCnt = (COIN_META.stableCount != null) ? COIN_META.stableCount : (COIN_ALL.length - nonStable);
-    document.getElementById("cCntNote").textContent = "/ 전체 " + COIN_ALL.length + "종목 · 스테이블 " + stableCnt;
+    document.getElementById("cCntNote").textContent = loc("/ 전체 " + COIN_ALL.length + "종목 · 스테이블 " + stableCnt, "/ " + COIN_ALL.length + " coins · stable " + stableCnt);
     var p = coinPresetDef(coinState.preset);
     var bits = [p.name];
     if(coinState.q.trim()) bits.push('"' + coinState.q.trim() + '"');
@@ -1647,7 +1855,7 @@
     document.getElementById("cFilterNote").textContent = sd.name + " · " + bits.join(" · ");
     var list = document.getElementById("cList");
     if(!rows.length){
-      list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>조건에 맞는 코인이 없습니다.<br>필터를 조금 넓혀 보세요.</p><button class="btn-primary" id="cEmptyReset">필터 초기화</button></div>';
+      list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>' + loc("조건에 맞는 코인이 없습니다.<br>필터를 조금 넓혀 보세요.", "No coins match your filters.<br>Try broadening them.") + '</p><button class="btn-primary" id="cEmptyReset">' + loc("필터 초기화", "Reset filters") + '</button></div>';
       var er = document.getElementById("cEmptyReset");
       if(er) er.addEventListener("click", function(){
         coinState.preset = "all"; coinState.q = ""; coinState.sort = "score";
@@ -1673,7 +1881,8 @@
     if(b) b.textContent = (COIN_META.dataAsOfKst || "–") + " KST";
     if(mode === "crypto"){
       var el = document.getElementById("asof");
-      if(el) el.textContent = "기준 " + (COIN_META.dataAsOfKstShort || "–") + " KST · " + (COIN_META.count || COIN_ALL.length) + "종목";
+      if(el) el.textContent = loc("기준 " + (COIN_META.dataAsOfKstShort || "–") + " KST · " + (COIN_META.count || COIN_ALL.length) + "종목",
+        "As of " + (COIN_META.dataAsOfKstShort || "–") + " KST · " + (COIN_META.count || COIN_ALL.length) + " coins");
     }
   }
   function paintCoinDataLine(){
@@ -1683,12 +1892,12 @@
     var nonStable = (COIN_META.nonStableCount != null) ? COIN_META.nonStableCount : COIN_ALL.filter(function(s){ return !s.isStablecoin; }).length;
     var stableCnt = (COIN_META.stableCount != null) ? COIN_META.stableCount : (total - nonStable);
     el.innerHTML =
-      '<span class="pill">데이터 기준 ' + esc(COIN_META.dataAsOfKst || "–") + ' KST</span>' +
-      '<span class="pill">갱신 ' + esc(COIN_META.generatedAtKst || "–") + ' KST</span>' +
-      '<span class="pill">' + esc(String(total)) + '종목 (스테이블 ' + esc(String(stableCnt)) + ' 제외 ' + esc(String(nonStable)) + ')</span>' +
-      '<span class="pill">출처: CoinMarketCap API (Basic)</span>' +
-      '<span class="pill">' + esc(COIN_SOURCE_MODE) + '</span>' +
-      '<button class="pill" id="cRefreshBtn" style="font-weight:800;color:var(--accent)">↻ 새로고침</button>';
+      '<span class="pill">' + loc("데이터 기준 ", "Data as of ") + esc(COIN_META.dataAsOfKst || "–") + ' KST</span>' +
+      '<span class="pill">' + loc("갱신 ", "Updated ") + esc(COIN_META.generatedAtKst || "–") + ' KST</span>' +
+      '<span class="pill">' + loc(esc(String(total)) + "종목 (스테이블 " + esc(String(stableCnt)) + " 제외 " + esc(String(nonStable)) + ")", esc(String(total)) + " coins (stable " + esc(String(stableCnt)) + ", non-stable " + esc(String(nonStable)) + ")") + '</span>' +
+      '<span class="pill">' + loc("출처: CoinMarketCap API (Basic)", "Source: CoinMarketCap API (Basic)") + '</span>' +
+      '<span class="pill">' + esc(sourceModeText(COIN_SOURCE_MODE)) + '</span>' +
+      '<button class="pill" id="cRefreshBtn" style="font-weight:800;color:var(--accent)">' + loc("↻ 새로고침", "↻ Refresh") + '</button>';
     var rb = document.getElementById("cRefreshBtn");
     if(rb) rb.addEventListener("click", function(){ tryExternalCoin(false); });
   }
@@ -1719,24 +1928,24 @@
       if(ext && ext !== embedded && mergeExternalCoin(json)){
         COIN_SOURCE_MODE = "외부 JSON 연동";
         renderCoinAll();
-        toast("코인 최신 데이터로 갱신했습니다 (" + ext + ")");
+        toast(loc("코인 최신 데이터로 갱신했습니다 (" + ext + ")", "Updated to latest crypto data (" + ext + ")"));
       } else if(!silent){
-        toast("이미 최신 코인 데이터입니다");
+        toast(loc("이미 최신 코인 데이터입니다", "Crypto data is already up to date"));
       }
     }).catch(function(){
-      if(!silent) toast("외부 코인 JSON을 읽을 수 없어 내장 데이터를 씁니다");
+      if(!silent) toast(loc("외부 코인 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external crypto JSON; using built-in data"));
     });
   }
   function coinCompNote(s, c){
-    if(s.isStablecoin) return "스테이블코인은 모멘텀·변동성 지표가 왜곡되어 퀀트 점수에서 제외합니다.";
+    if(s.isStablecoin) return loc("스테이블코인은 모멘텀·변동성 지표가 왜곡되어 퀀트 점수에서 제외합니다.", "Stablecoins are excluded from the quant score because momentum and volatility metrics are distorted.");
     var base = "";
-    if(c.key === "mid") base = isNum(s.pctChange30d) ? "30일 등락률 " + signText(s.pctChange30d, 2) : "30일 등락률 자료 없음";
-    else if(c.key === "short") base = isNum(s.pctChange7d) ? "7일 등락률 " + signText(s.pctChange7d, 2) : "7일 등락률 자료 없음";
-    else if(c.key === "long") base = isNum(s.pctChange90d) ? "90일 등락률 " + signText(s.pctChange90d, 2) : "90일 등락률 자료 없음";
-    else if(c.key === "liquidity") base = isNum(s.volumeToMcapPct) ? "24h 거래대금 ÷ 시가총액 = " + fmt(s.volumeToMcapPct, 2) + "% (높을수록 유리)" : "거래회전율 자료 없음";
-    else if(c.key === "size") base = isNum(s.marketCapUsd) ? "시가총액 " + fmtCompactUsd(s.marketCapUsd) + " (log10 시가총액 백분위)" : "시가총액 자료 없음";
+    if(c.key === "mid") base = isNum(s.pctChange30d) ? loc("30일 등락률 ", "30d change ") + signText(s.pctChange30d, 2) : loc("30일 등락률 자료 없음", "No 30-day change data");
+    else if(c.key === "short") base = isNum(s.pctChange7d) ? loc("7일 등락률 ", "7d change ") + signText(s.pctChange7d, 2) : loc("7일 등락률 자료 없음", "No 7-day change data");
+    else if(c.key === "long") base = isNum(s.pctChange90d) ? loc("90일 등락률 ", "90d change ") + signText(s.pctChange90d, 2) : loc("90일 등락률 자료 없음", "No 90-day change data");
+    else if(c.key === "liquidity") base = isNum(s.volumeToMcapPct) ? loc("24h 거래대금 ÷ 시가총액 = " + fmt(s.volumeToMcapPct, 2) + "% (높을수록 유리)", "24h volume ÷ market cap = " + fmt(s.volumeToMcapPct, 2) + "% (higher is better)") : loc("거래회전율 자료 없음", "No turnover data");
+    else if(c.key === "size") base = isNum(s.marketCapUsd) ? loc("시가총액 " + fmtCompactUsd(s.marketCapUsd) + " (log10 시가총액 백분위)", "Market cap " + fmtCompactUsd(s.marketCapUsd) + " (log10 market cap percentile)") : loc("시가총액 자료 없음", "No market cap data");
     var v = s.parts ? s.parts[c.key] : null;
-    return base + (isNum(v) ? " · 상대 백분위 " + Math.round(v) + "점" : "");
+    return base + (isNum(v) ? loc(" · 상대 백분위 " + Math.round(v) + "점", " · percentile " + Math.round(v) + " pts") : "");
   }
   function openCoinSheet(symbol){
     var s = null;
@@ -1749,13 +1958,13 @@
       '<circle cx="59" cy="59" r="51" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" ' +
         'stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - (sc === null ? 0 : sc) / 100)) + '"/></svg>' +
       '<div class="val"><b>' + (sc === null ? "–" : sc) + '</b></div></div>' +
-      '<div class="ring-cap">100점 만점</div>';
+      '<div class="ring-cap">' + loc("100점 만점", "out of 100") + '</div>';
 
     var compHtml = COIN_COMPONENTS.map(function(c){
       var v = (!s.isStablecoin && s.parts) ? s.parts[c.key] : null;
       var val = isNum(v) ? Math.round(v) : null;
       return '<div class="comp"><div class="comp-top"><div>' + c.label + ' <span style="font-weight:600">(' + Math.round((c.w || 0) * 100) + '%)</span></div>' +
-        '<span>' + (s.isStablecoin ? "제외" : (val === null ? "자료 없음" : val + "점")) + '</span></div>' +
+        '<span>' + (s.isStablecoin ? loc("제외", "Excluded") : (val === null ? loc("자료 없음", "No data") : ptsText(val))) + '</span></div>' +
         '<div class="bar"><span style="width:' + (val === null ? 0 : val) + '%"></span></div>' +
         '<p>' + coinCompNote(s, c) + '</p></div>';
     }).join("");
@@ -1764,45 +1973,47 @@
     var cls24 = signClass(s.pctChange24h);
     var rows = [];
     function cell(k, v){ rows.push('<div><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'); }
-    cell("현재가 (USD)", fmtCoinPrice(s.priceUsd));
-    cell("24h 등락률", '<span class="' + cls24 + '">' + signText(s.pctChange24h) + '</span>');
-    cell("1h 등락률", '<span class="' + signClass(s.pctChange1h) + '">' + signText(s.pctChange1h) + '</span>');
-    cell("7d 등락률", '<span class="' + signClass(s.pctChange7d) + '">' + signText(s.pctChange7d) + '</span>');
-    cell("30d 등락률", '<span class="' + signClass(s.pctChange30d) + '">' + signText(s.pctChange30d) + '</span>');
-    cell("60d 등락률", '<span class="' + signClass(s.pctChange60d) + '">' + signText(s.pctChange60d) + '</span>');
-    cell("90d 등락률", '<span class="' + signClass(s.pctChange90d) + '">' + signText(s.pctChange90d) + '</span>');
-    cell("시가총액", fmtCompactUsd(s.marketCapUsd));
-    cell("24h 거래대금", fmtCompactUsd(s.volume24hUsd));
-    cell("거래회전율", isNum(s.volumeToMcapPct) ? fmt(s.volumeToMcapPct, 2) + '<small>%</small>' : "–");
-    cell("CMC 시가총액 순위", isNum(s.rank) ? String(s.rank) + '<small>위</small>' : "–");
-    cell("유통량", fmtSupplyCell(s.circulatingSupply, s.symbol));
-    cell("총공급량", fmtSupplyCell(s.totalSupply, s.symbol));
-    cell("최대공급량", fmtSupplyCell(s.maxSupply, s.symbol));
-    cell("유통비율", isNum(s.supplyRatioPct) ? fmt(s.supplyRatioPct, 2) + '<small>%</small>' : "–");
-    cell("마지막 갱신 (KST)", '<span style="font-size:13.5px">' + esc(kstShortText(s.lastUpdated)) + '</span>');
+    cell(loc("현재가 (USD)", "Price (USD)"), fmtCoinPrice(s.priceUsd));
+    cell(loc("24h 등락률", "24h Change"), '<span class="' + cls24 + '">' + signText(s.pctChange24h) + '</span>');
+    cell(loc("1h 등락률", "1h Change"), '<span class="' + signClass(s.pctChange1h) + '">' + signText(s.pctChange1h) + '</span>');
+    cell(loc("7d 등락률", "7d Change"), '<span class="' + signClass(s.pctChange7d) + '">' + signText(s.pctChange7d) + '</span>');
+    cell(loc("30d 등락률", "30d Change"), '<span class="' + signClass(s.pctChange30d) + '">' + signText(s.pctChange30d) + '</span>');
+    cell(loc("60d 등락률", "60d Change"), '<span class="' + signClass(s.pctChange60d) + '">' + signText(s.pctChange60d) + '</span>');
+    cell(loc("90d 등락률", "90d Change"), '<span class="' + signClass(s.pctChange90d) + '">' + signText(s.pctChange90d) + '</span>');
+    cell(loc("시가총액", "Market Cap"), fmtCompactUsd(s.marketCapUsd));
+    cell(loc("24h 거래대금", "24h Volume"), fmtCompactUsd(s.volume24hUsd));
+    cell(loc("거래회전율", "Turnover"), isNum(s.volumeToMcapPct) ? fmt(s.volumeToMcapPct, 2) + '<small>%</small>' : "–");
+    cell(loc("CMC 시가총액 순위", "CMC Market Cap Rank"), isNum(s.rank) ? (LANG === "en" ? String(s.rank) : String(s.rank) + '<small>위</small>') : "–");
+    cell(loc("유통량", "Circulating Supply"), fmtSupplyCell(s.circulatingSupply, s.symbol));
+    cell(loc("총공급량", "Total Supply"), fmtSupplyCell(s.totalSupply, s.symbol));
+    cell(loc("최대공급량", "Max Supply"), fmtSupplyCell(s.maxSupply, s.symbol));
+    cell(loc("유통비율", "Supply Ratio"), isNum(s.supplyRatioPct) ? fmt(s.supplyRatioPct, 2) + '<small>%</small>' : "–");
+    cell(loc("마지막 갱신 (KST)", "Last Updated (KST)"), '<span style="font-size:13.5px">' + esc(kstShortText(s.lastUpdated)) + '</span>');
 
     var titleTxt = s.isStablecoin
-      ? "스테이블코인 · 퀀트 점수 제외"
-      : (sc === null ? "코인 퀀트 점수 산출 불가" : "코인 퀀트 " + gradeShort(sc));
+      ? loc("스테이블코인 · 퀀트 점수 제외", "Stablecoin · Not scored")
+      : (sc === null ? loc("코인 퀀트 점수 산출 불가", "Crypto Quant score unavailable") : loc("코인 퀀트 ", "Crypto Quant: ") + gradeShort(sc));
     var nonStable = (COIN_META.nonStableCount != null) ? COIN_META.nonStableCount : COIN_ALL.filter(function(x){ return !x.isStablecoin; }).length;
     var descTxt = s.isStablecoin
-      ? "달러 페그 스테이블코인은 모멘텀·변동성 지표가 의미가 달라 종합 점수에서 제외합니다."
-      : (sc === null ? "비교할 모멘텀 지표가 없어 점수를 내지 않았습니다." : gradeLong(sc) + " (비교 대상 " + nonStable + "종목, 스테이블코인 제외)");
+      ? loc("달러 페그 스테이블코인은 모멘텀·변동성 지표가 의미가 달라 종합 점수에서 제외합니다.", "Dollar-pegged stablecoins are excluded from the overall score because momentum and volatility metrics are not meaningful.")
+      : (sc === null ? loc("비교할 모멘텀 지표가 없어 점수를 내지 않았습니다.", "Score not calculated because momentum metrics are missing.") : gradeLong(sc) + loc(" (비교 대상 " + nonStable + "종목, 스테이블코인 제외)", " (compared against " + nonStable + " coins, excluding stablecoins)"));
     var link = s.cmcUrl || ("https://coinmarketcap.com/currencies/" + s.slug + "/");
 
     document.getElementById("sheetBody").innerHTML =
-      '<div class="sheet-head"><div class="t">CMC #' + esc(String(s.rank)) + ' · ' + esc(s.symbol) + (s.isStablecoin ? ' · 스테이블코인' : '') + '</div>' +
+      '<div class="sheet-head"><div class="t">CMC #' + esc(String(s.rank)) + ' · ' + esc(s.symbol) + (s.isStablecoin ? loc(' · 스테이블코인', ' · Stablecoin') : '') + '</div>' +
         '<h2 id="sheetTitle">' + esc(s.name || s.symbol) + '</h2>' +
         '<div class="price-line"><b>' + fmtCoinPrice(s.priceUsd) + '</b><span class="' + cls24 + '">' + signText(s.pctChange24h) + ' (24h)</span></div></div>' +
       '<div class="ring-wrap"><div class="ring-col">' + ring + '</div>' +
         '<div class="txt"><b>' + titleTxt + '</b><p>' + descTxt + '</p></div></div>' +
-      '<div class="sec"><h3>점수 근거</h3>' + compHtml +
-        '<div class="note">가중치: ' + weightNote + '. 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다. 스테이블코인은 점수에서 제외합니다.</div></div>' +
-      '<div class="sec"><h3>주요 지표 (CoinMarketCap USD)</h3><div class="grid">' + rows.join("") + '</div>' +
-        '<div class="src">지표 기준: CoinMarketCap v1 listings/latest · 데이터 기준 ' + esc(COIN_META.dataAsOfKst || "–") + ' KST · 유통비율 = 유통량 ÷ 최대공급량(없으면 총공급량)</div></div>' +
-      '<div class="sec"><h3>CoinMarketCap 원문</h3><div class="c-links"><a href="' + esc(link) + '" target="_blank" rel="noopener">CoinMarketCap에서 ' + esc(s.name || s.symbol) + ' (' + esc(s.symbol) + ') 보기<span>CoinMarketCap ↗</span></a></div>' +
-        '<div class="src">※ 위 링크는 coinmarketcap.com 으로 연결됩니다.</div></div>' +
-      '<div class="sec"><div class="note" style="border:1px solid var(--line)">이 화면은 CoinMarketCap 공개 시세·공급량 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.</div></div>' +
+      '<div class="sec"><h3>' + loc("점수 근거", "Score Breakdown") + '</h3>' + compHtml +
+        '<div class="note">' + loc("가중치: ", "Weights: ") + weightNote + loc(". 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다. 스테이블코인은 점수에서 제외합니다.", ". Missing metrics are excluded and remaining weights are renormalized. Stablecoins are not scored.") + '</div></div>' +
+      '<div class="sec"><h3>' + loc("주요 지표 (CoinMarketCap USD)", "Key Metrics (CoinMarketCap USD)") + '</h3><div class="grid">' + rows.join("") + '</div>' +
+        '<div class="src">' + loc("지표 기준: CoinMarketCap v1 listings/latest · 데이터 기준 " + esc(COIN_META.dataAsOfKst || "–") + " KST · 유통비율 = 유통량 ÷ 최대공급량(없으면 총공급량)",
+          "Source: CoinMarketCap v1 listings/latest · Data as of " + esc(COIN_META.dataAsOfKst || "–") + " KST · Supply ratio = circulating ÷ max supply (or total supply if no max)") + '</div></div>' +
+      '<div class="sec"><h3>' + loc("CoinMarketCap 원문", "CoinMarketCap Details") + '</h3><div class="c-links"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + loc("CoinMarketCap에서 " + esc(s.name || s.symbol) + " (" + esc(s.symbol) + ") 보기", "View " + esc(s.name || s.symbol) + " (" + esc(s.symbol) + ") on CoinMarketCap") + '<span>CoinMarketCap ↗</span></a></div>' +
+        '<div class="src">' + loc("※ 위 링크는 coinmarketcap.com 으로 연결됩니다.", "※ Link opens coinmarketcap.com.") + '</div></div>' +
+      '<div class="sec"><div class="note" style="border:1px solid var(--line)">' + loc("이 화면은 CoinMarketCap 공개 시세·공급량 지표를 정리한 참고 자료입니다. 매수·매도 권유가 아니며, 투자 판단과 결과는 본인에게 있습니다.",
+        "This screen summarizes public CoinMarketCap price and supply metrics for reference only. It is not a recommendation to buy or sell; investment decisions and results are your own.") + '</div></div>' +
       '<div style="height:8px"></div>';
 
     var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
@@ -1818,7 +2029,7 @@
     document.getElementById("krView").hidden = isUs || isCoin;
     document.getElementById("usView").hidden = !isUs;
     document.getElementById("cryptoView").hidden = !isCoin;
-    document.getElementById("brandTitle").textContent = isUs ? "미국주식 퀀트" : (isCoin ? "코인 퀀트" : "국내주식 퀀트");
+    document.getElementById("brandTitle").textContent = isUs ? loc("미국주식 퀀트", "US Stock Quant") : (isCoin ? loc("코인 퀀트", "Crypto Quant") : loc("국내주식 퀀트", "KR Stock Quant"));
     Array.prototype.forEach.call(document.querySelectorAll("#marketSwitch .mkt-tab"), function(b){
       b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === mode));
     });
@@ -1830,16 +2041,69 @@
     window.scrollTo(0, 0);
   }
 
+  /* ───────────────────────── 언어 전환 ───────────────────────── */
+  function localizeArr(arr){
+    arr.forEach(function(o){
+      ["name", "hint", "desc", "label"].forEach(function(f){
+        if(o["_" + f] === undefined) o["_" + f] = o[f];
+        if(o[f + "En"] != null) o[f] = isEn() ? o[f + "En"] : o["_" + f];
+      });
+    });
+  }
+  function applyDynLabels(){
+    [COMPS, PRESETS, SORTS, US_COMPONENTS, US_PRESETS, US_SORTS, COIN_COMPONENTS, COIN_PRESETS, COIN_SORTS].forEach(localizeArr);
+  }
+  var EN_DESC = "A quant screener built from real price and financial metrics for 110 KOSPI/KOSDAQ stocks, SEC EDGAR financial and earnings metrics for 45 US large caps, and price and momentum metrics for the top 50 coins by market cap.";
+  function applyLang(){
+    document.documentElement.lang = isEn() ? "en" : "ko";
+    document.title = loc("국내주식·미국주식·코인 퀀트 스크리너", "KR & US Stock + Crypto Quant Screener");
+    var md = document.querySelector('meta[name="description"]');
+    if(md){
+      if(md.__koDesc == null) md.__koDesc = md.getAttribute("content") || "";
+      md.setAttribute("content", isEn() ? EN_DESC : md.__koDesc);
+    }
+    applyStaticLang();
+    applyDynLabels();
+    var bt = document.getElementById("brandTitle");
+    if(bt) bt.textContent = mode === "us" ? loc("미국주식 퀀트", "US Stock Quant") : (mode === "crypto" ? loc("코인 퀀트", "Crypto Quant") : loc("국내주식 퀀트", "KR Stock Quant"));
+    var btns = document.querySelectorAll("#langSwitch button");
+    Array.prototype.forEach.call(btns, function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === LANG));
+    });
+    var ls = document.getElementById("langSwitch");
+    if(ls) ls.setAttribute("aria-label", loc("언어 선택", "Select language"));
+    togglePanel(false);
+    closeSheet();
+    var sb = document.getElementById("sheetBody");
+    if(sb) sb.innerHTML = "";
+    applyTheme(state.theme);
+    if(mode === "us"){ paintUsMeta(); renderUsAll(); }
+    else if(mode === "crypto"){ paintCoinMeta(); renderCoinAll(); }
+    else { paintMeta(); renderAll(); }
+  }
+  function setLang(l){
+    l = (l === "en") ? "en" : "ko";
+    if(l === LANG) return;
+    LANG = l;
+    try{ localStorage.setItem("krquant.lang", l); }catch(e){}
+    applyLang();
+  }
+
   /* ───────────────────────── 초기화 ───────────────────────── */
   function init(){
     try{
       var th = localStorage.getItem("krquant.theme");
       if(th) state.theme = th;
+      var lg = localStorage.getItem("krquant.lang");
+      if(lg === "en" || lg === "ko") LANG = lg;
     }catch(e){}
     applyTheme(state.theme);
 
     document.getElementById("themeBtn").addEventListener("click", function(){
       applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#langSwitch button"), function(b){
+      b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
     });
     document.getElementById("filterBtn").addEventListener("click", function(){ togglePanel(); });
     var sn = document.getElementById("sortNote");
@@ -1913,12 +2177,16 @@
     renderCoinAll();
     tryExternalCoin(true);
 
+    /* 저장된 언어(기본 한국어) 적용 */
+    applyLang();
+
     /* 검증용 핸들 (앱 동작에는 영향 없음) */
     window.__krquant = {
       state: state, all: function(){ return ALL; }, filtered: filtered,
       setPreset: applyPreset, setSort: function(id){ state.sort = id; renderList(); },
       open: openSheet, close: closeSheet,
-      setFilter: function(k, v){ state[k] = v; markPresetDirty(); renderAll(); }
+      setFilter: function(k, v){ state[k] = v; markPresetDirty(); renderAll(); },
+      setLang: setLang, lang: function(){ return LANG; }
     };
     window.__usquant = {
       state: usState, all: function(){ return US_ALL; }, filtered: usFiltered,
