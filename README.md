@@ -1,6 +1,7 @@
-# 국내주식 퀀트 스크리너 (프로토타입)
+# 국내주식·미국주식 퀀트 스크리너 (프로토타입)
 
-코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**를 모아, 전략별로 종목을 골라 보는 모바일 웹앱입니다.
+코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**와 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**를 모아, 전략별로 종목을 골라 보는 모바일 웹앱입니다.
+상단의 시장 전환 탭에서 **🇰🇷 국내주식**과 **🇺🇸 미국주식 (SEC 재무)**을 오갈 수 있습니다.
 안드로이드 WebView 앱에 넣거나 GitHub Pages에 그대로 올릴 수 있게 **파일 한 장짜리 HTML**로 만들었습니다.
 
 ## 바로 보기
@@ -15,9 +16,11 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | **앱 본체.** 데이터 110종목이 안에 들어 있어 파일 하나만 열어도 바로 동작합니다. (GitHub Pages 첫 화면) |
-| `kr_quant_data.json` | 수집한 데이터 원본. 기준일시·출처·지표가 함께 들어 있습니다. 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
-| `fetch_kr_quant.py` | 데이터 수집 스크립트 (공공데이터포털 금융위원회 OpenAPI 3종 + 금융감독원 OpenDART 전자공시, 요청 간격 자동 조절) |
+| `index.html` | **앱 본체.** 국내주식 110종목과 미국주식 45종목 데이터가 안에 들어 있어 파일 하나만 열어도 바로 동작합니다. (GitHub Pages 첫 화면) |
+| `kr_quant_data.json` | 국내주식 데이터 원본. 기준일시·출처·지표가 함께 들어 있습니다. 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
+| `fetch_kr_quant.py` | 국내주식 데이터 수집 스크립트 (공공데이터포털 금융위원회 OpenAPI 3종 + 금융감독원 OpenDART 전자공시, 요청 간격 자동 조절) |
+| `us_quant_data.json` | 미국주식 데이터 원본 (U.S. SEC EDGAR companyfacts XBRL · 10-K/10-Q). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
+| `fetch_us_quant.py` | 미국주식 데이터 수집 스크립트 (SEC EDGAR companyfacts, 요청 간격 0.2초 이상 · User-Agent 명시) |
 
 ## 데이터 새로 고치기 (영업일 다음 날 13시 이후에 돌리면 전날 종가 기준)
 
@@ -37,13 +40,24 @@ OpenDART는 일 20,000건 한도이며, 스크립트가 요청 간격(기본 0.1
 
 고친 파일을 저장소에 올리면(`git push`) 1~2분 뒤 위 주소에 그대로 반영됩니다.
 
+## 미국주식(SEC 재무) 데이터 새로 고치기
+
+```bash
+python3 fetch_us_quant.py --out us_quant_data.json --inline-html index.html
+```
+
+U.S. SEC EDGAR 의 `company_tickers.json` 으로 티커↔CIK 를 맞추고, `data.sec.gov/api/xbrl/companyfacts/CIK##########.json` 에서 10-K(연간)·10-Q(분기) XBRL 값을 읽습니다.
+SEC Fair Access 규칙에 따라 User-Agent(`KrQuantScreener fulfill8888@gmail.com`)를 명시하고 요청 간격을 0.2초 이상(초당 5회 이하)으로 유지합니다. companyfacts 응답은 `.us_sec_cache/`에 캐시하며 `--refresh-cache`로 새로 받을 수 있습니다.
+미국주식 인라인 데이터는 HTML 안 `<!-- US_QUANT_DATA_START -->` ~ `<!-- US_QUANT_DATA_END -->` 사이의 `<script id="us-quant-data">` 에 들어가고, 국내주식 스크립트(`fetch_kr_quant.py --inline-html index.html`)는 `<script id="kr-quant-data">` 만 바꾸므로 **국내주식을 갱신해도 미국주식 데이터는 그대로 남습니다.**
+주가 시세(PER·PBR·배당수익률)는 포함하지 않으며, 재무·실적 공시 값만 사용합니다. 미국주식 종합 점수는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균입니다(없는 항목은 가중치 재정규화, 금융업은 부채안정성 제외).
+
 ## 안드로이드 앱(WebView)으로 감쌀 때
 
 - `assets/index.html` = 이 저장소의 `index.html`
 - `assets/kr_quant_data.json` = 데이터 파일 (같은 폴더에 두면 앱이 자동으로 읽습니다)
 - WebView 설정에서 `setJavaScriptEnabled(true)`, `setDomStorageEnabled(true)`만 켜면 됩니다.
 
-## 퀀트 점수 계산법
+## 퀀트 점수 계산법 (🇰🇷 국내주식)
 
 지표를 **110종목 안에서 상대 비교(백분위)** 해서 0~100점으로 바꾸고, 가중 평균합니다.
 
@@ -58,7 +72,18 @@ OpenDART는 일 20,000건 한도이며, 스크립트가 요청 간격(기본 0.1
 - 현재 52주 가격 범위 지표는 제공 API가 없어 모멘텀을 빼고 가치·퀄리티·배당으로 계산합니다.
 - 전략 프리셋: **종합 퀀트**(전체 점수순) · **저평가 가치**(PER≤10, PBR≤1.5) · **고배당**(배당수익률≥3%) · **퀄리티**(ROE≥15%, PBR≤3).
 
-## 데이터 출처와 한계
+## 데이터 출처와 한계 (🇺🇸 미국주식 탭)
+
+- 출처: **U.S. SEC EDGAR (data.sec.gov companyfacts XBRL · 10-K/10-Q)** — U.S. 정부 공개 데이터로 무료·상업적 이용이 가능합니다(SEC Fair Access 준수).
+- 수집 대상: 미국 대표 대형주 45종목(AAPL·MSFT·NVDA·AMZN·GOOGL·META·TSLA·BRK-B·LLY·AVGO·JPM·V·WMT·XOM·MA·UNH·JNJ·PG·COST·HD·NFLX·ORCL·CRM·AMD·ADBE·CSCO·KO·PEP·MCD·ABBV·MRK·PFE·BAC·GS·MS·CAT·HON·INTC·QCOM·TXN·IBM·DIS·NKE·CVX·TMO).
+- 매출액·영업이익·순이익·자기자본·부채총계·희석 EPS·주당 현금배당·최신 공시 양식(10-K/10-Q)·기준일·공시일·회계연도를 SEC XBRL 태그에서 추출합니다. 최신 10-Q가 최신 10-K보다 최근이면 `최근 회계연도 + 당기 누적(YTD) − 전년 동기 누적`으로 TTM을 구성합니다.
+- **주가 시세(PER·PBR·배당수익률)는 포함하지 않습니다.**
+- 영업이익 태그(`OperatingIncomeLoss`)가 없는 종목(금융업 등 13종목)은 영업이익률을 `–`로 표시하고 점수에서 제외합니다. 자기자본이 음수인 종목(MCD·ABBV)은 ROE·부채비율을 `–`로 표시합니다. 희석 EPS 태그가 없는 종목(V·BRK-B)은 EPS를 `–`로 표시합니다.
+- 종합 점수(0~100)는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균이며, 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다. 금융업종은 부채비율이 사업모델상 크므로 부채안정성 항목을 점수에서 제외합니다.
+- ExxonMobil 은 2026년 지주회사 재편으로 새 CIK(ExxonMobil Holdings Corporation)의 10-Q와 전신 CIK(Exxon Mobil Corporation)의 10-K/10-Q를 합쳐 계산했습니다(공시 각주에 표시).
+- 종목을 누르면 상세 화면에서 최근 공시 기준일·양식, 매출·영업이익·순이익·자기자본·부채비율·EPS·주당배당금과 **SEC EDGAR 원문 공시 링크**를 볼 수 있습니다.
+
+## 데이터 출처와 한계 (🇰🇷 국내주식)
 
 - 출처: **금융위원회 (공공데이터포털 OpenAPI · 주식시세정보 / KRX상장종목정보 / 기업 재무정보) · 금융감독원 (OpenDART 전자공시 · 배당 및 금융업 재무정보)**
   - 금융위원회_주식시세정보(15094808) · 금융위원회_KRX상장종목정보(15094775): 공공누리 제1유형(출처표시)
