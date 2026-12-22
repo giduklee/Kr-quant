@@ -1,7 +1,7 @@
-# 국내주식·미국주식 퀀트 스크리너 (프로토타입)
+# 국내주식·미국주식·코인 퀀트 스크리너 (프로토타입)
 
-코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**와 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**를 모아, 전략별로 종목을 골라 보는 모바일 웹앱입니다.
-상단의 시장 전환 탭에서 **🇰🇷 국내주식**과 **🇺🇸 미국주식 (SEC 재무)**을 오갈 수 있습니다.
+코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**, 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**, 코인마켓캡 시가총액 상위 50개 코인의 **시세·모멘텀 지표**를 모아, 전략별로 골라 보는 모바일 웹앱입니다.
+상단의 시장 전환 탭에서 **🇰🇷 국내주식**과 **🇺🇸 미국주식 (SEC 재무)**, **🪙 코인**을 오갈 수 있습니다.
 안드로이드 WebView 앱에 넣거나 GitHub Pages에 그대로 올릴 수 있게 **파일 한 장짜리 HTML**로 만들었습니다.
 
 ## 바로 보기
@@ -16,11 +16,13 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | **앱 본체.** 국내주식 110종목과 미국주식 45종목 데이터가 안에 들어 있어 파일 하나만 열어도 바로 동작합니다. (GitHub Pages 첫 화면) |
+| `index.html` | **앱 본체.** 국내주식 110종목·미국주식 45종목·코인 50종목 데이터가 안에 들어 있어 파일 하나만 열어도 바로 동작합니다. (GitHub Pages 첫 화면) |
 | `kr_quant_data.json` | 국내주식 데이터 원본. 기준일시·출처·지표가 함께 들어 있습니다. 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
 | `fetch_kr_quant.py` | 국내주식 데이터 수집 스크립트 (공공데이터포털 금융위원회 OpenAPI 3종 + 금융감독원 OpenDART 전자공시, 요청 간격 자동 조절) |
 | `us_quant_data.json` | 미국주식 데이터 원본 (U.S. SEC EDGAR companyfacts XBRL · 10-K/10-Q). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
 | `fetch_us_quant.py` | 미국주식 데이터 수집 스크립트 (SEC EDGAR companyfacts, 요청 간격 0.2초 이상 · User-Agent 명시) |
+| `crypto_quant_data.json` | 코인 데이터 원본 (CoinMarketCap API Basic · 시가총액 상위 50종목). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
+| `fetch_crypto_quant.py` | 코인 데이터 수집 스크립트 (CoinMarketCap v1 listings/latest 1회 호출=1크레딧, API 키는 환경변수 `CMC_API_KEY`로만 읽음) |
 
 ## 데이터 새로 고치기 (영업일 다음 날 13시 이후에 돌리면 전날 종가 기준)
 
@@ -51,10 +53,22 @@ SEC Fair Access 규칙에 따라 User-Agent(`KrQuantScreener fulfill8888@gmail.c
 미국주식 인라인 데이터는 HTML 안 `<!-- US_QUANT_DATA_START -->` ~ `<!-- US_QUANT_DATA_END -->` 사이의 `<script id="us-quant-data">` 에 들어가고, 국내주식 스크립트(`fetch_kr_quant.py --inline-html index.html`)는 `<script id="kr-quant-data">` 만 바꾸므로 **국내주식을 갱신해도 미국주식 데이터는 그대로 남습니다.**
 주가 시세(PER·PBR·배당수익률)는 포함하지 않으며, 재무·실적 공시 값만 사용합니다. 미국주식 종합 점수는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균입니다(없는 항목은 가중치 재정규화, 금융업은 부채안정성 제외).
 
+## 코인(CoinMarketCap) 데이터 새로 고치기
+
+```bash
+CMC_API_KEY=<CoinMarketCap Basic API 키> python3 fetch_crypto_quant.py --out crypto_quant_data.json --inline-html index.html
+```
+
+CoinMarketCap Pro API 의 무료 Basic 플랜(v1) `cryptocurrency/listings/latest` 를 `start=1&limit=50&convert=USD&sort=market_cap` 으로 **1회 호출(1크레딧)** 해 시가총액 상위 50개 코인의 시세·거래대금·등락률·공급량을 받아옵니다.
+API 키는 환경변수 `CMC_API_KEY` 에서만 읽고 파일·로그·커밋에는 남기지 않습니다.
+`--input-json <저장한 CMC 원본 응답 JSON>` 을 주면 API 를 다시 부르지 않고(크레딧 추가 소비 없이) 같은 처리를 다시 할 수 있습니다.
+코인 인라인 데이터는 HTML 안 `<!-- CRYPTO_QUANT_DATA_START -->` ~ `<!-- CRYPTO_QUANT_DATA_END -->` 사이의 `<script id="crypto-quant-data">` 에 들어가고, 국내주식(`<script id="kr-quant-data">`)·미국주식(`US_QUANT_DATA_START/END`) 스크립트는 이 블록을 건드리지 않도록 분리되어 있어 **국내주식·미국주식을 갱신해도 코인 데이터는 그대로 남습니다.**
+코인 종합 점수(0~100)는 스테이블코인을 뺀 40종목 안에서의 백분위 가중평균입니다: 중기 모멘텀(30일 등락률) 25% · 단기 모멘텀(7일 등락률) 20% · 장기 추세(90일 등락률) 15% · 유동성(24h 거래대금 ÷ 시가총액, 거래회전율) 20% · 규모 안정성(log10 시가총액) 20%. 값이 없는 항목은 빼고 남은 가중치를 다시 나누며, 스테이블코인은 `score=null` · `grade='스테이블'` 로 점수에서 제외합니다.
+
 ## 안드로이드 앱(WebView)으로 감쌀 때
 
 - `assets/index.html` = 이 저장소의 `index.html`
-- `assets/kr_quant_data.json` = 데이터 파일 (같은 폴더에 두면 앱이 자동으로 읽습니다)
+- `assets/kr_quant_data.json` · `assets/us_quant_data.json` · `assets/crypto_quant_data.json` = 데이터 파일 (같은 폴더에 두면 앱이 자동으로 읽습니다)
 - WebView 설정에서 `setJavaScriptEnabled(true)`, `setDomStorageEnabled(true)`만 켜면 됩니다.
 
 ## 퀀트 점수 계산법 (🇰🇷 국내주식)
@@ -82,6 +96,16 @@ SEC Fair Access 규칙에 따라 User-Agent(`KrQuantScreener fulfill8888@gmail.c
 - 종합 점수(0~100)는 ROE 25% · 영업이익률 20% · 순이익률 20% · 매출성장률 20% · 부채안정성 15%의 백분위 가중평균이며, 값이 없는 항목은 빼고 남은 항목의 가중치를 다시 나눠 계산합니다. 금융업종은 부채비율이 사업모델상 크므로 부채안정성 항목을 점수에서 제외합니다.
 - ExxonMobil 은 2026년 지주회사 재편으로 새 CIK(ExxonMobil Holdings Corporation)의 10-Q와 전신 CIK(Exxon Mobil Corporation)의 10-K/10-Q를 합쳐 계산했습니다(공시 각주에 표시).
 - 종목을 누르면 상세 화면에서 최근 공시 기준일·양식, 매출·영업이익·순이익·자기자본·부채비율·EPS·주당배당금과 **SEC EDGAR 원문 공시 링크**를 볼 수 있습니다.
+
+## 데이터 출처와 한계 (🪙 코인 탭)
+
+- 출처: **CoinMarketCap API (Basic · v1 `cryptocurrency/listings/latest`)** — 무료 Basic 플랜(월 15,000크레딧), 요청 1회(1크레딧)로 시가총액 상위 50종목을 수집합니다.
+- 수집 항목: CMC 시가총액 순위, 티커·이름·슬러그, USD 가격, 시가총액, 24h 거래대금, 거래회전율(거래대금 ÷ 시가총액 %), 1h/24h/7d/30d/60d/90d 등락률, 유통량·총공급량·최대공급량, 유통비율(유통량 ÷ 최대공급량, 최대공급량이 없으면 총공급량), 마지막 갱신 시각, 스테이블코인 여부.
+- 스테이블코인은 `tags` 에 `stablecoin`(또는 `usd-stablecoin`·`fiat-stablecoin`·`asset-backed-stablecoin`·`algorithmic-stablecoin`)이 있거나 달러 스테이블코인 티커인 경우 `isStablecoin: true` 로 표시합니다(이번 데이터 10종목: USDT·USDC·USDe·DAI·RLUSD·USDG·PYUSD·USD1·U·USDD).
+- 종합 점수(0~100, 비-스테이블코인 40종목 기준 백분위 가중평균): 중기 모멘텀(30일 등락률) 25% · 단기 모멘텀(7일 등락률) 20% · 장기 추세(90일 등락률) 15% · 유동성(24h 거래회전율) 20% · 규모 안정성(log10 시가총액) 20%. 스테이블코인은 `score: null`, `grade: '스테이블'` 로 점수에서 제외합니다.
+- 탭 필터: **전체(스테이블 제외)** · **메이저 Top 10** · **상승 모멘텀(7d+)** · **활발 거래(회전율 5%+)** · **스테이블 포함 전체**. 검색은 티커·코인명·슬러그, 정렬은 종합점수·시가총액·가격·24h/7d/30d 등락률·거래대금·거래회전율을 지원합니다.
+- 달러(USD) 기준으로 표시하며 원화 환산은 포함하지 않습니다. 카드를 누르면 상세 화면에서 1h·24h·7d·30d·60d·90d 등락률, 유통량·최대공급량, 점수 산출 내역과 **CoinMarketCap 원문 링크**를 볼 수 있습니다.
+- **본 데이터는 참고용 자료이며 특정 코인의 매수·매도를 권유하지 않습니다.**
 
 ## 데이터 출처와 한계 (🇰🇷 국내주식)
 
