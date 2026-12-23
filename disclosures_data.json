@@ -1,9 +1,9 @@
 {
  "meta": {
   "title": "공식 공시 데이터 (국내 OpenDART · 미국 SEC EDGAR)",
-  "generatedAt": "2026-12-22T16:18:11+09:00",
-  "generatedAtKst": "2026-12-22 16:18:11",
-  "latestDate": "2026-12-22",
+  "generatedAt": "2026-12-23T16:21:39+09:00",
+  "generatedAtKst": "2026-12-23 16:21:39",
+  "latestDate": "2026-12-23",
   "krCount": 60,
   "usCount": 55,
   "totalCount": 115,
@@ -12,8 +12,8 @@
   "krUniverseCount": 110,
   "usUniverseCount": 45,
   "krDateRange": {
-   "from": "2026-12-16",
-   "to": "2026-12-22"
+   "from": "2026-12-18",
+   "to": "2026-12-23"
   },
   "usDateRange": {
    "from": "2026-11-17",
@@ -28,6 +28,193 @@
  "items": [
   {
    "market": "KR",
+   "ticker": "226950",
+   "company": "올릭스",
+   "title": "증권발행결과(자율공시)",
+   "category": "증자·채권",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223900264",
+   "rceptNo": "20261223900264"
+  },
+  {
+   "market": "KR",
+   "ticker": "034020",
+   "company": "두산에너빌리티",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800550",
+   "rceptNo": "20261223800550"
+  },
+  {
+   "market": "KR",
+   "ticker": "272210",
+   "company": "한화시스템",
+   "title": "[기재정정]타법인주식및출자증권처분결정(종속회사의주요경영사항)",
+   "category": "계약·투자",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800545",
+   "rceptNo": "20261223800545"
+  },
+  {
+   "market": "KR",
+   "ticker": "010120",
+   "company": "LS ELECTRIC",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800475",
+   "rceptNo": "20261223800475"
+  },
+  {
+   "market": "KR",
+   "ticker": "079550",
+   "company": "LIG디펜스앤에어로스페이스",
+   "title": "기타경영사항(자율공시)",
+   "category": "기타",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800392",
+   "rceptNo": "20261223800392"
+  },
+  {
+   "market": "KR",
+   "ticker": "272210",
+   "company": "한화시스템",
+   "title": "단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800388",
+   "rceptNo": "20261223800388"
+  },
+  {
+   "market": "KR",
+   "ticker": "035720",
+   "company": "카카오",
+   "title": "회사분할결정(종속회사의주요경영사항)",
+   "category": "기타",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800117",
+   "rceptNo": "20261223800117"
+  },
+  {
+   "market": "KR",
+   "ticker": "207940",
+   "company": "삼성바이오로직스",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800003",
+   "rceptNo": "20261223800003"
+  },
+  {
+   "market": "KR",
+   "ticker": "012450",
+   "company": "한화에어로스페이스",
+   "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+   "category": "기타",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000564",
+   "rceptNo": "20261223000564"
+  },
+  {
+   "market": "KR",
+   "ticker": "012450",
+   "company": "한화에어로스페이스",
+   "title": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+   "category": "기타",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000557",
+   "rceptNo": "20261223000557"
+  },
+  {
+   "market": "KR",
+   "ticker": "034730",
+   "company": "SK",
+   "title": "[기재정정]주요사항보고서(주식교환ㆍ이전결정)",
+   "category": "지분",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000541",
+   "rceptNo": "20261223000541"
+  },
+  {
+   "market": "KR",
+   "ticker": "042660",
+   "company": "한화오션",
+   "title": "[기재정정]주요사항보고서(전환사채권발행결정)",
+   "category": "증자·채권",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000519",
+   "rceptNo": "20261223000519"
+  },
+  {
+   "market": "KR",
+   "ticker": "086520",
+   "company": "에코프로",
+   "title": "주식등의대량보유상황보고서(일반)",
+   "category": "지분",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000406",
+   "rceptNo": "20261223000406"
+  },
+  {
+   "market": "KR",
+   "ticker": "247540",
+   "company": "에코프로비엠",
+   "title": "주식등의대량보유상황보고서(일반)",
+   "category": "지분",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000384",
+   "rceptNo": "20261223000384"
+  },
+  {
+   "market": "KR",
+   "ticker": "086280",
+   "company": "현대글로비스",
+   "title": "주식등의대량보유상황보고서(일반)",
+   "category": "지분",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000351",
+   "rceptNo": "20261223000351"
+  },
+  {
+   "market": "KR",
+   "ticker": "079550",
+   "company": "LIG디펜스앤에어로스페이스",
+   "title": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
+   "category": "증자·채권",
+   "date": "2026-12-23",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000337",
+   "rceptNo": "20261223000337"
+  },
+  {
+   "market": "KR",
+   "ticker": "247540",
+   "company": "에코프로비엠",
+   "title": "[기재정정]신규시설투자등",
+   "category": "계약·투자",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222900943",
+   "rceptNo": "20261222900943"
+  },
+  {
+   "market": "KR",
    "ticker": "263750",
    "company": "펄어비스",
    "title": "주식소각결정",
@@ -36,6 +223,61 @@
    "source": "OpenDART",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222900481",
    "rceptNo": "20261222900481"
+  },
+  {
+   "market": "KR",
+   "ticker": "096770",
+   "company": "SK이노베이션",
+   "title": "기타경영사항(자율공시)",
+   "category": "기타",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800937",
+   "rceptNo": "20261222800937"
+  },
+  {
+   "market": "KR",
+   "ticker": "005830",
+   "company": "DB손해보험",
+   "title": "기타경영사항(자율공시)",
+   "category": "기타",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800807",
+   "rceptNo": "20261222800807"
+  },
+  {
+   "market": "KR",
+   "ticker": "003670",
+   "company": "포스코퓨처엠",
+   "title": "주식소각결정",
+   "category": "자사주",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800798",
+   "rceptNo": "20261222800798"
+  },
+  {
+   "market": "KR",
+   "ticker": "298040",
+   "company": "효성중공업",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800781",
+   "rceptNo": "20261222800781"
+  },
+  {
+   "market": "KR",
+   "ticker": "005830",
+   "company": "DB손해보험",
+   "title": "주식소각결정",
+   "category": "자사주",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800732",
+   "rceptNo": "20261222800732"
   },
   {
    "market": "KR",
@@ -69,6 +311,39 @@
    "source": "OpenDART",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800002",
    "rceptNo": "20261222800002"
+  },
+  {
+   "market": "KR",
+   "ticker": "096770",
+   "company": "SK이노베이션",
+   "title": "사채권자집회소집",
+   "category": "증자·채권",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222700946",
+   "rceptNo": "20261222700946"
+  },
+  {
+   "market": "KR",
+   "ticker": "272210",
+   "company": "한화시스템",
+   "title": "주요사항보고서(자기주식처분결정)",
+   "category": "자사주",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000622",
+   "rceptNo": "20261222000622"
+  },
+  {
+   "market": "KR",
+   "ticker": "098460",
+   "company": "고영",
+   "title": "주식등의대량보유상황보고서(약식)",
+   "category": "지분",
+   "date": "2026-12-22",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000589",
+   "rceptNo": "20261222000589"
   },
   {
    "market": "KR",
@@ -292,6 +567,39 @@
   },
   {
    "market": "KR",
+   "ticker": "237690",
+   "company": "에스티팜",
+   "title": "기타경영사항(자율공시) (정관 변경에 따른 배당기준일 안내)",
+   "category": "배당",
+   "date": "2026-12-18",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900342",
+   "rceptNo": "20261218900342"
+  },
+  {
+   "market": "KR",
+   "ticker": "237690",
+   "company": "에스티팜",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-18",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900189",
+   "rceptNo": "20261218900189"
+  },
+  {
+   "market": "KR",
+   "ticker": "237690",
+   "company": "에스티팜",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-18",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900178",
+   "rceptNo": "20261218900178"
+  },
+  {
+   "market": "KR",
    "ticker": "003670",
    "company": "포스코퓨처엠",
    "title": "[기재정정]단일판매ㆍ공급계약체결",
@@ -379,182 +687,6 @@
    "rceptNo": "20261218800130"
   },
   {
-   "market": "KR",
-   "ticker": "316140",
-   "company": "우리금융지주",
-   "title": "주요사항보고서(상각형조건부자본증권발행결정)",
-   "category": "증자·채권",
-   "date": "2026-12-18",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000489",
-   "rceptNo": "20261218000489"
-  },
-  {
-   "market": "KR",
-   "ticker": "005930",
-   "company": "삼성전자",
-   "title": "주식등의대량보유상황보고서(일반)",
-   "category": "지분",
-   "date": "2026-12-18",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000460",
-   "rceptNo": "20261218000460"
-  },
-  {
-   "market": "KR",
-   "ticker": "079550",
-   "company": "LIG디펜스앤에어로스페이스",
-   "title": "주요사항보고서(자본으로인정되는채무증권발행결정)",
-   "category": "증자·채권",
-   "date": "2026-12-18",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000356",
-   "rceptNo": "20261218000356"
-  },
-  {
-   "market": "KR",
-   "ticker": "034730",
-   "company": "SK",
-   "title": "자기주식처분결과보고서",
-   "category": "자사주",
-   "date": "2026-12-18",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000317",
-   "rceptNo": "20261218000317"
-  },
-  {
-   "market": "KR",
-   "ticker": "012330",
-   "company": "현대모비스",
-   "title": "주요사항보고서(자기주식처분결정)",
-   "category": "자사주",
-   "date": "2026-12-18",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058",
-   "rceptNo": "20261218000058"
-  },
-  {
-   "market": "KR",
-   "ticker": "012330",
-   "company": "현대모비스",
-   "title": "[기재정정]주요사항보고서(회사분할결정)",
-   "category": "기타",
-   "date": "2026-12-18",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022",
-   "rceptNo": "20261218000022"
-  },
-  {
-   "market": "KR",
-   "ticker": "443060",
-   "company": "HD현대마린솔루션",
-   "title": "타법인주식및출자증권취득결정(종속회사의주요경영사항)",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800854",
-   "rceptNo": "20261217800854"
-  },
-  {
-   "market": "KR",
-   "ticker": "000720",
-   "company": "현대건설",
-   "title": "[기재정정]단일판매ㆍ공급계약체결",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800822",
-   "rceptNo": "20261217800822"
-  },
-  {
-   "market": "KR",
-   "ticker": "034730",
-   "company": "SK",
-   "title": "타법인주식및출자증권처분결정(자회사의 주요경영사항)",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800691",
-   "rceptNo": "20261217800691"
-  },
-  {
-   "market": "KR",
-   "ticker": "096770",
-   "company": "SK이노베이션",
-   "title": "타법인주식및출자증권처분결정",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800690",
-   "rceptNo": "20261217800690"
-  },
-  {
-   "market": "KR",
-   "ticker": "373220",
-   "company": "LG에너지솔루션",
-   "title": "[기재정정]단일판매ㆍ공급계약체결",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800476",
-   "rceptNo": "20261217800476"
-  },
-  {
-   "market": "KR",
-   "ticker": "047810",
-   "company": "한국항공우주",
-   "title": "[기재정정]단일판매ㆍ공급계약체결",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800333",
-   "rceptNo": "20261217800333"
-  },
-  {
-   "market": "KR",
-   "ticker": "323410",
-   "company": "카카오뱅크",
-   "title": "[기재정정]타법인주식및출자증권취득결정(자율공시)",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800181",
-   "rceptNo": "20261217800181"
-  },
-  {
-   "market": "KR",
-   "ticker": "079550",
-   "company": "LIG디펜스앤에어로스페이스",
-   "title": "단일판매ㆍ공급계약체결",
-   "category": "계약·투자",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800076",
-   "rceptNo": "20261217800076"
-  },
-  {
-   "market": "KR",
-   "ticker": "034730",
-   "company": "SK",
-   "title": "[기재정정]주요사항보고서(주식교환ㆍ이전결정)",
-   "category": "지분",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000592",
-   "rceptNo": "20261217000592"
-  },
-  {
-   "market": "KR",
-   "ticker": "034730",
-   "company": "SK",
-   "title": "자기주식처분결과보고서",
-   "category": "자사주",
-   "date": "2026-12-17",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000411",
-   "rceptNo": "20261217000411"
-  },
-  {
    "market": "US",
    "ticker": "NKE",
    "company": "NIKE, Inc.",
@@ -577,138 +709,6 @@
    "source": "SEC EDGAR",
    "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/csco-20261215.htm",
    "accessionNo": "0000858877-26-000212"
-  },
-  {
-   "market": "KR",
-   "ticker": "064760",
-   "company": "티씨케이",
-   "title": "기타경영사항(자율공시) (배당기준일 변경 안내)",
-   "category": "배당",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216900850",
-   "rceptNo": "20261216900850"
-  },
-  {
-   "market": "KR",
-   "ticker": "005290",
-   "company": "동진쎄미켐",
-   "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-   "category": "배당",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216900805",
-   "rceptNo": "20261216900805"
-  },
-  {
-   "market": "KR",
-   "ticker": "207940",
-   "company": "삼성바이오로직스",
-   "title": "[기재정정]단일판매ㆍ공급계약체결",
-   "category": "계약·투자",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801930",
-   "rceptNo": "20261216801930"
-  },
-  {
-   "market": "KR",
-   "ticker": "443060",
-   "company": "HD현대마린솔루션",
-   "title": "타인에대한채무보증결정",
-   "category": "기타",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801896",
-   "rceptNo": "20261216801896"
-  },
-  {
-   "market": "KR",
-   "ticker": "443060",
-   "company": "HD현대마린솔루션",
-   "title": "유상증자결정(종속회사의주요경영사항)",
-   "category": "증자·채권",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801891",
-   "rceptNo": "20261216801891"
-  },
-  {
-   "market": "KR",
-   "ticker": "443060",
-   "company": "HD현대마린솔루션",
-   "title": "타법인주식및출자증권취득결정",
-   "category": "계약·투자",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801876",
-   "rceptNo": "20261216801876"
-  },
-  {
-   "market": "KR",
-   "ticker": "035420",
-   "company": "NAVER",
-   "title": "[기재정정]타인에대한채무보증결정",
-   "category": "기타",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801844",
-   "rceptNo": "20261216801844"
-  },
-  {
-   "market": "KR",
-   "ticker": "034730",
-   "company": "SK",
-   "title": "[기재정정]금전대여결정(자회사의 주요경영사항)",
-   "category": "기타",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801843",
-   "rceptNo": "20261216801843"
-  },
-  {
-   "market": "KR",
-   "ticker": "138040",
-   "company": "메리츠금융지주",
-   "title": "기타경영사항(자율공시) (배당기준일 관련 안내)",
-   "category": "배당",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801824",
-   "rceptNo": "20261216801824"
-  },
-  {
-   "market": "KR",
-   "ticker": "032830",
-   "company": "삼성생명",
-   "title": "기타경영사항(자율공시) (배당기준일 변경 안내)",
-   "category": "배당",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801788",
-   "rceptNo": "20261216801788"
-  },
-  {
-   "market": "KR",
-   "ticker": "096770",
-   "company": "SK이노베이션",
-   "title": "[기재정정]금전대여결정(자회사의 주요경영사항)",
-   "category": "기타",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801759",
-   "rceptNo": "20261216801759"
-  },
-  {
-   "market": "KR",
-   "ticker": "035420",
-   "company": "NAVER",
-   "title": "[기재정정]장래사업ㆍ경영계획(공정공시)",
-   "category": "기타",
-   "date": "2026-12-16",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801757",
-   "rceptNo": "20261216801757"
   },
   {
    "market": "US",
