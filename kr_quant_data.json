@@ -1,8 +1,8 @@
 {
  "meta": {
   "title": "국내주식 퀀트 스크리너 데이터",
-  "generatedAt": "2026-12-24T16:16:30+09:00",
-  "generatedAtKst": "2026-12-24 16:16:30",
+  "generatedAt": "2026-12-25T16:25:01+09:00",
+  "generatedAtKst": "2026-12-25 16:25:01",
   "baseDate": "2026-12-23",
   "priceAsOf": "2026-12-23",
   "marketStatus": "시세 기준일 2026-12-23 (영업일 전일 데이터)",
@@ -31,7 +31,7 @@
   "dividendCount": 84,
   "dividendBasis": "OpenDART 사업보고서 (bsns_year 2025 우선, 없으면 2024) · 주당 현금배당금(보통주) ÷ 현재가",
   "opendartEnabled": true,
-  "elapsedSec": 224.8,
+  "elapsedSec": 229.1,
   "currency": "KRW",
   "units": {
    "marketCapEok": "억원",
