@@ -1,6 +1,6 @@
 # 국내주식·미국주식·코인·공식 공시·환율·거시지표·경제 뉴스 퀀트 스크리너 (프로토타입)
 
-코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**, 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**, 코인마켓캡 시가총액 상위 50개 코인의 **시세·모멘텀 지표**, OpenDART·SEC EDGAR의 **공식 공시 115건**, Frankfurter API·ECB·미국 재무부·한국은행 ECOS의 **환율·거시지표**(6개 통화 환율·30일 추이·환율 계산기·글로벌 금리·한국은행 ECOS 지표), 그리고 KTV 국민방송·미국 연준·미국 SEC의 **공식 RSS 경제·정책 뉴스**를 모아, 전략별로 골라 보는 모바일 웹앱입니다.
+코스피·코스닥 주요 110종목의 **실제 시세·재무·배당 지표**, 미국 대형주 45종목의 **SEC EDGAR 재무·실적 지표**, 코인마켓캡 시가총액 상위 50개 코인의 **시세·모멘텀 지표**, OpenDART·SEC EDGAR의 **공식 공시 115건**, Frankfurter API·ECB·미국 재무부·한국은행 ECOS의 **환율·거시지표**(6개 통화 환율·30일 추이·환율 계산기·글로벌 금리·한국은행 ECOS 지표), 그리고 정책브리핑(문화체육관광부)·미국 연준·미국 SEC의 **경제·정책 뉴스**를 모아, 전략별로 골라 보는 모바일 웹앱입니다.
 상단의 시장 전환 탭에서 **🇰🇷 국내주식**, **🇺🇸 미국주식 (SEC 재무)**, **🪙 코인**, **🏛️ 공식 공시**, **💱 환율·거시**, **📰 경제 뉴스** 6개 탭을 오갈 수 있습니다(모바일 600px 이하에서는 짧은 라벨).
 안드로이드 WebView 앱에 넣거나 GitHub Pages에 그대로 올릴 수 있게 **파일 한 장짜리 HTML**로 만들었습니다.
 한국어 / EN 전환 버튼으로 6개 탭 전체가 새로고침 없이 바뀌며, 한국어 모드에서는 미국 SEC 공시 제목(8-K·10-Q·10-K 항목)과 미국 연준·SEC 보도자료 제목·요약을 한국어로 보여 줍니다. 코인·미국주식 카드와 상세 창에는 최신 USD/KRW 기준환율로 계산한 **원화 환산 참고가**도 표시합니다.
@@ -28,8 +28,8 @@
 | `fetch_disclosures.py` | 공식 공시 수집 스크립트 (OpenDART 전자공시 · SEC EDGAR 10-K/10-Q/8-K, API 키는 환경변수로만 읽음) |
 | `macro_fx_data.json` | 환율·거시지표 원본 (Frankfurter API 환율 6개 통화·30일 추이 · ECB 정책금리 · 미국 국채 수익률 · 한국은행 ECOS 6개 지표). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
 | `fetch_macro_fx.py` | 환율·거시지표 수집 스크립트 (Frankfurter API · ECB Data Portal · U.S. Treasury · 한국은행 ECOS, ECOS_API_KEY는 환경변수로만 읽음) |
-| `quant_news_data.json` | 경제 뉴스 원본 (KTV 국민방송 'LIVE 정책 K 1부'·'정책브리핑' 공식 RSS · 미국 연준 보도자료 RSS · 미국 SEC 보도자료 RSS, 제목·160자 이내 짧은 요약·원문 링크). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
-| `fetch_quant_news.py` | 경제 뉴스 수집 스크립트 (KTV 국민방송 · U.S. Federal Reserve · U.S. SEC 공개 RSS만 사용, API 키 없음, 피드별 실패 시 이전 데이터 유지) |
+| `quant_news_data.json` | 경제 뉴스 원본 (정책브리핑 정책뉴스 API · 미국 연준 보도자료 RSS · 미국 SEC 보도자료 RSS, 제목·승인일·160자 이내 짧은 요약·원문 링크). 앱이 이 파일을 먼저 읽어 최신 데이터로 바꿔 줍니다. |
+| `fetch_quant_news.py` | 경제 뉴스 수집 스크립트 (문화체육관광부 정책브리핑 정책뉴스 API · U.S. Federal Reserve · U.S. SEC, 인증키는 환경변수 `DATA_GO_KR_API_KEY`로만 읽음, 실패 시 이전 데이터 유지) |
 
 ## 데이터 새로 고치기 (영업일 다음 날 13시 이후에 돌리면 전날 종가 기준)
 
@@ -84,18 +84,19 @@ OPENDART_API_KEY=<OpenDART 인증키> python3 fetch_disclosures.py --out disclos
 - 공시 인라인 데이터는 HTML 안 `<!-- DISCLOSURES_DATA_START -->` ~ `<!-- DISCLOSURES_DATA_END -->` 사이의 `<script id="disclosures-data">`에 들어가고, 국내주식(`kr-quant-data`)·미국주식(`US_QUANT_DATA_START/END`)·코인(`CRYPTO_QUANT_DATA_START/END`) 블록은 건드리지 않습니다.
 - 한국어 모드에서 미국 공시 제목은 `8-K · 실적 발표 / 재무 상태`, `10-Q · 분기 보고서`, `10-K · 연간 보고서 (사업보고서)`, `8-K · 주주총회 투표 결과`, `8-K · 임원 변경`처럼 풀이해 보여 주고 원문 영문 제목을 작게 함께 표시합니다. EN 모드에서는 원문 영문 제목 그대로 표시합니다.
 
-## 경제 뉴스(KTV · 미국 연준 · 미국 SEC 공식 RSS) 데이터 새로 고치기
+## 경제 뉴스(정책브리핑 · 미국 연준 · 미국 SEC) 데이터 새로 고치기
 
 ```bash
-python3 fetch_quant_news.py --out quant_news_data.json --inline-html index.html
+DATA_GO_KR_API_KEY="$DATA_GO_KR_API_KEY" python3 fetch_quant_news.py --out quant_news_data.json --inline-html index.html
 ```
 
-- **국내 정책 (KTV 국민방송 공식 RSS)** — `LIVE 정책 K 1부`(`https://www.ktv.go.kr/guide/programRssPage?pCode=PG2260015D`)와 `정책브리핑`(`PG1110705D`) 피드를 수집합니다. 금리·물가·부동산·금융·증시·재정·세제·산업·통상·기술·디지털 키워드로 태그를 붙이고, 키워드 매칭 항목이 적으면 최근 정책 항목을 `정책 일반` 태그로 보충합니다(기본 목표 26건, `--ktv-target`·`--no-backfill`로 조절).
+- **국내 정책 (문화체육관광부_정책브리핑_정책뉴스_API · 공공데이터포털 15095335 · 공공누리 제1유형)** — `https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2` 를 호출합니다. 이 API는 한 번에 최대 3일 구간만 조회할 수 있어(`startDate`·`endDate` = `YYYYMMDD`) 오늘부터 최근 12일을 3일 구간 4회로 나눠 부르고 `NewsItemId` 로 중복을 제거합니다. 금리·물가·부동산·금융·증시·재정·세제·산업·통상·기술·디지털 키워드로 태그를 붙이고, 최신순으로 최대 28건(25~30건 범위)을 고릅니다. 키워드 매칭이 부족하면 최근 정책 항목을 `정책 일반` 태그로 보충합니다(`--policy-target`·`--lookback-days`·`--no-backfill`로 조절).
+- **인증키** — `DATA_GO_KR_API_KEY` 환경변수에서만 읽으며 로그·오류 메시지·JSON·HTML·커밋에 남기지 않습니다. 인증키가 없거나 API 호출이 실패하면 직전 `quant_news_data.json`의 국내 항목을 그대로 유지하고 정상 종료(exit 0)합니다.
 - **미국 연준(Federal Reserve Board)** — `https://www.federalreserve.gov/feeds/press_all.xml` (미국 정부 공공 데이터 · Public Domain).
 - **미국 SEC** — `https://www.sec.gov/news/pressreleases.rss` (미국 정부 공공 데이터 · Public Domain). SEC Fair Access 규칙에 따라 User-Agent `KrQuantBot/1.0 (fulfill8888@gmail.com)`를 명시하고 요청 간격을 둡니다.
-- **저작권 안전** — 전문(full text)을 저장하지 않고 **제목 + 160자 이내 짧은 요약 + 발행일 + 원문 링크**만 저장합니다. 상업 언론사 기사·구글 뉴스 RSS·유료 뉴스 API는 쓰지 않습니다. 각 항목에 출처명과 배지(`공공누리` / `US Gov Public Domain`)를 붙입니다.
+- **저작권 안전** — 전문(full text)을 저장하지 않고 **제목 + 160자 이내 짧은 요약(HTML·끝의 공공누리 안내·문의처 문구 제거) + 승인/발행일 + 원문 링크**만 저장합니다. 상업 언론사 기사·구글 뉴스 RSS·유료 뉴스 API는 쓰지 않습니다. 각 항목에 출처명(`정책브리핑 · 문화체육관광부`)과 배지(`공공누리 제1유형` / `US Gov Public Domain`)를 붙입니다.
 - **한국어 / EN** — 연준·SEC 항목은 `titleEn`/`summaryEn`(영문 원문)과 `titleKo`/`summaryKo`(한국어 번역)를 함께 담습니다. 현재 피드 항목의 한국어 번역은 스크립트의 `KO_TRANSLATIONS` 표에 직접 정리해 두었고, 표에 없는 새 항목은 임의로 지어내지 않고 `[연준 · 통화정책] 영문 원문 제목`처럼 출처·태그를 붙인 한국어 접두어 + 영문 원문 제목으로 표시합니다. 새 항목을 한국어로 다듬으려면 `KO_TRANSLATIONS`에 `fed:…` / `sec:…` id로 (제목, 요약)을 추가하면 됩니다.
-- **API 키 없음** — 네 피드 모두 공개 XML RSS이며 인증키를 쓰지 않습니다. 한 피드가 실패해도 전체 빌드는 계속되고, 이전 `quant_news_data.json`에 있던 그 피드 항목을 유지합니다.
+- **피드별 실패 시 이전 데이터 유지** — 한 피드가 실패해도 전체 빌드는 계속되고, 이전 `quant_news_data.json`에 있던 그 피드 항목을 유지합니다. 알려진 오류는 `meta.errors`에 남습니다.
 - 인라인 데이터는 HTML 안 `<!-- QUANT_NEWS_DATA_START -->` ~ `<!-- QUANT_NEWS_DATA_END -->` 사이의 `<script id="quant-news-data">`에 들어가고, 기존 데이터 블록은 건드리지 않습니다.
 
 ## 안드로이드 앱(WebView)으로 감쌀 때
@@ -193,10 +194,10 @@ ECOS_API_KEY=<한국은행 ECOS 인증키> python3 fetch_macro_fx.py --out macro
 
 ## 데이터 출처와 한계 (📰 경제 뉴스 탭)
 
-- 출처: **KTV 국민방송(한국정책방송원) 공식 RSS** — `LIVE 정책 K 1부`·`정책브리핑` · **U.S. Federal Reserve Press Releases** · **U.S. SEC Press Releases**.
-- 구성: 전체 **71건** — KTV **26건**(경제 키워드 15건 + `정책 일반` 11건) · 미국 연준 **20건** · 미국 SEC **25건** (2026-12-25 수집 기준, KST 발행일 기준).
-- 필터: 출처(전체 · 국내 정책(KTV) · 미국 연준(Fed) · 미국 SEC). 검색은 제목(한/영)·요약(한/영)·태그·출처명을 대상으로 합니다.
-- 카드에는 출처 배지(`🇰🇷 KTV` / `🇺🇸 Fed` / `🇺🇸 SEC`) · 발행일 · 태그 · 라이선스 배지(`공공누리` / `US Gov Public Domain`) · 제목 · 짧은 요약(160자 이내) · `출처: …` · `원문 보기 ↗` 링크가 표시되며, 링크는 새 창(`target="_blank" rel="noopener"`)으로 원문을 엽니다.
-- 한국어 모드의 미국 연준·SEC 카드는 한국어 제목·요약을 보여 주고 원문 영문 제목을 작게 함께 표시합니다. EN 모드에서는 영문 원제·영문 요약을 보여 주며, KTV 항목은 영문 피드가 없어 한국어 원문 제목을 `Korean original (KTV feed)` 표시와 함께 그대로 보여 줍니다.
-- **출처 명시 · 원문 링크 제공 · 저작권 안전 공식 피드** — 전문이나 상업 언론사 기사, 구글 뉴스 RSS, 유료 뉴스 API는 사용하지 않습니다.
-- **본 탭은 공식 보도자료를 정리한 참고용 자료이며 투자 권유가 아닙니다.** KTV 저작물의 권리는 한국정책방송원에, 연준·SEC 자료는 미국 정부 공공 데이터(Public Domain)입니다. 유료 배포 전 KTV 공공누리 유형을 한 번 더 확인하기를 권장합니다.
+- 출처: **정책브리핑(문화체육관광부) 정책뉴스 API** — 공공데이터포털 `15095335` · 공공누리 제1유형(출처표시 · 상업적 이용 가능) · **U.S. Federal Reserve Press Releases** · **U.S. SEC Press Releases**.
+- 구성: 전체 **73건** — 정책브리핑 **28건**(경제 키워드 28건 + `정책 일반` 0건) · 미국 연준 **20건** · 미국 SEC **25건** (2026-12-25 수집 기준, KST 승인/발행일 기준 · 정책브리핑 2026-12-18~12-24).
+- 필터: 출처(전체 · 정책브리핑 · 미국 연준(Fed) · 미국 SEC). 검색은 제목(한/영)·요약(한/영)·태그·출처명을 대상으로 합니다.
+- 카드에는 출처 배지(`🇰🇷 정책브리핑` / `🇺🇸 Fed` / `🇺🇸 SEC`) · 발행일 · 태그 · 라이선스 배지(`공공누리 제1유형` / `US Gov Public Domain`) · 제목 · 짧은 요약(160자 이내) · `출처: …` · `원문 보기 ↗` 링크가 표시되며, 링크는 새 창(`target="_blank" rel="noopener"`)으로 원문을 엽니다.
+- 한국어 모드의 미국 연준·SEC 카드는 한국어 제목·요약을 보여 주고 원문 영문 제목을 작게 함께 표시합니다. EN 모드에서는 영문 원제·영문 요약을 보여 주며, 정책브리핑 항목은 한국어 원문만 제공되어 한국어 원문 제목을 `Korean original (Policy Briefing)` 표시와 함께 그대로 보여 줍니다.
+- **출처 명시 · 원문 링크 제공 · 저작권 안전 공개 데이터** — 전문이나 상업 언론사 기사, 구글 뉴스 RSS, 유료 뉴스 API는 사용하지 않습니다.
+- **본 탭은 공개 정책 자료와 공식 보도자료를 정리한 참고용 자료이며 투자 권유가 아닙니다.** 정책브리핑 저작물은 문화체육관광부가 공공누리 제1유형으로 개방한 자료이고, 연준·SEC 자료는 미국 정부 공공 데이터(Public Domain)입니다.

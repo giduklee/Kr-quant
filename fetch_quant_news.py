@@ -2,23 +2,27 @@
 # -*- coding: utf-8 -*-
 """
 Kr-quant 앱 '📰 경제 뉴스' 탭용 데이터 수집기
-(KTV 국민방송 · 미국 연준 Federal Reserve · 미국 SEC 공식 XML RSS)
+(정책브리핑 정책뉴스 API · 미국 연준 Federal Reserve · 미국 SEC 공식 XML RSS)
 
-수집 내용 (API 키 없음 · 공개 공식 피드만 사용)
-  1. KTV 국민방송 'LIVE 정책 K 1부'   https://www.ktv.go.kr/guide/programRssPage?pCode=PG2260015D
-  2. KTV 국민방송 '정책브리핑'         https://www.ktv.go.kr/guide/programRssPage?pCode=PG1110705D
-  3. 미국 연준(Federal Reserve) 보도자료 https://www.federalreserve.gov/feeds/press_all.xml
-  4. 미국 SEC 보도자료                 https://www.sec.gov/news/pressreleases.rss
+수집 내용
+  1. 문화체육관광부_정책브리핑_정책뉴스_API (공공데이터포털 15095335 · 공공누리 제1유형)
+     https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2
+     - 인증키는 환경변수 DATA_GO_KR_API_KEY 에서만 읽고 로그·파일·커밋에 남기지 않습니다.
+     - startDate·endDate 는 YYYYMMDD 이며 API 조회 기간은 최대 3일입니다. 그래서 최근
+       POLICY_LOOKBACK_DAYS(기본 12일)를 3일 구간으로 나눠 호출하고 NewsItemId 로 중복을 제거합니다.
+     - 인증키가 없거나 API 호출이 실패하면 직전 quant_news_data.json 의 국내 항목으로 폴백합니다(exit 0).
+  2. 미국 연준(Federal Reserve) 보도자료 https://www.federalreserve.gov/feeds/press_all.xml
+  3. 미국 SEC 보도자료                 https://www.sec.gov/news/pressreleases.rss
      - SEC Fair Access 규칙에 따라 User-Agent(KrQuantBot/1.0 (fulfill8888@gmail.com))를 명시하고
        요청 간격을 둡니다.
 
 저작권 안전 원칙
-  - 전문(full text)을 저장하지 않습니다. 제목 + 160자 이내의 짧은 요약 + 발행일 + 원문 링크만 저장합니다.
-  - HTML 태그와 KTV 피드에 붙는 안내·저작권 문구는 제거하고 순수 텍스트만 남깁니다.
-  - 각 항목에 출처명과 라이선스 배지(공공누리 / US Gov Public Domain)를 붙입니다.
+  - 전문(full text)을 저장하지 않습니다. 제목 + 160자 이내의 짧은 요약 + 승인/발행일 + 원문 링크만 저장합니다.
+  - HTML 태그와 본문 끝의 공공누리 안내·문의처·출처 문구는 제거하고 순수 텍스트만 남깁니다.
+  - 각 항목에 출처명(정책브리핑 · 문화체육관광부)과 라이선스 배지(공공누리 제1유형 / US Gov Public Domain)를 붙입니다.
 
 한국어 / English 표시
-  - KTV 항목은 원문이 한국어이므로 titleKo·titleEn 모두 한국어 원문 제목을 담습니다(EN 모드에서는
+  - 정책브리핑 항목은 원문이 한국어이므로 titleKo·titleEn 모두 한국어 원문 제목을 담습니다(EN 모드에서는
     '한국어 원문' 표시와 함께 원문 제목을 그대로 보여 줍니다).
   - 미국 연준·SEC 항목은 titleEn/summaryEn 에 영문 원문을, titleKo/summaryKo 에 한국어 번역을 담습니다.
     현재 피드에 있는 항목의 한국어 번역은 아래 KO_TRANSLATIONS 표에 사람이 직접 정리해 두었습니다.
@@ -29,8 +33,8 @@ Kr-quant 앱 '📰 경제 뉴스' 탭용 데이터 수집기
     sec:2026-137)를 키로 (한국어 제목, 한국어 요약)을 추가한 뒤 다시 실행하면 됩니다.
 
 사용 예
-  python3 downloads/fetch_quant_news.py --out downloads/quant_news_data.json
-  python3 downloads/fetch_quant_news.py --out downloads/quant_news_data.json --inline-html downloads/kr-quant-app.html
+  DATA_GO_KR_API_KEY="$DATA_GO_KR_API_KEY" python3 downloads/fetch_quant_news.py --out downloads/quant_news_data.json
+  DATA_GO_KR_API_KEY="$DATA_GO_KR_API_KEY" python3 downloads/fetch_quant_news.py --out downloads/quant_news_data.json --inline-html downloads/kr-quant-app.html
 
 출력 형식
   { meta: {...}, items: [ { id, source, feedId, market, lang, tags, keywordMatch, sourceKo, sourceEn,
@@ -49,6 +53,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -65,8 +70,14 @@ HTTP_TIMEOUT = 25
 SLEEP_BETWEEN = 0.4
 
 SUMMARY_LIMIT = 160
-KTV_TARGET = 26          # KTV 항목 목표 수 (키워드 매칭이 적으면 '정책 일반'으로 채움)
-KTV_BACKFILL_MAX = 12    # '정책 일반'으로 채울 최대 건수
+POLICY_TARGET = 28        # 정책브리핑 항목 목표 수(25~30건 범위 · 키워드 매칭이 적으면 '정책 일반'으로 채움)
+POLICY_BACKFILL_MAX = 12  # '정책 일반'으로 채울 최대 건수
+POLICY_API_URL = "https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2"
+POLICY_API_DATASET = "15095335"
+POLICY_WINDOW_DAYS = 3    # API 가 한 번에 조회할 수 있는 최대 기간(3일)
+POLICY_LOOKBACK_DAYS = 12 # 오늘부터 거슬러 조회할 일수 (3일 구간 4회 호출)
+POLICY_MAX_ROWS = 100
+POLICY_FEED_ID = "policy_news"
 
 INLINE_START = "<!-- QUANT_NEWS_DATA_START -->"
 INLINE_END = "<!-- QUANT_NEWS_DATA_END -->"
@@ -74,38 +85,22 @@ INLINE_SCRIPT_ID = "quant-news-data"
 
 FEEDS = [
     {
-        "id": "ktv_policy",
-        "source": "ktv",
-        "kind": "ktv",
-        "nameKo": "KTV 국민방송 · LIVE 정책 K 1부",
-        "nameEn": "KTV · LIVE Policy K",
-        "programKo": "LIVE 정책 K 1부",
-        "programEn": "LIVE Policy K",
-        "feedUrl": "https://www.ktv.go.kr/guide/programRssPage?pCode=PG2260015D",
-        "homeUrl": "https://www.ktv.go.kr/program/home/PG2260015D/main",
-        "licenseKo": "공공누리",
-        "licenseEn": "KOGL (Attribution)",
-        "badgeKo": "공공누리",
-        "badgeEn": "KOGL",
-        "attributionKo": "KTV 국민방송(한국정책방송원) 공식 RSS · 출처 표시",
-        "attributionEn": "KTV (Korea Policy Broadcasting) official RSS · attribution",
-    },
-    {
-        "id": "ktv_brief",
-        "source": "ktv",
-        "kind": "ktv",
-        "nameKo": "KTV 국민방송 · 정책브리핑",
-        "nameEn": "KTV · Policy Briefing",
-        "programKo": "정책브리핑",
-        "programEn": "Policy Briefing",
-        "feedUrl": "https://www.ktv.go.kr/guide/programRssPage?pCode=PG1110705D",
-        "homeUrl": "https://www.ktv.go.kr/program/home/PG1110705D/main",
-        "licenseKo": "공공누리",
-        "licenseEn": "KOGL (Attribution)",
-        "badgeKo": "공공누리",
-        "badgeEn": "KOGL",
-        "attributionKo": "KTV 국민방송(한국정책방송원) 공식 RSS · 출처 표시",
-        "attributionEn": "KTV (Korea Policy Broadcasting) official RSS · attribution",
+        "id": POLICY_FEED_ID,
+        "source": "policy",
+        "kind": "policy",
+        "nameKo": "정책브리핑 · 문화체육관광부",
+        "nameEn": "Policy Briefing · Ministry of Culture, Sports and Tourism",
+        "programKo": "정책뉴스",
+        "programEn": "Policy News",
+        "feedUrl": POLICY_API_URL,
+        "homeUrl": "https://www.korea.kr/news/policyNewsList.do",
+        "datasetId": POLICY_API_DATASET,
+        "licenseKo": "공공누리 제1유형",
+        "licenseEn": "KOGL Type 1 (Attribution)",
+        "badgeKo": "공공누리 제1유형",
+        "badgeEn": "KOGL Type 1",
+        "attributionKo": "정책브리핑(문화체육관광부) 공공데이터포털 OpenAPI · 출처 표시 · 공공누리 제1유형",
+        "attributionEn": "Policy Briefing (Ministry of Culture, Sports and Tourism) data.go.kr OpenAPI · attribution · KOGL Type 1",
     },
     {
         "id": "fed",
@@ -145,8 +140,8 @@ FEEDS = [
 
 FEED_BY_ID = {f["id"]: f for f in FEEDS}
 
-# KTV 경제·금융 키워드 태그 (제목 + 요약에서 검색)
-KTV_TAG_RULES = [
+# 정책브리핑 경제·금융 키워드 태그 (제목 + 부제목 + 요약에서 검색)
+POLICY_TAG_RULES = [
     ("금리·물가", ["금리", "기준금리", "물가", "인플레이션", "한국은행", "통화정책", "소비자물가"]),
     ("부동산", ["부동산", "주택", "주택공급", "재건축", "재개발", "전세", "월세", "주거", "분양"]),
     ("금융·증시", ["증시", "주식", "코스피", "코스닥", "자본시장", "증권", "은행", "보험업", "보험사",
@@ -161,18 +156,18 @@ KTV_TAG_RULES = [
     ("기술·디지털", ["인공지능(?!정부)", "AI", "디지털 전환", "디지털경제", "데이터산업", "플랫폼"]),
 ]
 
-def _kv_tag_pattern(keyword: str) -> str:
+def _policy_tag_pattern(keyword: str) -> str:
     if keyword == "AI":
         return r"(?<![A-Za-z])AI(?![A-Za-z])"
     if keyword.endswith("(?!경제부)") or keyword.endswith("(?!정부)"):
         return re.escape(keyword.split("(?!")[0]) + keyword[keyword.index("(?!"):]
     return re.escape(keyword)
 
-KTV_TAG_RES = [
-    (tag, re.compile("|".join(_kv_tag_pattern(k) for k in kws)))
-    for tag, kws in KTV_TAG_RULES
+POLICY_TAG_RES = [
+    (tag, re.compile("|".join(_policy_tag_pattern(k) for k in kws)))
+    for tag, kws in POLICY_TAG_RULES
 ]
-KTV_GENERAL_TAG = "정책 일반"
+POLICY_GENERAL_TAG = "정책 일반"
 
 # 미국 연준 카테고리 → 한국어/영어 태그
 FED_CAT_KO = {
@@ -378,8 +373,8 @@ KO_TRANSLATIONS = {
     ),
 }
 
-SOURCE_KO = {"ktv": "KTV 국민방송", "fed": "미국 연준", "sec": "미국 SEC"}
-SOURCE_TAG_KO = {"ktv": "정책", "fed": "연준", "sec": "SEC"}
+SOURCE_KO = {"policy": "정책브리핑", "ktv": "KTV 국민방송", "fed": "미국 연준", "sec": "미국 SEC"}
+SOURCE_TAG_KO = {"policy": "정책", "ktv": "정책", "fed": "연준", "sec": "SEC"}
 
 
 # ────────────────────────────── 공통 도우미 ──────────────────────────────
@@ -423,37 +418,66 @@ def parse_pub_date(raw: str):
     return dt.astimezone(KST)
 
 
-def clean_ktv_description(raw: str, title: str) -> str:
-    """KTV 피드 설명에서 이미지·홍보·저작권 문구를 제거하고 본문 메모만 남긴다."""
+def clean_policy_body(raw: str, title: str) -> str:
+    """정책브리핑 DataContents(HTML)에서 본문 앞부분만 남긴다.
+
+    - 블록 태그는 줄바꿈으로 바꿔 문단 경계를 보존하고 나머지 태그는 제거합니다.
+    - 본문 끝에 붙는 공공누리 안내·문의처·자료출처 문구는 잘라냅니다.
+    - 본문이 제목으로 시작하면 반복되는 제목은 뺍니다.
+    """
     s = raw or ""
-    s = re.split(r"\(\s*KTV\s*국민방송", s, maxsplit=1)[0]
-    s = re.split(r"KTV\s*국민방송\s*케이블방송", s, maxsplit=1)[0]
-    s = re.sub(r"<\s*ⓒ.*$", " ", s)
-    s = re.sub(r"ⓒ\s*한국정책방송원.*$", " ", s)
-    s = strip_html(s)
-    s = re.sub(r"※", " · ", s)
-    s = re.sub(r"\s+", " ", s).strip(" ·")
-    # 정책브리핑 설명은 제목으로 시작하므로 제목 반복은 뺀다(띄어쓰기 차이는 무시).
+    s = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", s)
+    s = re.sub(r"(?i)<\s*(?:br\s*/?|/p|/div|/li|/tr|/h[1-6])\s*>", "\n", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    s = s.replace("\u00a0", " ").replace("\u200b", "").replace("\ufeff", "")
+    s = re.sub(r"[ \t]+", " ", s)
+    lines = [ln.strip() for ln in s.split("\n")]
+    keep = []
+    for ln in lines:
+        if not ln:
+            continue
+        if ln.startswith("이 자료는 텍스트에 한하여") and "공공누리" in ln:
+            break
+        if ln.startswith("문의:") or ln.startswith("문의 :"):
+            break
+        if "자료출처=정책브리핑" in ln and len(ln) < 80:
+            break
+        if ln.startswith("이 자료는 텍스트에 한하여") and len(ln) > 40:
+            break
+        keep.append(ln)
+    text = re.sub(r"\s+", " ", " ".join(keep)).strip()
+    # 정책브리핑 설명은 제목으로 시작하는 경우가 있어 제목 반복은 뺀다(띄어쓰기 차이는 무시).
     if title:
         tn = re.sub(r"\s+", "", title)
         cnt = 0
-        for i, ch in enumerate(s):
+        for i, ch in enumerate(text):
             if not ch.isspace():
                 cnt += 1
             if cnt >= len(tn):
-                if re.sub(r"\s+", "", s[: i + 1]) == tn:
-                    s = s[i + 1:]
+                if re.sub(r"\s+", "", text[: i + 1]) == tn:
+                    text = text[i + 1:]
                 break
-    s = re.sub(r"^[\s/·:,\-]+", "", s)
-    return re.sub(r"\s+", " ", s).strip()
+    text = re.sub(r"^[\s/·:,\-]+", "", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def ktv_tags(text: str):
+def policy_tags(text: str):
     tags = []
-    for tag, rx in KTV_TAG_RES:
+    for tag, rx in POLICY_TAG_RES:
         if rx.search(text):
             tags.append(tag)
     return tags
+
+
+def redact_key(text: str, key: str) -> str:
+    """오류 메시지에 인증키(원문·URL 인코딩본)가 섞이지 않도록 가린다."""
+    s = str(text)
+    if key:
+        for form in (key, urllib.parse.quote(key, safe=""), urllib.parse.quote_plus(key)):
+            if form:
+                s = s.replace(form, "[redacted]")
+    return s
 
 
 # ────────────────────────────── HTTP·RSS ──────────────────────────────
@@ -492,31 +516,60 @@ def parse_rss(xml_bytes: bytes):
     return out
 
 
-# ────────────────────────────── KTV 항목 변환 ──────────────────────────────
-def ktv_item_from_raw(feed: dict, raw: dict):
-    title = re.sub(r"\s+", " ", strip_html(raw["title"])).strip()
-    link = (raw["link"] or raw["guid"] or "").strip()
-    if not title or not link:
+# ───────────────────────── 정책브리핑 정책뉴스 API (15095335) ─────────────────────────
+def parse_policy_date(raw: str):
+    """ApproveDate·ModifyDate·EmbargoDate 형식(MM/DD/YYYY HH:MM:SS, KST) → KST datetime."""
+    raw = (raw or "").strip()
+    if not raw:
         return None
-    link = link.replace("http://www.ktv.go.kr", "https://www.ktv.go.kr")
-    dt = parse_pub_date(raw["pubDate"])
-    if dt is None:
+    for fmt in ("%m/%d/%Y %H:%M:%S", "%m/%d/%Y %H:%M", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(raw, fmt).replace(tzinfo=KST)
+        except ValueError:
+            continue
+    return None
+
+
+def parse_policy_xml(xml_bytes: bytes):
+    """정책뉴스 API XML → NewsItem dict 리스트. resultCode ≠ 0 이면 오류를 올린다."""
+    root = ET.fromstring(xml_bytes)
+    code = (root.findtext("header/resultCode") or "").strip()
+    msg = (root.findtext("header/resultMsg") or "").strip()
+    if code != "0":
+        raise RuntimeError(f"API resultCode {code or '?'} {msg}")
+    body = root.find("body")
+    if body is None:
+        return []
+    return [{c.tag: (c.text or "") for c in it} for it in body.findall("NewsItem")]
+
+
+def policy_item_from_raw(raw: dict):
+    """API NewsItem → 앱 공통 항목. 전문은 저장하지 않고 요약만 160자 이내로 담는다."""
+    feed = FEED_BY_ID[POLICY_FEED_ID]
+    nid = (raw.get("NewsItemId") or "").strip()
+    title = re.sub(r"\s+", " ", strip_html(raw.get("Title") or "")).strip()
+    url = (raw.get("OriginalUrl") or "").strip()
+    dt = parse_policy_date(raw.get("ApproveDate")) or parse_policy_date(raw.get("ModifyDate"))
+    if not nid or not title or not url or dt is None:
         return None
-    desc = clean_ktv_description(raw["description"], title)
-    summary = shorten(desc)
+    # 엠바고가 아직 풀리지 않은 기사는 내보내지 않는다.
+    embargo = parse_policy_date(raw.get("EmbargoDate"))
+    if embargo is not None and embargo > kst_now():
+        return None
+    url = re.sub(r"([?&])call_from=openData&?", r"\1", url).rstrip("?&")
+    subtitle = re.sub(r"\s+", " ", strip_html(raw.get("SubTitle1") or "")).strip()
+    body = clean_policy_body(raw.get("DataContents") or "", title)
+    summary = shorten(body or subtitle)
 
-    m = re.search(r"/content/(\d+)", link)
-    item_id = f"{feed['id']}:{m.group(1)}" if m else f"{feed['id']}:{abs(hash(link)) % 10**10}"
-
-    hay = f"{title} {summary}"
-    tags = ktv_tags(hay)
+    hay = f"{title} {subtitle} {summary}"
+    tags = policy_tags(hay)
     keyword_match = bool(tags)
     if not tags:
-        tags = [KTV_GENERAL_TAG]
+        tags = [POLICY_GENERAL_TAG]
 
     return {
-        "id": item_id,
-        "source": "ktv",
+        "id": f"policy:{nid}",
+        "source": "policy",
         "feedId": feed["id"],
         "market": "KR",
         "lang": "ko",
@@ -534,10 +587,111 @@ def ktv_item_from_raw(feed: dict, raw: dict):
         "summaryEn": summary,
         "licenseKo": feed["licenseKo"],
         "licenseEn": feed["licenseEn"],
-        "url": link,
+        "url": url,
         "_ts": dt.timestamp(),
         "_hasSummary": bool(summary),
+        "_modifyId": int(raw.get("ModifyId") or 0),
     }
+
+
+def policy_windows(now: datetime, lookback_days: int):
+    """오늘(KST)부터 거슬러 최대 3일 구간으로 나눈 (start, end) 목록."""
+    today = now.date()
+    windows = []
+    end = today
+    while (today - (end - timedelta(days=POLICY_WINDOW_DAYS - 1))).days < lookback_days:
+        start = end - timedelta(days=POLICY_WINDOW_DAYS - 1)
+        windows.append((start, end))
+        end = start - timedelta(days=1)
+    return windows
+
+
+def fetch_policy_window(key: str, start, end, timeout: int, max_rows: int):
+    """3일 이하 구간 1회 호출. 오류 메시지에는 요청 URL(인증키 포함)을 넣지 않는다."""
+    qs = (
+        "serviceKey=" + urllib.parse.quote(key, safe="")
+        + "&startDate=" + start.strftime("%Y%m%d")
+        + "&endDate=" + end.strftime("%Y%m%d")
+        + "&pageNo=1&numOfRows=" + str(max_rows)
+    )
+    req = urllib.request.Request(
+        POLICY_API_URL + "?" + qs,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/xml, text/xml, */*;q=0.1",
+            "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return parse_policy_xml(resp.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}") from None
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"URLError {e.reason}") from None
+
+
+def fetch_policy_window_retry(key: str, start, end, timeout: int, max_rows: int):
+    """순간 오류·키 반영 지연을 대비해 최대 3회까지 짧게 쉬며 재시도."""
+    last = None
+    for attempt in range(3):
+        try:
+            return fetch_policy_window(key, start, end, timeout, max_rows)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+    raise last
+
+
+def is_policy_key_error(msg: str) -> bool:
+    m = msg or ""
+    return (
+        "resultCode 30" in m or "resultCode 31" in m or "resultCode 32" in m
+        or "SERVICE_KEY" in m or "HTTP 401" in m or "HTTP 403" in m
+    )
+
+
+def fetch_policy_news(key: str, timeout: int, lookback_days: int, sleep: float, max_rows: int):
+    """3일 구간을 거슬러 호출하고 NewsItemId 로 중복을 제거한다(최신 ModifyId 우선)."""
+    now = kst_now()
+    windows = policy_windows(now, lookback_days)
+    by_id = {}
+    errors = []
+    for i, (start, end) in enumerate(windows):
+        if i > 0 and sleep > 0:
+            time.sleep(sleep)
+        try:
+            raws = fetch_policy_window_retry(key, start, end, timeout, max_rows)
+        except Exception as e:  # noqa: BLE001
+            msg = redact_key(f"{type(e).__name__}: {e}", key)
+            errors.append(f"{start:%Y%m%d}-{end:%Y%m%d}: {msg}")
+            if is_policy_key_error(msg):
+                break
+            continue
+        for raw in raws:
+            it = policy_item_from_raw(raw)
+            if not it:
+                continue
+            prev = by_id.get(it["id"])
+            if prev is None or it["_modifyId"] >= prev["_modifyId"]:
+                by_id[it["id"]] = it
+    if not by_id and errors:
+        raise RuntimeError(redact_key(errors[0], key))
+    return list(by_id.values()), len(windows), errors
+
+
+def select_policy(items, target: int, no_backfill: bool):
+    """최신순 정렬 후 키워드 매칭 위주로 target 건 선별. 부족하면 최신 '정책 일반'으로 보충."""
+    items = sorted(items, key=lambda x: x["_ts"], reverse=True)
+    matched = [it for it in items if it.get("keywordMatch")]
+    unmatched = [it for it in items if not it.get("keywordMatch")]
+    chosen = matched[:target] if target > 0 else matched
+    if not no_backfill and len(chosen) < target:
+        need = min(target - len(chosen), POLICY_BACKFILL_MAX)
+        cand = sorted(unmatched, key=lambda x: (0 if x.get("_hasSummary") else 1, -x["_ts"]))[:need]
+        chosen = chosen + cand
+    return sorted(chosen, key=lambda x: x["_ts"], reverse=True)
 
 
 # ────────────────────────────── 미국 연준·SEC 변환 ──────────────────────────────
@@ -634,10 +788,7 @@ def fetch_feed(feed: dict, timeout: int):
     raws = parse_rss(xml_bytes)
     items = []
     for raw in raws:
-        if feed["kind"] == "ktv":
-            it = ktv_item_from_raw(feed, raw)
-        else:
-            it = us_item_from_raw(feed, raw)
+        it = us_item_from_raw(feed, raw)
         if it:
             items.append(it)
     return items
@@ -693,14 +844,18 @@ def inline_html(path: str, payload: dict) -> bool:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Kr-quant 경제 뉴스 데이터 수집기 (KTV · Federal Reserve · SEC 공식 RSS)")
+    ap = argparse.ArgumentParser(
+        description="Kr-quant 경제 뉴스 데이터 수집기 (정책브리핑 정책뉴스 API · Federal Reserve · SEC 공식 RSS)")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="저장할 JSON 경로 (기본: downloads/quant_news_data.json)")
     ap.add_argument("--inline-html", default=None,
                     help="앱 HTML 의 QUANT_NEWS_DATA_START/END 블록에 데이터를 함께 주입 (기본: 하지 않음)")
     ap.add_argument("--timeout", type=int, default=HTTP_TIMEOUT, help="요청 타임아웃(초, 기본 25)")
-    ap.add_argument("--sleep", type=float, default=SLEEP_BETWEEN, help="피드 간 요청 간격(초, 기본 0.4)")
-    ap.add_argument("--ktv-target", type=int, default=KTV_TARGET,
-                    help="KTV 항목 목표 수. 경제 키워드 매칭이 이보다 적으면 '정책 일반'으로 채움 (기본 26)")
+    ap.add_argument("--sleep", type=float, default=SLEEP_BETWEEN, help="구간·피드 간 요청 간격(초, 기본 0.4)")
+    ap.add_argument("--policy-target", type=int, default=POLICY_TARGET,
+                    help="정책브리핑 항목 목표 수(기본 28, 25~30 권장). 경제 키워드 매칭이 적으면 '정책 일반'으로 채움")
+    ap.add_argument("--lookback-days", type=int, default=POLICY_LOOKBACK_DAYS,
+                    help="정책브리핑 API 를 오늘부터 거슬러 조회할 일수(기본 12일 · 3일 구간 4회 호출)")
+    ap.add_argument("--max-rows", type=int, default=POLICY_MAX_ROWS, help="정책브리핑 API 구간당 최대 행 수(기본 100)")
     ap.add_argument("--no-backfill", action="store_true", help="'정책 일반' 보충 항목을 넣지 않음")
     ap.add_argument("--max-per-feed", type=int, default=0, help="피드별 최대 항목 수 (0이면 제한 없음)")
     args = ap.parse_args(argv)
@@ -713,15 +868,58 @@ def main(argv=None) -> int:
     feed_items = {}
     errors = []
 
+    # ── 1) 정책브리핑 정책뉴스 API (DATA_GO_KR_API_KEY 는 환경변수로만 읽는다) ──
+    api_key = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
+    policy_items = []
+    policy_errors = []
+    policy_mode = "api"
+    policy_calls = 0
+    if not api_key:
+        policy_errors.append("환경변수 DATA_GO_KR_API_KEY 없음")
+        log("  ! 정책브리핑 수집 건너뜀 → 환경변수 DATA_GO_KR_API_KEY 가 비어 있습니다.")
+    else:
+        try:
+            policy_items, policy_calls, policy_errors = fetch_policy_news(
+                api_key, args.timeout, args.lookback_days, args.sleep, args.max_rows)
+            log(f"  · {POLICY_FEED_ID:<11} {len(policy_items):>3}건 수집 (최근 {args.lookback_days}일 · {policy_calls}개 3일 구간 · 중복 제거 후)")
+            if policy_errors:
+                log("  ! 일부 구간 실패: " + " | ".join(policy_errors))
+        except Exception as e:  # noqa: BLE001
+            msg = redact_key(f"{type(e).__name__}: {e}", api_key)
+            policy_errors.append(msg)
+            log(f"  ! 정책브리핑 수집 실패 ({msg})")
+    errors.extend(f"{POLICY_FEED_ID}: {m}" for m in policy_errors)
+
+    policy_final = select_policy(policy_items, args.policy_target, args.no_backfill) if policy_items else []
+    if not policy_final:
+        # API 키 없음·호출 실패 시 직전 JSON 의 국내 항목으로 폴백한다(exit 0).
+        old = [it for it in existing_items if it.get("source") in ("policy", "ktv")]
+        for it in old:
+            if it.get("_ts") is None:
+                it["_ts"] = publish_ts(it)
+            it["_hasSummary"] = bool(it.get("summary") or it.get("summaryKo") or it.get("summaryEn"))
+        old.sort(key=lambda x: x["_ts"], reverse=True)
+        if args.max_per_feed > 0:
+            old = old[: args.max_per_feed]
+        policy_final = old
+        policy_mode = "fallback"
+        if old:
+            log(f"  ! 이전 quant_news_data.json 의 국내 항목 {len(old)}건을 그대로 유지합니다.")
+        else:
+            log("  ! 유지할 이전 국내 항목도 없습니다.")
+
+    # ── 2) 미국 연준·SEC RSS ──
     for i, feed in enumerate(FEEDS):
-        if i > 0 and args.sleep > 0:
+        if feed.get("kind") == "policy":
+            continue
+        if args.sleep > 0:
             time.sleep(args.sleep)
         try:
             items = fetch_feed(feed, args.timeout)
             if args.max_per_feed > 0:
                 items = items[: args.max_per_feed]
             feed_items[feed["id"]] = items
-            log(f"  · {feed['id']:<10} {len(items):>3}건  ({feed['nameKo']})")
+            log(f"  · {feed['id']:<11} {len(items):>3}건  ({feed['nameKo']})")
         except Exception as e:  # noqa: BLE001 — 한 피드가 실패해도 전체 빌드는 계속
             msg = f"{feed['id']}: {type(e).__name__}: {e}"
             errors.append(msg)
@@ -737,23 +935,10 @@ def main(argv=None) -> int:
                 feed_items[feed["id"]] = []
                 log(f"  ! {feed['id']} 수집 실패 ({type(e).__name__}: {e})")
 
-    # ── KTV: 키워드 매칭 항목 + (부족 시) 최근 '정책 일반' 보충 ──
-    ktv_all = feed_items.get("ktv_policy", []) + feed_items.get("ktv_brief", [])
-    ktv_all.sort(key=lambda x: x["_ts"], reverse=True)
-    ktv_matched = [it for it in ktv_all if it.get("keywordMatch")]
-    ktv_unmatched = [it for it in ktv_all if not it.get("keywordMatch")]
-    backfilled = []
-    if not args.no_backfill and len(ktv_matched) < args.ktv_target:
-        need = min(args.ktv_target - len(ktv_matched), KTV_BACKFILL_MAX)
-        # 요약이 있는 항목 우선, 그 다음 최신순
-        cand = sorted(ktv_unmatched, key=lambda x: (0 if x.get("_hasSummary") else 1, -x["_ts"]))
-        backfilled = cand[:need]
-    ktv_final = sorted(ktv_matched + backfilled, key=lambda x: x["_ts"], reverse=True)
-
     fed_final = sorted(feed_items.get("fed", []), key=lambda x: x["_ts"], reverse=True)
     sec_final = sorted(feed_items.get("sec", []), key=lambda x: x["_ts"], reverse=True)
 
-    items = ktv_final + fed_final + sec_final
+    items = policy_final + fed_final + sec_final
     items.sort(key=lambda x: x["_ts"], reverse=True)
 
     if not items:
@@ -761,40 +946,41 @@ def main(argv=None) -> int:
         return 1
 
     counts = {
-        "ktv": len(ktv_final),
+        "policy": len(policy_final),
         "fed": len(fed_final),
         "sec": len(sec_final),
     }
     feed_counts = {
-        "ktv_policy": sum(1 for x in ktv_final if x["feedId"] == "ktv_policy"),
-        "ktv_brief": sum(1 for x in ktv_final if x["feedId"] == "ktv_brief"),
+        POLICY_FEED_ID: sum(1 for x in policy_final if x.get("feedId") == POLICY_FEED_ID),
         "fed": len(fed_final),
         "sec": len(sec_final),
     }
-    ktv_keyword_count = sum(1 for x in ktv_final if x.get("keywordMatch"))
-    ktv_general_count = sum(1 for x in ktv_final if not x.get("keywordMatch"))
+    policy_keyword_count = sum(1 for x in policy_final if x.get("keywordMatch"))
+    policy_general_count = sum(1 for x in policy_final if not x.get("keywordMatch"))
     dates = [x["date"] for x in items if x.get("date")]
 
     note_ko = (
-        "KTV 국민방송(LIVE 정책 K 1부·정책브리핑) 공식 RSS, 미국 연준(Federal Reserve) 보도자료 RSS, "
-        "미국 SEC 보도자료 RSS만 사용합니다. 제목·발행일·160자 이내 짧은 요약·원문 링크만 표시하며, "
-        "전문이나 상업 언론사 기사를 싣지 않습니다. KTV는 공공기관 공공저작물(공공누리) 출처 표시 원칙에 따라 "
-        "출처를 밝히고, 연준·SEC 보도자료는 미국 정부 공공 데이터(Public Domain)입니다. "
-        "KTV 항목은 경제·금융 키워드 태그가 붙은 항목과 최근 '정책 일반' 항목을 함께 보여 줍니다. "
+        "문화체육관광부 정책브리핑 정책뉴스 API(공공데이터포털 15095335 · 공공누리 제1유형 출처표시 · 상업적 이용 가능), "
+        "미국 연준(Federal Reserve) 보도자료 RSS, 미국 SEC 보도자료 RSS만 사용합니다. "
+        "제목·승인일·160자 이내 짧은 요약·원문 링크만 표시하며, 전문이나 상업 언론사 기사를 싣지 않습니다. "
+        "정책브리핑 항목은 '정책브리핑 · 문화체육관광부' 출처와 '공공누리 제1유형' 배지를 붙이고, "
+        "연준·SEC 보도자료는 미국 정부 공공 데이터(Public Domain)입니다. "
+        "정책브리핑 항목은 경제·금융 키워드 태그가 붙은 항목과 최근 '정책 일반' 항목을 함께 보여 줍니다. "
         "투자 참고용이며 투자 권유가 아닙니다."
     )
     note_en = (
-        "Uses only official public RSS feeds: KTV (Korea Policy Broadcasting) 'LIVE Policy K' and 'Policy Briefing', "
-        "the U.S. Federal Reserve press releases, and U.S. SEC press releases. Shows headline, publication date, "
-        "a short summary (<=160 chars) and a link to the original; no full text or commercial news articles. "
-        "KTV items are attributed public-sector material (KOGL attribution); Fed and SEC releases are U.S. government "
-        "public domain. KTV items include keyword-tagged economic/finance items and recent general-policy items. "
-        "For reference only; not investment advice."
+        "Uses only the Ministry of Culture, Sports and Tourism 'Policy Briefing' policy news API "
+        "(data.go.kr 15095335 · KOGL Type 1 attribution · commercial use permitted), the U.S. Federal Reserve "
+        "press releases and U.S. SEC press releases. Shows headline, approval date, a short summary (<=160 chars) "
+        "and a link to the original; no full text or commercial news articles. Policy Briefing items are attributed "
+        "to 'Policy Briefing · Ministry of Culture, Sports and Tourism' with a 'KOGL Type 1' badge; Fed and SEC "
+        "releases are U.S. government public domain. Policy Briefing items include keyword-tagged economic/finance "
+        "items and recent general-policy items. For reference only; not investment advice."
     )
 
     payload = {
         "meta": {
-            "title": "경제·증시·정책 뉴스 (KTV 국민방송 · 미국 연준 · 미국 SEC 공식 RSS)",
+            "title": "경제·증시·정책 뉴스 (정책브리핑 · 미국 연준 · 미국 SEC)",
             "generatedAt": now.isoformat(timespec="seconds"),
             "generatedAtKst": now.strftime("%Y-%m-%d %H:%M:%S"),
             "latestDate": dates[0] if dates else None,
@@ -802,8 +988,18 @@ def main(argv=None) -> int:
             "totalCount": len(items),
             "counts": counts,
             "feedCounts": feed_counts,
-            "ktvKeywordCount": ktv_keyword_count,
-            "ktvGeneralCount": ktv_general_count,
+            "policyKeywordCount": policy_keyword_count,
+            "policyGeneralCount": policy_general_count,
+            "policyApi": {
+                "datasetId": POLICY_API_DATASET,
+                "name": "문화체육관광부_정책브리핑_정책뉴스_API",
+                "endpoint": POLICY_API_URL,
+                "windowDays": POLICY_WINDOW_DAYS,
+                "lookbackDays": args.lookback_days,
+                "target": args.policy_target,
+                "mode": policy_mode,
+                "keyEnv": "DATA_GO_KR_API_KEY",
+            },
             "sources": [
                 {
                     "id": f["id"],
@@ -833,14 +1029,19 @@ def main(argv=None) -> int:
         "items": [public_item(x) for x in items],
     }
 
+    # 안전장치: 결과 JSON 어디에도 인증키 값이 들어가지 않았는지 확인한다.
+    if api_key and api_key in json.dumps(payload, ensure_ascii=False):
+        print("✗ 결과에 인증키 값이 섞여 있어 저장을 중단합니다.", file=sys.stderr)
+        return 1
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     log(f"■ 저장: {out_path}  ({out_path.stat().st_size / 1024:.1f} KB)")
 
     log("■ 수집 결과")
-    log(f"  · 전체 {len(items)}건 — KTV {counts['ktv']}건(정책K {feed_counts['ktv_policy']}·정책브리핑 {feed_counts['ktv_brief']}, "
-        f"경제 키워드 {ktv_keyword_count}건 + 정책 일반 {ktv_general_count}건) · 연준(Fed) {counts['fed']}건 · SEC {counts['sec']}건")
+    log(f"  · 전체 {len(items)}건 — 정책브리핑 {counts['policy']}건(경제 키워드 {policy_keyword_count}건 + 정책 일반 {policy_general_count}건, "
+        f"{'API' if policy_mode == 'api' else '이전 데이터 폴백'}) · 연준(Fed) {counts['fed']}건 · SEC {counts['sec']}건")
     log(f"  · 기간: {payload['meta']['dateRange']['from']} ~ {payload['meta']['dateRange']['to']} (KST 기준)")
     if errors:
         log(f"  ! 오류 {len(errors)}건: " + " | ".join(errors))
@@ -852,3 +1053,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
