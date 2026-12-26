@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<title>국내주식·미국주식·코인·공시·환율·경제 뉴스 퀀트 스크리너</title>
-<meta name="description" content="코스피·코스닥 주요 110종목의 실제 시세·재무 지표, 미국 대형주 45종목의 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인의 시세·모멘텀 지표, OpenDART·SEC EDGAR 공식 공시 115건, Frankfurter API·ECB·미국 재무부의 환율·거시지표, 정책브리핑(문화체육관광부)·미국 연준·미국 SEC의 경제·증시·정책 뉴스를 모아 보여 주는 퀀트 스크리너. 금융위원회 공공데이터포털 OpenAPI·금융감독원 OpenDART·U.S. SEC EDGAR·CoinMarketCap API 데이터로 종목과 코인, 공시, 환율, 경제 뉴스를 골라 봅니다." />
-<meta name="keywords" content="국내주식, 미국주식, 코인, 암호화폐, 비트코인, 이더리움, CoinMarketCap, 퀀트, 퀀트 스크리너, 주식 스크리너, 코스피, 코스닥, SEC, EDGAR, 10-K, 10-Q, 저평가, 고배당, 퀄리티, ROE, 모멘텀, 주식 투자, 코인 투자, 환율, 달러, 엔화, 유로, 위안, 국채금리, 기준금리, 거시지표, Frankfurter, 경제 뉴스, 정책 뉴스, 정책브리핑, 문화체육관광부, 공공누리, 연준, FOMC, SEC 보도자료" />
+<title>국내주식·미국주식·코인·공시·환율·경제 뉴스·백테스트 퀀트 스크리너</title>
+<meta name="description" content="코스피·코스닥 주요 110종목의 실제 시세·재무 지표, 미국 대형주 45종목의 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인의 시세·모멘텀 지표, OpenDART·SEC EDGAR 공식 공시 115건, Frankfurter API·ECB·미국 재무부의 환율·거시지표, 정책브리핑(문화체육관광부)·미국 연준·미국 SEC의 경제·증시·정책 뉴스, 실제 과거 일별 종가로 이동평균·RSI·적립식 규칙을 되짚어 보는 백테스트 실험실을 모아 보여 주는 퀀트 스크리너. 금융위원회 공공데이터포털 OpenAPI·금융감독원 OpenDART·U.S. SEC EDGAR·CoinMarketCap API 데이터로 종목과 코인, 공시, 환율, 경제 뉴스를 골라 봅니다." />
+<meta name="keywords" content="국내주식, 미국주식, 코인, 암호화폐, 비트코인, 이더리움, CoinMarketCap, 퀀트, 퀀트 스크리너, 주식 스크리너, 코스피, 코스닥, SEC, EDGAR, 10-K, 10-Q, 저평가, 고배당, 퀄리티, ROE, 모멘텀, 주식 투자, 코인 투자, 환율, 달러, 엔화, 유로, 위안, 국채금리, 기준금리, 거시지표, Frankfurter, 경제 뉴스, 정책 뉴스, 정책브리핑, 문화체육관광부, 공공누리, 연준, FOMC, SEC 보도자료, 백테스트, 백테스트 실험실, 이동평균, 골든크로스, RSI, 적립식, DCA" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://giduklee.github.io/Kr-quant/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="국내주식·미국주식·코인·환율·경제 뉴스 퀀트 스크리너" />
-<meta property="og:description" content="코스피·코스닥 110종목 시세·재무 지표, 미국 대형주 45종목 SEC EDGAR 지표, 코인 상위 50개 모멘텀 지표, 공식 공시 115건, 환율·거시지표, 정책브리핑·연준·SEC 경제 뉴스로 만드는 퀀트 스크리너." />
+<meta property="og:title" content="국내주식·미국주식·코인·환율·경제 뉴스·백테스트 퀀트 스크리너" />
+<meta property="og:description" content="코스피·코스닥 110종목 시세·재무 지표, 미국 대형주 45종목 SEC EDGAR 지표, 코인 상위 50개 모멘텀 지표, 공식 공시 115건, 환율·거시지표, 정책브리핑·연준·SEC 경제 뉴스, 백테스트 실험실로 만드는 퀀트 스크리너." />
 <meta property="og:url" content="https://giduklee.github.io/Kr-quant/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#0e0f12" />
@@ -269,15 +269,16 @@
 
   /* ── 시장 전환 탭 · 미국주식(SEC 재무) 탭 ── */
   [hidden]{display:none!important}
-  .market-switch{display:flex;gap:6px;background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:4px;margin-bottom:10px}
-  .mkt-tab{flex:1 1 0%;min-width:0;padding:9px 5px;border-radius:11px;font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap;text-align:center;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
+  .market-switch{display:flex;gap:4px;background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:4px;margin-bottom:10px}
+  .mkt-tab{flex:1 1 0%;min-width:0;padding:9px 3px;border-radius:11px;font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;text-align:center;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
   .mkt-tab[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
-  .mkt-tab[data-mode="kr"]{flex:0.95 1 0%}
-  .mkt-tab[data-mode="us"]{flex:1.57 1 0%}
-  .mkt-tab[data-mode="crypto"]{flex:0.72 1 0%}
-  .mkt-tab[data-mode="disc"]{flex:0.98 1 0%}
-  .mkt-tab[data-mode="fx"]{flex:1.04 1 0%}
-  .mkt-tab[data-mode="news"]{flex:1.19 1 0%}
+  .mkt-tab[data-mode="kr"]{flex:0.94 1 0%}
+  .mkt-tab[data-mode="us"]{flex:1.61 1 0%}
+  .mkt-tab[data-mode="crypto"]{flex:0.66 1 0%}
+  .mkt-tab[data-mode="disc"]{flex:0.91 1 0%}
+  .mkt-tab[data-mode="fx"]{flex:0.95 1 0%}
+  .mkt-tab[data-mode="news"]{flex:1.09 1 0%}
+  .mkt-tab[data-mode="bt"]{flex:0.99 1 0%}
   .mkt-tab .mkt-short{display:none}
   .us-banner,.c-banner,.f-banner{margin:12px 2px 0;padding:11px 13px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink-2);font-size:12.5px;font-weight:700;line-height:1.55}
   .us-banner b,.c-banner b,.f-banner b{color:var(--accent)}
@@ -412,13 +413,68 @@
   .fx-ecos b{display:block;color:var(--ink-2);font-size:13px;margin-bottom:3px}
   .krw-line{display:block;font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;margin-top:1px}
   .krw-ref{font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* ── 백테스트 실험실 탭 ── */
+  .bt-banner{margin:12px 2px 0;padding:11px 13px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink-2);font-size:12.5px;font-weight:700;line-height:1.55}
+  .bt-banner b{color:var(--accent)}
+  .bt-controls{margin-top:12px;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 13px 14px}
+  .bt-label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-3);margin-bottom:6px;letter-spacing:.01em}
+  .bt-select{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);padding:0 12px;font-size:16px;font-weight:800;text-overflow:ellipsis}
+  .bt-chips{display:flex;gap:7px;flex-wrap:wrap}
+  .bt-chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
+  .bt-chips.scroll::-webkit-scrollbar{display:none}
+  .bt-chip{flex:none;padding:10px 13px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:14.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .bt-chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  .bt-strat-desc{font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.5;margin-top:8px}
+  .bt-strat-desc b{color:var(--ink);font-weight:800}
+  .bt-toggle{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);cursor:pointer}
+  .bt-toggle input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0}
+  .bt-toggle-text{display:flex;flex-direction:column;min-width:0}
+  .bt-toggle-text b{font-size:14.5px;font-weight:800}
+  .bt-toggle-text small{font-size:12px;font-weight:600;color:var(--ink-3)}
+  .bt-kpis .kpi .v{font-size:21px}
+  .bt-chart-card{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 13px 8px}
+  .bt-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+  .bt-chart-head b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .bt-chart-range{font-size:11.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .bt-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:12px;font-weight:700;color:var(--ink-2)}
+  .bt-lg{display:inline-flex;align-items:center;gap:5px;min-width:0}
+  .bt-sw{display:inline-block;width:18px;height:0;border-top:3px solid var(--accent);border-radius:2px;flex:none}
+  .bt-sw-bh{border-top:2px dashed var(--ink-3)}
+  .bt-chart{width:100%;margin-top:6px}
+  .bt-svg{display:block;width:100%;height:auto;overflow:visible}
+  .bt-gridline{stroke:var(--line);stroke-width:1}
+  .bt-axtext{fill:var(--ink-3);font-size:10.5px;font-weight:700;font-family:var(--sans);font-variant-numeric:tabular-nums}
+  .bt-line-strat{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .bt-line-bh{fill:none;stroke:var(--ink-3);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round;stroke-linejoin:round}
+  .bt-dot-strat{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
+  .bt-dot-bh{fill:var(--ink-3);stroke:var(--card);stroke-width:1.5}
+  .bt-trades{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .bt-trades summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+  .bt-trades summary::-webkit-details-marker{display:none}
+  .bt-trades summary:after{content:"▾";font-size:12px;color:var(--ink-3);margin-left:auto}
+  .bt-trades[open] summary:after{content:"▴"}
+  .bt-trades summary span{font-size:12.5px;font-weight:700;color:var(--ink-3)}
+  .bt-trades-body{padding:0 10px 12px}
+  .bt-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  .bt-table th{font-size:11.5px;font-weight:800;color:var(--ink-3);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .bt-table td{padding:8px 6px;border-bottom:1px dashed var(--line);font-weight:700;white-space:nowrap}
+  .bt-table th.num,.bt-table td.num{text-align:right}
+  .bt-table tr:last-child td{border-bottom:0}
+  .bt-side{display:inline-block;padding:2px 7px;border-radius:7px;font-size:11.5px;font-weight:800}
+  .bt-side.buy{background:rgba(217,43,43,.12);color:var(--up)}
+  .bt-side.sell{background:rgba(28,98,216,.12);color:var(--down)}
+  .bt-more,.bt-empty{font-size:12px;font-weight:600;color:var(--ink-3);padding:9px 6px 0;line-height:1.5}
+  .bt-expl{margin-top:10px}
+  .bt-expl b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px;line-height:1.45}
+  .bt-expl-line{margin-top:3px;line-height:1.55}
   @media (min-width:600px){.fx-grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:600px){
+  @media (max-width:760px){
     .mkt-tab .mkt-full{display:none}
     .mkt-tab .mkt-short{display:inline}
     .mkt-tab{font-size:12px;padding:9px 2px}
     .mkt-tab[data-mode="kr"],.mkt-tab[data-mode="us"],.mkt-tab[data-mode="crypto"],
     .mkt-tab[data-mode="disc"],.mkt-tab[data-mode="fx"],.mkt-tab[data-mode="news"]{flex:1 1 0%}
+    .mkt-tab[data-mode="bt"]{flex:1.55 1 0%}
   }
   @media (max-width:430px){
     .fx-sec-head h3{font-size:14px}
@@ -432,14 +488,24 @@
     .mkt-tab .mkt-full{display:none}
     .mkt-tab .mkt-short{display:inline}
     .mkt-tab[data-mode="kr"]{flex:1.02 1 0%}
-    .mkt-tab[data-mode="us"]{flex:1.04 1 0%}
-    .mkt-tab[data-mode="crypto"]{flex:0.84 1 0%}
-    .mkt-tab[data-mode="disc"]{flex:0.94 1 0%}
-    .mkt-tab[data-mode="fx"]{flex:0.82 1 0%}
-    .mkt-tab[data-mode="news"]{flex:0.96 1 0%}
+    .mkt-tab[data-mode="us"]{flex:1.02 1 0%}
+    .mkt-tab[data-mode="crypto"]{flex:0.945 1 0%}
+    .mkt-tab[data-mode="disc"]{flex:1.13 1 0%}
+    .mkt-tab[data-mode="fx"]{flex:0.945 1 0%}
+    .mkt-tab[data-mode="news"]{flex:1.0 1 0%}
+    .mkt-tab[data-mode="bt"]{flex:1.47 1 0%}
     #cryptoView .summary{flex-wrap:wrap;gap:2px 10px;padding-bottom:6px}
     #cryptoView .summary > div{flex:1 1 100%;white-space:normal;overflow:visible}
     #cryptoView .summary .right{text-align:left}
+  }
+  @media (max-width:380px){
+    .mkt-tab{font-size:10.2px;letter-spacing:-.05em}
+    .mkt-tab[data-mode="kr"],.mkt-tab[data-mode="us"]{flex:1.05 1 0%}
+    .mkt-tab[data-mode="crypto"]{flex:1.02 1 0%}
+    .mkt-tab[data-mode="disc"]{flex:1.22 1 0%}
+    .mkt-tab[data-mode="fx"]{flex:0.97 1 0%}
+    .mkt-tab[data-mode="news"]{flex:1.07 1 0%}
+    .mkt-tab[data-mode="bt"]{flex:1.49 1 0%}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -455,6 +521,7 @@
       <button class="mkt-tab" data-mode="disc" role="tab" aria-selected="false" data-i18n="tabDisc"><span class="mkt-full">🏛️ 공식 공시</span><span class="mkt-short">🏛️ 공시</span></button>
       <button class="mkt-tab" data-mode="fx" role="tab" aria-selected="false" data-i18n="tabFx"><span class="mkt-full">💱 환율·거시</span><span class="mkt-short">💱 환율</span></button>
       <button class="mkt-tab" data-mode="news" role="tab" aria-selected="false" data-i18n="tabNews"><span class="mkt-full">📰 경제 뉴스</span><span class="mkt-short">📰 뉴스</span></button>
+      <button class="mkt-tab" data-mode="bt" role="tab" aria-selected="false" data-i18n="tabBt"><span class="mkt-full">🧪 백테스트</span><span class="mkt-short">🧪 백테스트</span></button>
     </div>
     <div class="head-row">
       <div class="brand">
@@ -698,6 +765,62 @@
   </footer>
 </div>
 
+<div class="wrap" id="btView" hidden>
+  <div class="bt-banner" id="btBanner"></div>
+  <div class="bt-controls">
+    <div>
+      <label class="bt-label" for="btStock" data-i18n="btStockLabel">종목</label>
+      <select id="btStock" class="bt-select" aria-label="종목 선택"></select>
+    </div>
+    <div>
+      <div class="bt-label" data-i18n="btStrategyLabel">전략 (규칙)</div>
+      <div class="bt-chips" id="btStrategyChips" role="tablist" aria-label="전략 선택"></div>
+      <div class="bt-strat-desc" id="btStratDesc"></div>
+    </div>
+    <div>
+      <div class="bt-label" data-i18n="btPeriodLabel">기간</div>
+      <div class="bt-chips" id="btPeriodChips" role="tablist" aria-label="기간 선택"></div>
+    </div>
+    <div>
+      <div class="bt-label" data-i18n="btAmountLabel">초기 투자금</div>
+      <div class="bt-chips" id="btAmountChips" role="tablist" aria-label="초기 투자금 선택"></div>
+    </div>
+    <label class="bt-toggle" for="btFee">
+      <input type="checkbox" id="btFee" checked />
+      <span class="bt-toggle-text"><b data-i18n="btFeeLabel">거래 비용 반영</b><small data-i18n="btFeeSub">매수 0.015% · 매도 0.20% (수수료·거래세)</small></span>
+    </label>
+  </div>
+  <div class="kpis bt-kpis" id="btKpis"></div>
+  <div class="bt-chart-card">
+    <div class="bt-chart-head">
+      <b data-i18n="btChartTitle">누적 자산 비교 (내 전략 vs 단순 보유)</b>
+      <span class="bt-chart-range" id="btChartRange"></span>
+    </div>
+    <div class="bt-legend">
+      <span class="bt-lg"><i class="bt-sw bt-sw-strat"></i><span id="btLegendStrat"></span></span>
+      <span class="bt-lg"><i class="bt-sw bt-sw-bh"></i><span data-i18n="btLegendBh">단순 보유 (Buy &amp; Hold)</span></span>
+    </div>
+    <div class="bt-chart" id="btChart"></div>
+  </div>
+  <details class="bt-trades" id="btTradesBox">
+    <summary><b data-i18n="btTradesTitle">매매 기록</b><span id="btTradesCount"></span></summary>
+    <div class="bt-trades-body" id="btTrades"></div>
+  </details>
+  <div class="note bt-expl" id="btExpl"></div>
+  <footer class="disclaimer">
+    <b data-i18n="btDiscB">본 화면은 과거 실제 일별 종가로 계산한 모의 실험 결과이며, 미래 수익을 보장하지 않습니다. 투자 권유·학습용 참고 자료입니다.</b>
+    <span data-i18n="btDiscText">수익률·낙폭·승률은 실제 일별 종가에 아래 가정을 적용해 계산한 값이며, 세금·배당·슬리피지·호가 차이는 일부만 반영되어 있습니다. 투자 판단과 그 결과는 이용자 본인에게 있습니다.</span>
+    <div class="source-note" id="btSourceNote">
+      <b data-i18n="btSrcB">데이터 출처: 금융위원회 (공공데이터포털 OpenAPI · 주식시세정보 일별 종가)</b>
+      <span class="src-list" data-i18n="btSrc1">· 주식시세정보는 공공누리 제1유형(출처표시 · 상업적 이용 가능) 조건으로 이용합니다. 내장 데이터는 수집 시점의 실제 일별 종가입니다.</span>
+      <span class="src-list" data-i18n="btSrc2">· 이동평균·RSI 신호는 종가로 계산해 같은 날 종가에 매수·매도한다고 가정하며, 거래 비용을 켜면 매수 0.015% · 매도 0.20%를 반영합니다.</span>
+      <span class="src-list" data-i18n="btSrc3">· 동일비중 포트폴리오는 15종목에 매일 같은 비중으로 나눠 투자한다고 가정한 지수(구성 종목 수익률의 평균)입니다.</span>
+      <span class="src-list" data-i18n="btSrc4">· 배당·분배금은 반영하지 않으며, 과거 성과가 미래 수익을 보장하지 않습니다.</span>
+    </div>
+    <div class="data-line" id="btDataLine"></div>
+  </footer>
+</div>
+
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
   <div class="grab"><i></i></div>
@@ -724,6 +847,9 @@
 <!-- QUANT_NEWS_DATA_START -->
 <script id="quant-news-data" type="application/json">{"meta":{"title":"경제·증시·정책 뉴스 (정책브리핑 · 미국 연준 · 미국 SEC)","generatedAt":"2026-12-25T16:45:19+09:00","generatedAtKst":"2026-12-25 16:45:19","latestDate":"2026-12-24","dateRange":{"from":"2026-11-11","to":"2026-12-24"},"totalCount":73,"counts":{"policy":28,"fed":20,"sec":25},"feedCounts":{"policy_news":28,"fed":20,"sec":25},"policyKeywordCount":28,"policyGeneralCount":0,"policyApi":{"datasetId":"15095335","name":"문화체육관광부_정책브리핑_정책뉴스_API","endpoint":"https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2","windowDays":3,"lookbackDays":12,"target":28,"mode":"api","keyEnv":"DATA_GO_KR_API_KEY"},"sources":[{"id":"policy_news","source":"policy","nameKo":"정책브리핑 · 문화체육관광부","nameEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","url":"https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2","homeUrl":"https://www.korea.kr/news/policyNewsList.do","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","attributionKo":"정책브리핑(문화체육관광부) 공공데이터포털 OpenAPI · 출처 표시 · 공공누리 제1유형","attributionEn":"Policy Briefing (Ministry of Culture, Sports and Tourism) data.go.kr OpenAPI · attribution · KOGL Type 1"},{"id":"fed","source":"fed","nameKo":"미국 연준 (Federal Reserve)","nameEn":"U.S. Federal Reserve","url":"https://www.federalreserve.gov/feeds/press_all.xml","homeUrl":"https://www.federalreserve.gov/newsevents/pressreleases.htm","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","attributionKo":"U.S. Federal Reserve Board 보도자료 (미국 정부 공공 데이터)","attributionEn":"U.S. Federal Reserve Board press releases (U.S. government public domain)"},{"id":"sec","source":"sec","nameKo":"미국 SEC (증권거래위원회)","nameEn":"U.S. Securities and Exchange Commission","url":"https://www.sec.gov/news/pressreleases.rss","homeUrl":"https://www.sec.gov/newsroom/press-releases","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","attributionKo":"U.S. SEC 보도자료 (미국 정부 공공 데이터)","attributionEn":"U.S. SEC press releases (U.S. government public domain)"}],"endpoints":["https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2","https://www.federalreserve.gov/feeds/press_all.xml","https://www.sec.gov/news/pressreleases.rss"],"errors":[],"summaryLimit":160,"translationPolicy":"미국 연준·SEC 항목의 한국어 제목·요약은 KO_TRANSLATIONS 표에 직접 정리한 번역입니다. 표에 없는 새 항목은 '[출처 · 태그] 영문 원문 제목' 접두어 방식으로 표시하며, 요약은 영문 원문을 그대로 둡니다(내용을 임의로 만들지 않음).","note":"문화체육관광부 정책브리핑 정책뉴스 API(공공데이터포털 15095335 · 공공누리 제1유형 출처표시 · 상업적 이용 가능), 미국 연준(Federal Reserve) 보도자료 RSS, 미국 SEC 보도자료 RSS만 사용합니다. 제목·승인일·160자 이내 짧은 요약·원문 링크만 표시하며, 전문이나 상업 언론사 기사를 싣지 않습니다. 정책브리핑 항목은 '정책브리핑 · 문화체육관광부' 출처와 '공공누리 제1유형' 배지를 붙이고, 연준·SEC 보도자료는 미국 정부 공공 데이터(Public Domain)입니다. 정책브리핑 항목은 경제·금융 키워드 태그가 붙은 항목과 최근 '정책 일반' 항목을 함께 보여 줍니다. 투자 참고용이며 투자 권유가 아닙니다.","noteEn":"Uses only the Ministry of Culture, Sports and Tourism 'Policy Briefing' policy news API (data.go.kr 15095335 · KOGL Type 1 attribution · commercial use permitted), the U.S. Federal Reserve press releases and U.S. SEC press releases. Shows headline, approval date, a short summary (<=160 chars) and a link to the original; no full text or commercial news articles. Policy Briefing items are attributed to 'Policy Briefing · Ministry of Culture, Sports and Tourism' with a 'KOGL Type 1' badge; Fed and SEC releases are U.S. government public domain. Policy Briefing items include keyword-tagged economic/finance items and recent general-policy items. For reference only; not investment advice."},"items":[{"id":"policy:148978760","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["재정·세제"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-24","publishedAt":"2026-12-24T17:51:00+09:00","title":"서귀포 우박 피해 납세자, 국세 신고·납부기한 최대 2년 연장","titleKo":"서귀포 우박 피해 납세자, 국세 신고·납부기한 최대 2년 연장","titleEn":"서귀포 우박 피해 납세자, 국세 신고·납부기한 최대 2년 연장","summary":"서귀포시 특별재난지역 3개 읍·면에서 호우·우박·강풍 피해를 입은 납세자는 신청을 통해 국세 신고·납부기한을 최대 2년까지 연장할 수 있다. 국세청은 5~6일 호우·우박·강풍 피해를 입은 제주특별자치도 서귀포시 ▲남원읍 ▲성산읍 ▲표선면이 지난 23일 특별재난지역으로 지정됨에 따라 세…","summaryKo":"서귀포시 특별재난지역 3개 읍·면에서 호우·우박·강풍 피해를 입은 납세자는 신청을 통해 국세 신고·납부기한을 최대 2년까지 연장할 수 있다. 국세청은 5~6일 호우·우박·강풍 피해를 입은 제주특별자치도 서귀포시 ▲남원읍 ▲성산읍 ▲표선면이 지난 23일 특별재난지역으로 지정됨에 따라 세…","summaryEn":"서귀포시 특별재난지역 3개 읍·면에서 호우·우박·강풍 피해를 입은 납세자는 신청을 통해 국세 신고·납부기한을 최대 2년까지 연장할 수 있다. 국세청은 5~6일 호우·우박·강풍 피해를 입은 제주특별자치도 서귀포시 ▲남원읍 ▲성산읍 ▲표선면이 지난 23일 특별재난지역으로 지정됨에 따라 세…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978760"},{"id":"policy:148978753","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["금리·물가","재정·세제","산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-24","publishedAt":"2026-12-24T17:16:00+09:00","title":"부탄 판매부과금 면제, 내년 2월까지 연장…\"물가부담 완화\"","titleKo":"부탄 판매부과금 면제, 내년 2월까지 연장…\"물가부담 완화\"","titleEn":"부탄 판매부과금 면제, 내년 2월까지 연장…\"물가부담 완화\"","summary":"기획예산처가 국민의 물가부담을 덜어주기 위해 부탄 판매부과금 면제 기한을 내년 2월까지 2개월 연장하고, 내년도 장애인 고용부담금 부담기초액을 134만 2000원으로 인상한다. 기획처는 24일 제7차 부담금운용심의위원회를 열어 이같이 의결했다고 밝혔다. 우선 부탄 국제가격 인상에 따른…","summaryKo":"기획예산처가 국민의 물가부담을 덜어주기 위해 부탄 판매부과금 면제 기한을 내년 2월까지 2개월 연장하고, 내년도 장애인 고용부담금 부담기초액을 134만 2000원으로 인상한다. 기획처는 24일 제7차 부담금운용심의위원회를 열어 이같이 의결했다고 밝혔다. 우선 부탄 국제가격 인상에 따른…","summaryEn":"기획예산처가 국민의 물가부담을 덜어주기 위해 부탄 판매부과금 면제 기한을 내년 2월까지 2개월 연장하고, 내년도 장애인 고용부담금 부담기초액을 134만 2000원으로 인상한다. 기획처는 24일 제7차 부담금운용심의위원회를 열어 이같이 의결했다고 밝혔다. 우선 부탄 국제가격 인상에 따른…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978753"},{"id":"policy:148978740","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-24","publishedAt":"2026-12-24T15:38:00+09:00","title":"한미 외교장관, '철통같은 한미동맹' 재확인…내년 1월 후속 협의","titleKo":"한미 외교장관, '철통같은 한미동맹' 재확인…내년 1월 후속 협의","titleEn":"한미 외교장관, '철통같은 한미동맹' 재확인…내년 1월 후속 협의","summary":"한국과 미국 외교장관이 내년 1월 미국 워싱턴에서 만나 한미 정상회담 공동설명자료(JFS) 이행 등 양국 공동의 관심사에 대해 깊이 협의하기로 했다. 외교부는 24일 임웅순 장관이 마르코 루비오 미국 국무장관과 전화 통화를 갖고 '마러라고 정상회담' 후속 조치 등 한미관계 주요 현안에…","summaryKo":"한국과 미국 외교장관이 내년 1월 미국 워싱턴에서 만나 한미 정상회담 공동설명자료(JFS) 이행 등 양국 공동의 관심사에 대해 깊이 협의하기로 했다. 외교부는 24일 임웅순 장관이 마르코 루비오 미국 국무장관과 전화 통화를 갖고 '마러라고 정상회담' 후속 조치 등 한미관계 주요 현안에…","summaryEn":"한국과 미국 외교장관이 내년 1월 미국 워싱턴에서 만나 한미 정상회담 공동설명자료(JFS) 이행 등 양국 공동의 관심사에 대해 깊이 협의하기로 했다. 외교부는 24일 임웅순 장관이 마르코 루비오 미국 국무장관과 전화 통화를 갖고 '마러라고 정상회담' 후속 조치 등 한미관계 주요 현안에…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978740"},{"id":"policy:148978737","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-24","publishedAt":"2026-12-24T14:43:00+09:00","title":"피치, 한국 신용 'AA-, 안정적' 유지…내년 성장률 3.7% 전망","titleKo":"피치, 한국 신용 'AA-, 안정적' 유지…내년 성장률 3.7% 전망","titleEn":"피치, 한국 신용 'AA-, 안정적' 유지…내년 성장률 3.7% 전망","summary":"국제 신용평가사 피치(Fitch)가 한국의 우수한 거시경제 성과, 역동적 수출, 견고한 대외건전성 등을 평가하면서 한국 국가신용등급을 'AA-, 안정적'으로 유지했다. 재정경제부는 피치가 지난 23일 이 같은 한국의 국가신용등급과 전망을 발표했다고 24일 전했다. 피치는 한국이 세계…","summaryKo":"국제 신용평가사 피치(Fitch)가 한국의 우수한 거시경제 성과, 역동적 수출, 견고한 대외건전성 등을 평가하면서 한국 국가신용등급을 'AA-, 안정적'으로 유지했다. 재정경제부는 피치가 지난 23일 이 같은 한국의 국가신용등급과 전망을 발표했다고 24일 전했다. 피치는 한국이 세계…","summaryEn":"국제 신용평가사 피치(Fitch)가 한국의 우수한 거시경제 성과, 역동적 수출, 견고한 대외건전성 등을 평가하면서 한국 국가신용등급을 'AA-, 안정적'으로 유지했다. 재정경제부는 피치가 지난 23일 이 같은 한국의 국가신용등급과 전망을 발표했다고 24일 전했다. 피치는 한국이 세계…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978737"},{"id":"policy:148978646","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["부동산","재정·세제"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T18:18:00+09:00","title":"중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도","titleKo":"중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도","titleEn":"중소기업 취업 청년, 5년 간 소득세 90% 감면…연 200만 원 한도","summary":"감면 대상 중소기업에 취업한 청년은 취업한 날부터 5년 동안 연간 200만 원 한도에서 소득세의 90%를 감면받을 수 있다. 총급여 8000만 원 이하인 무주택 세대주 등이 요건을 갖춘 주택에 월세로 거주하면 연 1000만 원 한도에서 월세액의 15~17%를 세액공제받을 수 있다. 전…","summaryKo":"감면 대상 중소기업에 취업한 청년은 취업한 날부터 5년 동안 연간 200만 원 한도에서 소득세의 90%를 감면받을 수 있다. 총급여 8000만 원 이하인 무주택 세대주 등이 요건을 갖춘 주택에 월세로 거주하면 연 1000만 원 한도에서 월세액의 15~17%를 세액공제받을 수 있다. 전…","summaryEn":"감면 대상 중소기업에 취업한 청년은 취업한 날부터 5년 동안 연간 200만 원 한도에서 소득세의 90%를 감면받을 수 있다. 총급여 8000만 원 이하인 무주택 세대주 등이 요건을 갖춘 주택에 월세로 거주하면 연 1000만 원 한도에서 월세액의 15~17%를 세액공제받을 수 있다. 전…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978646"},{"id":"policy:148978652","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T18:00:00+09:00","title":"'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원","titleKo":"'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원","titleEn":"'안전일터 포상금' 내년 시행…고위·중대 위반 신고 500만 원","summary":"내년 1월 28일부터 중대재해 위험이 있는 산업안전보건법 위반행위를 신고하면 위반 유형에 따라 5만 원에서 최대 500만 원의 '안전일터 포상금'이 지급된다. 중대재해로 이어질 가능성이 높은 안전보건규칙 위반 신고 시에는 50만 원, 작업중지 명령 위반이나 산업재해 은폐 등 고의·중대…","summaryKo":"내년 1월 28일부터 중대재해 위험이 있는 산업안전보건법 위반행위를 신고하면 위반 유형에 따라 5만 원에서 최대 500만 원의 '안전일터 포상금'이 지급된다. 중대재해로 이어질 가능성이 높은 안전보건규칙 위반 신고 시에는 50만 원, 작업중지 명령 위반이나 산업재해 은폐 등 고의·중대…","summaryEn":"내년 1월 28일부터 중대재해 위험이 있는 산업안전보건법 위반행위를 신고하면 위반 유형에 따라 5만 원에서 최대 500만 원의 '안전일터 포상금'이 지급된다. 중대재해로 이어질 가능성이 높은 안전보건규칙 위반 신고 시에는 50만 원, 작업중지 명령 위반이나 산업재해 은폐 등 고의·중대…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978652"},{"id":"policy:148978647","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["금융·증시","산업·통상","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T17:47:00+09:00","title":"내년 AI 신약 등 미래 바이오기술 선점에 8736억 원 투자","titleKo":"내년 AI 신약 등 미래 바이오기술 선점에 8736억 원 투자","titleEn":"내년 AI 신약 등 미래 바이오기술 선점에 8736억 원 투자","summary":"정부가 내년에 인공지능(AI) 신약부터 뇌-컴퓨터 인터페이스까지 미래 바이오 기술 선점에 8736억 원을 투자한다. 과학기술정보통신부는 '2027년도 바이오·의료기술개발사업 시행계획'을 확정하고 미래 바이오 핵심기술 확보와 바이오산업 경쟁력 강화를 위해 전년 대비 15% 늘어난 규모의…","summaryKo":"정부가 내년에 인공지능(AI) 신약부터 뇌-컴퓨터 인터페이스까지 미래 바이오 기술 선점에 8736억 원을 투자한다. 과학기술정보통신부는 '2027년도 바이오·의료기술개발사업 시행계획'을 확정하고 미래 바이오 핵심기술 확보와 바이오산업 경쟁력 강화를 위해 전년 대비 15% 늘어난 규모의…","summaryEn":"정부가 내년에 인공지능(AI) 신약부터 뇌-컴퓨터 인터페이스까지 미래 바이오 기술 선점에 8736억 원을 투자한다. 과학기술정보통신부는 '2027년도 바이오·의료기술개발사업 시행계획'을 확정하고 미래 바이오 핵심기술 확보와 바이오산업 경쟁력 강화를 위해 전년 대비 15% 늘어난 규모의…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978647"},{"id":"policy:148978630","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["부동산"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T17:45:00+09:00","title":"3개월 이상 빈 공적임대, 소득·자산 상관없이 무주택자도 입주 가능","titleKo":"3개월 이상 빈 공적임대, 소득·자산 상관없이 무주택자도 입주 가능","titleEn":"3개월 이상 빈 공적임대, 소득·자산 상관없이 무주택자도 입주 가능","summary":"3개월 이상 비어 있는 공적임대주택에 소득·자산 기준을 충족하지 못한 무주택자도 신청할 수 있게 된다. 통합공공임대주택도 공실 특례 대상에 새로 포함하고, 신혼부부·고령자 등 특정 계층을 대상으로 공급한 주택이 장기간 비어 있을 경우 청년 등 다른 무주택자에게도 입주 기회를 넓힌다.…","summaryKo":"3개월 이상 비어 있는 공적임대주택에 소득·자산 기준을 충족하지 못한 무주택자도 신청할 수 있게 된다. 통합공공임대주택도 공실 특례 대상에 새로 포함하고, 신혼부부·고령자 등 특정 계층을 대상으로 공급한 주택이 장기간 비어 있을 경우 청년 등 다른 무주택자에게도 입주 기회를 넓힌다.…","summaryEn":"3개월 이상 비어 있는 공적임대주택에 소득·자산 기준을 충족하지 못한 무주택자도 신청할 수 있게 된다. 통합공공임대주택도 공실 특례 대상에 새로 포함하고, 신혼부부·고령자 등 특정 계층을 대상으로 공급한 주택이 장기간 비어 있을 경우 청년 등 다른 무주택자에게도 입주 기회를 넓힌다.…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978630"},{"id":"policy:148978635","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["재정·세제","산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T16:42:00+09:00","title":"내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑","titleKo":"내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑","titleEn":"내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑","summary":"내년 정부가 역대 최대 규모인 4조 6943억 원을 창업지원사업에 투입한다. 창업 아이디어만 있으면 누구나 도전할 수 있는 '모두의 창업 프로젝트'를 연 2회, 2만 명 규모로 운영하고 실패 원인 분석부터 사업모델 재설계까지 지원하는 '재도전성공학교'를 신설한다. 또 예비창업자와 창업…","summaryKo":"내년 정부가 역대 최대 규모인 4조 6943억 원을 창업지원사업에 투입한다. 창업 아이디어만 있으면 누구나 도전할 수 있는 '모두의 창업 프로젝트'를 연 2회, 2만 명 규모로 운영하고 실패 원인 분석부터 사업모델 재설계까지 지원하는 '재도전성공학교'를 신설한다. 또 예비창업자와 창업…","summaryEn":"내년 정부가 역대 최대 규모인 4조 6943억 원을 창업지원사업에 투입한다. 창업 아이디어만 있으면 누구나 도전할 수 있는 '모두의 창업 프로젝트'를 연 2회, 2만 명 규모로 운영하고 실패 원인 분석부터 사업모델 재설계까지 지원하는 '재도전성공학교'를 신설한다. 또 예비창업자와 창업…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978635"},{"id":"policy:148978611","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T15:35:00+09:00","title":"'고교학점제로 몽골 문화 탐구'…특수외국어 학습 기회 넓힌다","titleKo":"'고교학점제로 몽골 문화 탐구'…특수외국어 학습 기회 넓힌다","titleEn":"'고교학점제로 몽골 문화 탐구'…특수외국어 학습 기회 넓힌다","summary":"초등학생부터 성인까지 생애 단계와 필요에 따라 아랍어·힌디어·몽골어 등 특수외국어를 배울 수 있는 경험과 학습 기회가 확대된다. 고등학생은 고교학점제를 통해 '몽골 문화 탐구', '포르투갈·브라질 언어·문화 이해' 등의 과목을 선택해 배울 수 있고, 대학생과 일반 국민에게도 대학 강좌…","summaryKo":"초등학생부터 성인까지 생애 단계와 필요에 따라 아랍어·힌디어·몽골어 등 특수외국어를 배울 수 있는 경험과 학습 기회가 확대된다. 고등학생은 고교학점제를 통해 '몽골 문화 탐구', '포르투갈·브라질 언어·문화 이해' 등의 과목을 선택해 배울 수 있고, 대학생과 일반 국민에게도 대학 강좌…","summaryEn":"초등학생부터 성인까지 생애 단계와 필요에 따라 아랍어·힌디어·몽골어 등 특수외국어를 배울 수 있는 경험과 학습 기회가 확대된다. 고등학생은 고교학점제를 통해 '몽골 문화 탐구', '포르투갈·브라질 언어·문화 이해' 등의 과목을 선택해 배울 수 있고, 대학생과 일반 국민에게도 대학 강좌…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978611"},{"id":"policy:148978609","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T15:22:00+09:00","title":"올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가","titleKo":"올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가","titleEn":"올해 사회적기업 309곳 신규 인증…전년 대비 46% 증가","summary":"올해 사회적기업이 309곳 신규로 인증받는 등 다시 활력을 찾고 있다. 고용노동부는 23일 제4차 사회적기업육성전문위원회 심의를 거쳐 신규 인증한 169개소를 포함해, 올해 총 309개 사회적기업을 신규 인증했다고 밝혔다. 이는 전년 211개소 대비 46.4% 증가한 수치로, 2022…","summaryKo":"올해 사회적기업이 309곳 신규로 인증받는 등 다시 활력을 찾고 있다. 고용노동부는 23일 제4차 사회적기업육성전문위원회 심의를 거쳐 신규 인증한 169개소를 포함해, 올해 총 309개 사회적기업을 신규 인증했다고 밝혔다. 이는 전년 211개소 대비 46.4% 증가한 수치로, 2022…","summaryEn":"올해 사회적기업이 309곳 신규로 인증받는 등 다시 활력을 찾고 있다. 고용노동부는 23일 제4차 사회적기업육성전문위원회 심의를 거쳐 신규 인증한 169개소를 포함해, 올해 총 309개 사회적기업을 신규 인증했다고 밝혔다. 이는 전년 211개소 대비 46.4% 증가한 수치로, 2022…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978609"},{"id":"policy:148978617","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-23","publishedAt":"2026-12-23T14:50:00+09:00","title":"공공기관 174곳 지방이전…내년 하반기부터 혁신도시·세종으로","titleKo":"공공기관 174곳 지방이전…내년 하반기부터 혁신도시·세종으로","titleEn":"공공기관 174곳 지방이전…내년 하반기부터 혁신도시·세종으로","summary":"정부가 수도권에 있는 공공기관 174곳을 지방으로 이전하는 제2차 공공기관 지방이전을 내년 하반기부터 본격 추진한다. 이전기관은 12개 혁신도시와 세종을 중심으로 배치하되, 지역별 기관 수를 인위적으로 맞추기보다 기존 이전기관과의 기능적·산업적 연계, 5극3특 성장엔진과 지역 전략산업…","summaryKo":"정부가 수도권에 있는 공공기관 174곳을 지방으로 이전하는 제2차 공공기관 지방이전을 내년 하반기부터 본격 추진한다. 이전기관은 12개 혁신도시와 세종을 중심으로 배치하되, 지역별 기관 수를 인위적으로 맞추기보다 기존 이전기관과의 기능적·산업적 연계, 5극3특 성장엔진과 지역 전략산업…","summaryEn":"정부가 수도권에 있는 공공기관 174곳을 지방으로 이전하는 제2차 공공기관 지방이전을 내년 하반기부터 본격 추진한다. 이전기관은 12개 혁신도시와 세종을 중심으로 배치하되, 지역별 기관 수를 인위적으로 맞추기보다 기존 이전기관과의 기능적·산업적 연계, 5극3특 성장엔진과 지역 전략산업…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978617"},{"id":"policy:148978508","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["금융·증시"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-22","publishedAt":"2026-12-22T18:04:00+09:00","title":"2030년까지 광역교통망에 149조 원 투입…지방권 대폭 늘려","titleKo":"2030년까지 광역교통망에 149조 원 투입…지방권 대폭 늘려","titleEn":"2030년까지 광역교통망에 149조 원 투입…지방권 대폭 늘려","summary":"오는 2030년까지 총 178개의 광역교통시설 사업에 149조 1000억 원(국비 55조 4000억 원)이 투입된다. 지방권 광역교통시설 국비 투자규모는 8조 2000억 원에서 14조 원으로 약 1.7배로 대폭 확대되고, 이를 통해 6개 대도시권 광역 대중교통 출퇴근 시간이 2030년…","summaryKo":"오는 2030년까지 총 178개의 광역교통시설 사업에 149조 1000억 원(국비 55조 4000억 원)이 투입된다. 지방권 광역교통시설 국비 투자규모는 8조 2000억 원에서 14조 원으로 약 1.7배로 대폭 확대되고, 이를 통해 6개 대도시권 광역 대중교통 출퇴근 시간이 2030년…","summaryEn":"오는 2030년까지 총 178개의 광역교통시설 사업에 149조 1000억 원(국비 55조 4000억 원)이 투입된다. 지방권 광역교통시설 국비 투자규모는 8조 2000억 원에서 14조 원으로 약 1.7배로 대폭 확대되고, 이를 통해 6개 대도시권 광역 대중교통 출퇴근 시간이 2030년…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978508"},{"id":"policy:148978503","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-22","publishedAt":"2026-12-22T17:21:00+09:00","title":"'모두의 한국어' 바로 가입 가능…해외서도 이메일 인증으로 이용","titleKo":"'모두의 한국어' 바로 가입 가능…해외서도 이메일 인증으로 이용","titleEn":"'모두의 한국어' 바로 가입 가능…해외서도 이메일 인증으로 이용","summary":"인공지능(AI) 기반 한국어교육 시스템 '모두의 한국어'(korean.edunet.net) 이 전면 개방된다. 이에 에듀넷을 거치지 않고 바로 회원 가입할 수 있으며 해외 거주자나 국내 외국인 학부모도 쉽게 가입할 수 있게 됐다. 교육부와 한국교육학술정보원은 인공지능(AI) 기반 한국…","summaryKo":"인공지능(AI) 기반 한국어교육 시스템 '모두의 한국어'(korean.edunet.net) 이 전면 개방된다. 이에 에듀넷을 거치지 않고 바로 회원 가입할 수 있으며 해외 거주자나 국내 외국인 학부모도 쉽게 가입할 수 있게 됐다. 교육부와 한국교육학술정보원은 인공지능(AI) 기반 한국…","summaryEn":"인공지능(AI) 기반 한국어교육 시스템 '모두의 한국어'(korean.edunet.net) 이 전면 개방된다. 이에 에듀넷을 거치지 않고 바로 회원 가입할 수 있으며 해외 거주자나 국내 외국인 학부모도 쉽게 가입할 수 있게 됐다. 교육부와 한국교육학술정보원은 인공지능(AI) 기반 한국…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978503"},{"id":"policy:148978497","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-22","publishedAt":"2026-12-22T15:04:00+09:00","title":"산업용 전기요금, 내년 4월부터 수도권에서 멀수록 인하","titleKo":"산업용 전기요금, 내년 4월부터 수도권에서 멀수록 인하","titleEn":"산업용 전기요금, 내년 4월부터 수도권에서 멀수록 인하","summary":"내년 4월 1일부터 산업용 전기요금이 지역별로 차등 적용돼 수도권에서 멀수록 낮아진다. 전국을 11개 지역으로 나눠 킬로와트시(kWh)당 최대 17.4원을 인하한다. 기후에너지환경부는 22일 국무회의에서 이 같은 내용의 '산업용 지역요금제 추진계획'을 보고했다고 전했다. 그동안 국내에…","summaryKo":"내년 4월 1일부터 산업용 전기요금이 지역별로 차등 적용돼 수도권에서 멀수록 낮아진다. 전국을 11개 지역으로 나눠 킬로와트시(kWh)당 최대 17.4원을 인하한다. 기후에너지환경부는 22일 국무회의에서 이 같은 내용의 '산업용 지역요금제 추진계획'을 보고했다고 전했다. 그동안 국내에…","summaryEn":"내년 4월 1일부터 산업용 전기요금이 지역별로 차등 적용돼 수도권에서 멀수록 낮아진다. 전국을 11개 지역으로 나눠 킬로와트시(kWh)당 최대 17.4원을 인하한다. 기후에너지환경부는 22일 국무회의에서 이 같은 내용의 '산업용 지역요금제 추진계획'을 보고했다고 전했다. 그동안 국내에…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978497"},{"id":"fed:bcreg20261221a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 규제"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-22","publishedAt":"2026-12-22T06:00:00+09:00","title":"Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect","titleKo":"연준, 최대·최복잡 은행 추가자본요건 2027년 말까지 2026년 수준 유지","titleEn":"Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect","summary":"Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through Decemb…","summaryKo":"연준이 개정 최종규칙 발효 전까지 최대·최복잡 은행의 추가 자본요건을 2027년 12월 31일까지 2026년 수준으로 유지한다고 발표했다.","summaryEn":"Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through Decemb…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"},{"id":"sec:2026-137","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-22","publishedAt":"2026-12-22T01:52:41+09:00","title":"SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme","titleKo":"SEC, 6,800만 달러 사기 혐의로 Broad Street Capital·SRN Advisors 등 제소","titleEn":"SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme","summary":"The Securities and Exchange Commission today charged Holmdel, New Jersey-based Broad Street Capital Markets LLC, its founder and CEO Andrew Adderly, as well as…","summaryKo":"SEC이 6,800만 달러 규모 사기 혐의로 Broad Street Capital Markets와 CEO·헤드트레이더, SRN Advisors와 공동창업자들을 제소했다.","summaryEn":"The Securities and Exchange Commission today charged Holmdel, New Jersey-based Broad Street Capital Markets LLC, its founder and CEO Andrew Adderly, as well as…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million"},{"id":"policy:148978434","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-21","publishedAt":"2026-12-21T18:13:00+09:00","title":"피지컬 AI 얼라이언스에 490개 기관·기업 참여…'민관 협력 생태계' 확대","titleKo":"피지컬 AI 얼라이언스에 490개 기관·기업 참여…'민관 협력 생태계' 확대","titleEn":"피지컬 AI 얼라이언스에 490개 기관·기업 참여…'민관 협력 생태계' 확대","summary":"피지컬 인공지능(AI) 얼라이언스가 출범 초기 120여 개였던 참여 기업·기관이 490개로 늘어나며 '민관 협력 생태계'로 성장했다. 내년엔 지역·산업계 주도의 중점 프로젝트 발굴 및 성과 창출, 범부처 협력 등을 본격 추진한다. 과학기술정보통신부는 배경훈 부총리 겸 과학기술정보통신부…","summaryKo":"피지컬 인공지능(AI) 얼라이언스가 출범 초기 120여 개였던 참여 기업·기관이 490개로 늘어나며 '민관 협력 생태계'로 성장했다. 내년엔 지역·산업계 주도의 중점 프로젝트 발굴 및 성과 창출, 범부처 협력 등을 본격 추진한다. 과학기술정보통신부는 배경훈 부총리 겸 과학기술정보통신부…","summaryEn":"피지컬 인공지능(AI) 얼라이언스가 출범 초기 120여 개였던 참여 기업·기관이 490개로 늘어나며 '민관 협력 생태계'로 성장했다. 내년엔 지역·산업계 주도의 중점 프로젝트 발굴 및 성과 창출, 범부처 협력 등을 본격 추진한다. 과학기술정보통신부는 배경훈 부총리 겸 과학기술정보통신부…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978434"},{"id":"policy:148978419","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["재정·세제"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-21","publishedAt":"2026-12-21T17:07:00+09:00","title":"내년 집단기초연구에 4693억 투입…505개 과제 지원","titleKo":"내년 집단기초연구에 4693억 투입…505개 과제 지원","titleEn":"내년 집단기초연구에 4693억 투입…505개 과제 지원","summary":"정부가 내년 집단기초연구에 총 4693억 원을 투입해 신규 과제 142개 등 총 505개 과제를 지원한다. 과학기술정보통신부는 개인기초연구 1차 신규과제 공모에 이어 21일부터 집단기초연구 사업의 신규 과제 공모를 시작한다고 전했다. 내년 과기정통부 기초연구사업 예산은 2조 9126억…","summaryKo":"정부가 내년 집단기초연구에 총 4693억 원을 투입해 신규 과제 142개 등 총 505개 과제를 지원한다. 과학기술정보통신부는 개인기초연구 1차 신규과제 공모에 이어 21일부터 집단기초연구 사업의 신규 과제 공모를 시작한다고 전했다. 내년 과기정통부 기초연구사업 예산은 2조 9126억…","summaryEn":"정부가 내년 집단기초연구에 총 4693억 원을 투입해 신규 과제 142개 등 총 505개 과제를 지원한다. 과학기술정보통신부는 개인기초연구 1차 신규과제 공모에 이어 21일부터 집단기초연구 사업의 신규 과제 공모를 시작한다고 전했다. 내년 과기정통부 기초연구사업 예산은 2조 9126억…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978419"},{"id":"policy:148978416","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-21","publishedAt":"2026-12-21T16:11:00+09:00","title":"대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다","titleKo":"대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다","titleEn":"대학생 6만 명, 월 230만 원 지원받고 첫 경력 쌓는다","summary":"내년부터 대학생 6만 명이 월 230만 원 정도를 받으며 취업에 필요한 첫 경력을 쌓는다. 전공이나 희망 직무에 맞춰 기업 등에서 최대 1년간 실습하고 학점도 인정받는다. 교육부와 한국산업기술진흥원은 '2027년 대학생 첫 경력 지원 사업(프로젝트)'을 공고하고 참여대학을 모집한다고…","summaryKo":"내년부터 대학생 6만 명이 월 230만 원 정도를 받으며 취업에 필요한 첫 경력을 쌓는다. 전공이나 희망 직무에 맞춰 기업 등에서 최대 1년간 실습하고 학점도 인정받는다. 교육부와 한국산업기술진흥원은 '2027년 대학생 첫 경력 지원 사업(프로젝트)'을 공고하고 참여대학을 모집한다고…","summaryEn":"내년부터 대학생 6만 명이 월 230만 원 정도를 받으며 취업에 필요한 첫 경력을 쌓는다. 전공이나 희망 직무에 맞춰 기업 등에서 최대 1년간 실습하고 학점도 인정받는다. 교육부와 한국산업기술진흥원은 '2027년 대학생 첫 경력 지원 사업(프로젝트)'을 공고하고 참여대학을 모집한다고…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978416"},{"id":"policy:148978399","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["부동산"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-21","publishedAt":"2026-12-21T16:02:00+09:00","title":"내년 1기 신도시 특별정비구역 지정 가능물량 9만 9000호로 확대","titleKo":"내년 1기 신도시 특별정비구역 지정 가능물량 9만 9000호로 확대","titleEn":"내년 1기 신도시 특별정비구역 지정 가능물량 9만 9000호로 확대","summary":"1기 신도시(일산, 분당, 평촌, 중동, 산본) 정비사업의 특별정비구역 지정 가능물량이 약 9만 9000호로 대폭 확대된다. 국토교통부는 경기도와 고양특례시, 성남시, 안양시, 부천시, 군포시 등 관할 지방정부와 주택수급협의체 회의를 열어 2027년도 특별정비구역 지정 가능물량을 확정…","summaryKo":"1기 신도시(일산, 분당, 평촌, 중동, 산본) 정비사업의 특별정비구역 지정 가능물량이 약 9만 9000호로 대폭 확대된다. 국토교통부는 경기도와 고양특례시, 성남시, 안양시, 부천시, 군포시 등 관할 지방정부와 주택수급협의체 회의를 열어 2027년도 특별정비구역 지정 가능물량을 확정…","summaryEn":"1기 신도시(일산, 분당, 평촌, 중동, 산본) 정비사업의 특별정비구역 지정 가능물량이 약 9만 9000호로 대폭 확대된다. 국토교통부는 경기도와 고양특례시, 성남시, 안양시, 부천시, 군포시 등 관할 지방정부와 주택수급협의체 회의를 열어 2027년도 특별정비구역 지정 가능물량을 확정…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978399"},{"id":"policy:148978401","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-21","publishedAt":"2026-12-21T15:40:00+09:00","title":"병무서비스 일시 중단…31일 오후 6시~1월 4일 오전 9시까지","titleKo":"병무서비스 일시 중단…31일 오후 6시~1월 4일 오전 9시까지","titleEn":"병무서비스 일시 중단…31일 오후 6시~1월 4일 오전 9시까지","summary":"새로운 병무행정 디지털플랫폼 개통을 위한 데이터 전환 및 검증 작업으로, 12월 31일 오후 6시부터 내년 1월 4일 오전 9시까지 모든 병무서비스가 중단된다. 서비스 중단 기간에는 병무청 누리집, 모바일 앱, 병무민원포털 등을 통한 현역병 모집 지원, 병역이행일자 연기 등 민원 신청…","summaryKo":"새로운 병무행정 디지털플랫폼 개통을 위한 데이터 전환 및 검증 작업으로, 12월 31일 오후 6시부터 내년 1월 4일 오전 9시까지 모든 병무서비스가 중단된다. 서비스 중단 기간에는 병무청 누리집, 모바일 앱, 병무민원포털 등을 통한 현역병 모집 지원, 병역이행일자 연기 등 민원 신청…","summaryEn":"새로운 병무행정 디지털플랫폼 개통을 위한 데이터 전환 및 검증 작업으로, 12월 31일 오후 6시부터 내년 1월 4일 오전 9시까지 모든 병무서비스가 중단된다. 서비스 중단 기간에는 병무청 누리집, 모바일 앱, 병무민원포털 등을 통한 현역병 모집 지원, 병역이행일자 연기 등 민원 신청…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978401"},{"id":"policy:148978411","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["부동산","금융·증시","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-21","publishedAt":"2026-12-21T15:38:00+09:00","title":"서민금융 복합지원에 주거복지서비스 연계…월 50만 원 신용카드 추진도","titleKo":"서민금융 복합지원에 주거복지서비스 연계…월 50만 원 신용카드 추진도","titleEn":"서민금융 복합지원에 주거복지서비스 연계…월 50만 원 신용카드 추진도","summary":"내년부터 서민금융 복합지원 이용자에 대해 공공임대·전월세 지원 등 주거복지서비스 연계를 공식 개시한다. 또한 신용카드와 햇살론카드 모두 발급이 어려운 복합지원 이용자를 대상으로 월 50만 원 한도 소액 신용카드 출시도 추진한다. 이억원 금융위원장은 21일 허태정 대전광역시장, 김은경…","summaryKo":"내년부터 서민금융 복합지원 이용자에 대해 공공임대·전월세 지원 등 주거복지서비스 연계를 공식 개시한다. 또한 신용카드와 햇살론카드 모두 발급이 어려운 복합지원 이용자를 대상으로 월 50만 원 한도 소액 신용카드 출시도 추진한다. 이억원 금융위원장은 21일 허태정 대전광역시장, 김은경…","summaryEn":"내년부터 서민금융 복합지원 이용자에 대해 공공임대·전월세 지원 등 주거복지서비스 연계를 공식 개시한다. 또한 신용카드와 햇살론카드 모두 발급이 어려운 복합지원 이용자를 대상으로 월 50만 원 한도 소액 신용카드 출시도 추진한다. 이억원 금융위원장은 21일 허태정 대전광역시장, 김은경…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978411"},{"id":"policy:148978355","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-19","publishedAt":"2026-12-19T17:14:00+09:00","title":"한미 정상, 조선협력 의지 재확인…이 대통령 \"핵잠·원자력 협의 가속\" 당부","titleKo":"한미 정상, 조선협력 의지 재확인…이 대통령 \"핵잠·원자력 협의 가속\" 당부","titleEn":"한미 정상, 조선협력 의지 재확인…이 대통령 \"핵잠·원자력 협의 가속\" 당부","summary":"이재명 대통령은 18일(현지시간) 열린 한미 정상회담에서 핵추진잠수함과 원자력 등 안보 사안에서 실질적인 진전을 이루기 위해 양국 간 협의를 가속해 나갈 수 있도록 트럼프 대통령의 관심과 협조를 당부했다. 양 정상은 군함 건조를 포함한 조선 분야가 양국의 경제와 안보에 함께 기여할 수…","summaryKo":"이재명 대통령은 18일(현지시간) 열린 한미 정상회담에서 핵추진잠수함과 원자력 등 안보 사안에서 실질적인 진전을 이루기 위해 양국 간 협의를 가속해 나갈 수 있도록 트럼프 대통령의 관심과 협조를 당부했다. 양 정상은 군함 건조를 포함한 조선 분야가 양국의 경제와 안보에 함께 기여할 수…","summaryEn":"이재명 대통령은 18일(현지시간) 열린 한미 정상회담에서 핵추진잠수함과 원자력 등 안보 사안에서 실질적인 진전을 이루기 위해 양국 간 협의를 가속해 나갈 수 있도록 트럼프 대통령의 관심과 협조를 당부했다. 양 정상은 군함 건조를 포함한 조선 분야가 양국의 경제와 안보에 함께 기여할 수…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978355"},{"id":"sec:2026-136","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-19","publishedAt":"2026-12-19T06:12:39+09:00","title":"SEC Rescinds Regulation NMS Rules 611 and 610(e)","titleKo":"SEC, Reg NMS 규칙 611·610(e) 폐지","titleEn":"SEC Rescinds Regulation NMS Rules 611 and 610(e)","summary":"The Securities and Exchange Commission today adopted amendments to rescind Rules 611 and 610(e) of Regulation NMS.Rule 611 of Regulation NMS restricted trade-t…","summaryKo":"SEC이 전국시장체계(NMS)의 거래관행 제한 규정인 Rule 611과 호가 고정(locking) 관련 Rule 610(e)를 폐지하는 수정안을 채택했다.","summaryEn":"The Securities and Exchange Commission today adopted amendments to rescind Rules 611 and 610(e) of Regulation NMS.Rule 611 of Regulation NMS restricted trade-t…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e"},{"id":"sec:2026-135","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["시장·보고서"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-18","publishedAt":"2026-12-18T22:50:00+09:00","title":"SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings","titleKo":"SEC, IPO·후속공모 조달액 증가 담은 시장통계 갱신","titleEn":"SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings","summary":"The Securities and Exchange Commission’s Division of Economic and Risk Analysis (DERA) published updated statistics and data visualizations covering key segmen…","summaryKo":"SEC 경제·리스크분석국(DERA)이 미국 자본시장 주요 부문의 통계와 시각화 자료를 갱신하며 IPO·후속공모 조달액 증가를 부각했다.","summaryEn":"The Securities and Exchange Commission’s Division of Economic and Risk Analysis (DERA) published updated statistics and data visualizations covering key segmen…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings"},{"id":"policy:148978341","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-18","publishedAt":"2026-12-18T17:35:00+09:00","title":"AI 시대 '특허 검색', 일상어로 묻고 쉽게 설명 듣는다","titleKo":"AI 시대 '특허 검색', 일상어로 묻고 쉽게 설명 듣는다","titleEn":"AI 시대 '특허 검색', 일상어로 묻고 쉽게 설명 듣는다","summary":"어려운 특허 내용을 쉽게 풀어 설명해 주는 최초의 인공지능(AI) 서비스 '이지(Easy) 특허정보 에이전트'가 18일 서비스를 시작했다. 원하는 특허를 일상어로 AI에 물어서 검색하고, 학생·일반인·전공자 등 이용자가 수준에 맞춰 해설을 대화형으로 들을 수 있다. 과학기술정보통신부와…","summaryKo":"어려운 특허 내용을 쉽게 풀어 설명해 주는 최초의 인공지능(AI) 서비스 '이지(Easy) 특허정보 에이전트'가 18일 서비스를 시작했다. 원하는 특허를 일상어로 AI에 물어서 검색하고, 학생·일반인·전공자 등 이용자가 수준에 맞춰 해설을 대화형으로 들을 수 있다. 과학기술정보통신부와…","summaryEn":"어려운 특허 내용을 쉽게 풀어 설명해 주는 최초의 인공지능(AI) 서비스 '이지(Easy) 특허정보 에이전트'가 18일 서비스를 시작했다. 원하는 특허를 일상어로 AI에 물어서 검색하고, 학생·일반인·전공자 등 이용자가 수준에 맞춰 해설을 대화형으로 들을 수 있다. 과학기술정보통신부와…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978341"},{"id":"policy:148978328","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["금융·증시","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-18","publishedAt":"2026-12-18T17:18:00+09:00","title":"정부, 대미투자 1호 사업에 76억 달러 추가 송금 결정","titleKo":"정부, 대미투자 1호 사업에 76억 달러 추가 송금 결정","titleEn":"정부, 대미투자 1호 사업에 76억 달러 추가 송금 결정","summary":"정부가 대미투자 1호 프로젝트에 2차 투자금 76억 달러를 추가 송금하기로 결정했다. 재정경제부와 한미전략투자공사는 18일 정부서울청사에서 제9차 '한미전략투자 운영위원회'를 개최해, 텍사스 가스복합화력발전 프로젝트의 2차 투자금 76억 달러 집행(안)을 심의·의결했다고 밝혔다. 이번…","summaryKo":"정부가 대미투자 1호 프로젝트에 2차 투자금 76억 달러를 추가 송금하기로 결정했다. 재정경제부와 한미전략투자공사는 18일 정부서울청사에서 제9차 '한미전략투자 운영위원회'를 개최해, 텍사스 가스복합화력발전 프로젝트의 2차 투자금 76억 달러 집행(안)을 심의·의결했다고 밝혔다. 이번…","summaryEn":"정부가 대미투자 1호 프로젝트에 2차 투자금 76억 달러를 추가 송금하기로 결정했다. 재정경제부와 한미전략투자공사는 18일 정부서울청사에서 제9차 '한미전략투자 운영위원회'를 개최해, 텍사스 가스복합화력발전 프로젝트의 2차 투자금 76억 달러 집행(안)을 심의·의결했다고 밝혔다. 이번…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978328"},{"id":"policy:148978329","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["부동산"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-18","publishedAt":"2026-12-18T16:39:00+09:00","title":"서울 전역·경기 12곳 토지거래허가구역 지정 6개월 연장","titleKo":"서울 전역·경기 12곳 토지거래허가구역 지정 6개월 연장","titleEn":"서울 전역·경기 12곳 토지거래허가구역 지정 6개월 연장","summary":"서울 전역과 경기 12개 지역에 지정된 토지거래허가구역이 내년 6월 30일까지 6개월 연장된다. 수도권 내 투기과열지구와 조정대상지역도 현행대로 유지된다. 국토교통부는 주거정책심의위원회와 중앙도시계획위원회를 거쳐 이 같은 수도권 규제지역 유지 및 토지거래허가구역 연장·재지정안을 17일…","summaryKo":"서울 전역과 경기 12개 지역에 지정된 토지거래허가구역이 내년 6월 30일까지 6개월 연장된다. 수도권 내 투기과열지구와 조정대상지역도 현행대로 유지된다. 국토교통부는 주거정책심의위원회와 중앙도시계획위원회를 거쳐 이 같은 수도권 규제지역 유지 및 토지거래허가구역 연장·재지정안을 17일…","summaryEn":"서울 전역과 경기 12개 지역에 지정된 토지거래허가구역이 내년 6월 30일까지 6개월 연장된다. 수도권 내 투기과열지구와 조정대상지역도 현행대로 유지된다. 국토교통부는 주거정책심의위원회와 중앙도시계획위원회를 거쳐 이 같은 수도권 규제지역 유지 및 토지거래허가구역 연장·재지정안을 17일…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978329"},{"id":"policy:148978322","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-18","publishedAt":"2026-12-18T16:19:00+09:00","title":"AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환","titleKo":"AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환","titleEn":"AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환","summary":"정부가 인공지능(AI) 시대의 사이버 위협에 대응하기 위해 정기점검과 사후제재 중심의 보안체계를 상시 예방과 능동 방어, 피해회복 중심으로 전환한다. AI를 활용해 취약점을 상시 점검하고 공격 경로를 추적하는 한편, 해킹 범죄의 법정형을 최대 20년까지 높이고 개인정보 유출 피해자의…","summaryKo":"정부가 인공지능(AI) 시대의 사이버 위협에 대응하기 위해 정기점검과 사후제재 중심의 보안체계를 상시 예방과 능동 방어, 피해회복 중심으로 전환한다. AI를 활용해 취약점을 상시 점검하고 공격 경로를 추적하는 한편, 해킹 범죄의 법정형을 최대 20년까지 높이고 개인정보 유출 피해자의…","summaryEn":"정부가 인공지능(AI) 시대의 사이버 위협에 대응하기 위해 정기점검과 사후제재 중심의 보안체계를 상시 예방과 능동 방어, 피해회복 중심으로 전환한다. AI를 활용해 취약점을 상시 점검하고 공격 경로를 추적하는 한편, 해킹 범죄의 법정형을 최대 20년까지 높이고 개인정보 유출 피해자의…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978322"},{"id":"policy:148978304","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-18","publishedAt":"2026-12-18T15:00:00+09:00","title":"내년 정책금융 260조 5000억 원 공급…5대 전략분야에 160조 원","titleKo":"내년 정책금융 260조 5000억 원 공급…5대 전략분야에 160조 원","titleEn":"내년 정책금융 260조 5000억 원 공급…5대 전략분야에 160조 원","summary":"정부가 내년 정책금융 총공급 목표를 올해보다 8조 6000억 원 늘어난 260조 5000억 원으로 정하고, 이 가운데 160조 원을 5대 중점 전략분야에 집중 공급한다. 지방공급 목표비중도 올해 41.7%에서 43%로 높여 공급액을 106조 8500억 원으로 확대하고, 5극3특 성장엔…","summaryKo":"정부가 내년 정책금융 총공급 목표를 올해보다 8조 6000억 원 늘어난 260조 5000억 원으로 정하고, 이 가운데 160조 원을 5대 중점 전략분야에 집중 공급한다. 지방공급 목표비중도 올해 41.7%에서 43%로 높여 공급액을 106조 8500억 원으로 확대하고, 5극3특 성장엔…","summaryEn":"정부가 내년 정책금융 총공급 목표를 올해보다 8조 6000억 원 늘어난 260조 5000억 원으로 정하고, 이 가운데 160조 원을 5대 중점 전략분야에 집중 공급한다. 지방공급 목표비중도 올해 41.7%에서 43%로 높여 공급액을 106조 8500억 원으로 확대하고, 5극3특 성장엔…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978304"},{"id":"policy:148978312","source":"policy","feedId":"policy_news","market":"KR","lang":"ko","tags":["산업·통상","기술·디지털"],"keywordMatch":true,"sourceKo":"정책브리핑 · 문화체육관광부","sourceEn":"Policy Briefing · Ministry of Culture, Sports and Tourism","date":"2026-12-18","publishedAt":"2026-12-18T14:39:00+09:00","title":"한국, 중남미 5대 핵심 시장 페루와 조선산업 협력 강화","titleKo":"한국, 중남미 5대 핵심 시장 페루와 조선산업 협력 강화","titleEn":"한국, 중남미 5대 핵심 시장 페루와 조선산업 협력 강화","summary":"우리나라가 중남미 5대 핵심시장인 페루와 조선산업을 필두로 경제협력을 강화해 나가기로 했다. 산업통상부는 이재명 대통령의 페루 국빈 방문을 계기로 한-페루 조선산업 전략적 상생모델 구축과 내년 상반기 한-페루 FTA 공동위 개최 합의 등 양국 협력 채널 복원, 페루 디지털경제동반자협정…","summaryKo":"우리나라가 중남미 5대 핵심시장인 페루와 조선산업을 필두로 경제협력을 강화해 나가기로 했다. 산업통상부는 이재명 대통령의 페루 국빈 방문을 계기로 한-페루 조선산업 전략적 상생모델 구축과 내년 상반기 한-페루 FTA 공동위 개최 합의 등 양국 협력 채널 복원, 페루 디지털경제동반자협정…","summaryEn":"우리나라가 중남미 5대 핵심시장인 페루와 조선산업을 필두로 경제협력을 강화해 나가기로 했다. 산업통상부는 이재명 대통령의 페루 국빈 방문을 계기로 한-페루 조선산업 전략적 상생모델 구축과 내년 상반기 한-페루 FTA 공동위 개최 합의 등 양국 협력 채널 복원, 페루 디지털경제동반자협정…","licenseKo":"공공누리 제1유형","licenseEn":"KOGL Type 1 (Attribution)","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148978312"},{"id":"fed:bcreg20261217a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 규제"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-18","publishedAt":"2026-12-18T05:30:00+09:00","title":"Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy","titleKo":"연준, 은행 규정 고정 달러 기준 20여 개 갱신 제안… 의견 수렴","titleEn":"Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy","summary":"Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the econo…","summaryKo":"연준이 경제 변화를 반영해 은행 관련 규정의 고정 달러 기준 20여 개를 갱신하는 제안을 내놓고 의견을 구한다.","summaryEn":"Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the econo…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"},{"id":"fed:enforcement20261217a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["집행조치"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-18","publishedAt":"2026-12-18T01:00:00+09:00","title":"Federal Reserve Board issues enforcement action with former employee of Heritage State Bank","titleKo":"연준, Heritage State Bank 전 직원에 집행조치","titleEn":"Federal Reserve Board issues enforcement action with former employee of Heritage State Bank","summary":"","summaryKo":"연준이 Heritage State Bank의 전 직원에 대해 집행조치를 발령했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm"},{"id":"fed:enforcement20261217b","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["집행조치"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-18","publishedAt":"2026-12-18T01:00:00+09:00","title":"Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank","titleKo":"연준, Peoples-Marion Bancorp·The Peoples Bank 집행조치 종료","titleEn":"Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank","summary":"","summaryKo":"연준이 Peoples-Marion Bancorp, Inc.와 The Peoples Bank에 대한 집행조치 종료를 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm"},{"id":"sec:2026-134","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-16","publishedAt":"2026-12-16T23:30:24+09:00","title":"SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election","titleKo":"SEC, 주주총회 표대결 중 지분공시 반복 위반한 RTW에 제재","titleEn":"SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election","summary":"The Securities and Exchange Commission today announced settled charges against RTW Investments LP, a registered investment adviser, for failing to disclose sig…","summaryKo":"SEC이 경합 중인 이사 선거 기간 마시모 지분을 반복해 공시하지 않은 투자자문사 RTW Investments에 합의 제재를 부과했다.","summaryEn":"The Securities and Exchange Commission today announced settled charges against RTW Investments LP, a registered investment adviser, for failing to disclose sig…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested"},{"id":"sec:2026-133","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["위원회·기관"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-16","publishedAt":"2026-12-16T03:00:14+09:00","title":"SEC Hosts Examinations Summit With CFTC, FINRA and NFA","titleKo":"SEC, CFTC·FINRA·NFA와 검사 서밋 개최","titleEn":"SEC Hosts Examinations Summit With CFTC, FINRA and NFA","summary":"As part of ongoing harmonization efforts, today senior officials from the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission…","summaryKo":"SEC이 규제 조화 노력의 일환으로 CFTC, FINRA, NFA 고위 관계자들과 검사 서밋을 열었다.","summaryEn":"As part of ongoing harmonization efforts, today senior officials from the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa"},{"id":"sec:2026-132","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["위원회·기관"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-15","publishedAt":"2026-12-15T01:45:00+09:00","title":"SEC Approves 2027 PCAOB Budget and Accounting Support Fee","titleKo":"SEC, 2027년 PCAOB 예산 3억 4,990만 달러 승인","titleEn":"SEC Approves 2027 PCAOB Budget and Accounting Support Fee","summary":"The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB) and the related accounting supp…","summaryKo":"SEC이 회계감독위원회(PCAOB)의 2027년 예산(총 3억 4,990만 달러)과 관련 회계지원 분담금을 승인했다.","summaryEn":"The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB) and the related accounting supp…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee"},{"id":"sec:2026-131","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-12","publishedAt":"2026-12-12T04:00:00+09:00","title":"SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions","titleKo":"SEC, 증권대차·숏 포지션 보고 간소화 제안","titleEn":"SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions","summary":"The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the burdens associated with reporting infor…","summaryKo":"SEC이 등록 전국증권협회(RNSA)에 대한 증권대차 정보 보고 부담을 줄이는 Exchange Act Rule 10c-1a 개정안을 제안했다.","summaryEn":"The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the burdens associated with reporting infor…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions"},{"id":"sec:2026-130","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["위원회·기관"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-12","publishedAt":"2026-12-12T02:39:07+09:00","title":"SEC Seeks Candidates for Membership on the Investor Advisory Committee","titleKo":"SEC, 투자자자문위원회 위원 후보 모집","titleEn":"SEC Seeks Candidates for Membership on the Investor Advisory Committee","summary":"The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s Investor Advisory Committee, established pursuant to Secti…","summaryKo":"SEC이 투자자 보호와 시장 개선을 돕는 투자자자문위원회(Investor Advisory Committee) 위원 후보자를 모집한다.","summaryEn":"The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s Investor Advisory Committee, established pursuant to Secti…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee"},{"id":"sec:2026-129","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["위원회·기관"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-12","publishedAt":"2026-12-12T01:18:00+09:00","title":"SEC Appoints Steven D. Laughton to Second Term on PCAOB","titleKo":"SEC, PCAOB 스티븐 D. 로튼 이사 연임 임명","titleEn":"SEC Appoints Steven D. Laughton to Second Term on PCAOB","summary":"The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accountin…","summaryKo":"SEC이 공인회계감독위원회(PCAOB) 이사로 스티븐 D. 로튼을 두 번째 임기에 임명했다고 발표했다.","summaryEn":"The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accountin…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob"},{"id":"fed:enforcement20261211a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["집행조치"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-12","publishedAt":"2026-12-12T01:00:00+09:00","title":"Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank","titleKo":"연준, BancFirst·Bank of Hawaii·Frost Bank 전 직원에 집행조치","titleEn":"Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank","summary":"","summaryKo":"연준이 BancFirst, Bank of Hawaii, Frost Bank의 전 직원들에 대해 집행조치를 발령했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm"},{"id":"sec:2026-128","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["시장·보고서"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-12","publishedAt":"2026-12-12T00:20:46+09:00","title":"SEC Publishes Staff Report on Capital-Raising Dynamics","titleKo":"SEC, 자본조달 동향 직원 보고서 발간","titleEn":"SEC Publishes Staff Report on Capital-Raising Dynamics","summary":"The Securities and Exchange Commission’s Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its 2026 staff r…","summaryKo":"SEC 소기업 자본형성 옹호실이 의회에 2026년 직원 보고서를 제출했다. 자본조달 동향을 데이터 중심으로 정리한 자료다.","summaryEn":"The Securities and Exchange Commission’s Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its 2026 staff r…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics"},{"id":"fed:bcreg20261210a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 규제"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-11","publishedAt":"2026-12-11T01:45:00+09:00","title":"Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system","titleKo":"미 규제당국, 은행 규제자본 체계 현대화 최종규칙 발표","titleEn":"Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system","summary":"","summaryKo":"미 규제당국들이 규제자본 체계를 현대화하고 은행 시스템의 건전성을 유지하기 위한 최종규칙을 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"},{"id":"sec:2026-127","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-10","publishedAt":"2026-12-10T23:57:00+09:00","title":"SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants","titleKo":"SEC, 투자자문사 기록보관 규정 현대화·비공식 채널 소통 제안","titleEn":"SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants","summary":"The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflec…","summaryKo":"SEC이 투자자문법 기록보관 규정을 현대화하고 투자자문사·브로커딜러 등의 비공식 채널 소통을 다루는 개정안을 제안했다.","summaryEn":"The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflec…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel"},{"id":"fed:monetary20261209a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["통화정책"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-10","publishedAt":"2026-12-10T04:00:00+09:00","title":"Federal Reserve issues FOMC statement","titleKo":"연준, 12월 FOMC 성명 발표","titleEn":"Federal Reserve issues FOMC statement","summary":"","summaryKo":"연준이 연방공개시장위원회(FOMC) 회의 결과 성명을 발표했다. 구체적 내용은 원문에서 확인할 수 있다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"},{"id":"fed:monetary20261209b","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["통화정책"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-10","publishedAt":"2026-12-10T04:00:00+09:00","title":"Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting","titleKo":"연준·FOMC, 12월 8~9일 회의 경제 전망치 공개","titleEn":"Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting","summary":"","summaryKo":"연준과 연방공개시장위원회(FOMC)가 12월 8~9일 회의에서 나온 경제 전망치를 공개했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"},{"id":"sec:2026-126","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-08","publishedAt":"2026-12-08T23:06:33+09:00","title":"SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets","titleKo":"SEC, 가상자산 브로커딜러 재무책임 요건 개정 제안","titleEn":"SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets","summary":"The Securities and Exchange Commission today proposed amendments to existing rules, as well as a new rule, to provide a comprehensive framework for the applica…","summaryKo":"SEC이 토큰화 증권과 비증권성 가상자산에 브로커딜러 재무책임 요건을 적용하는 포괄적 체계를 제안했다.","summaryEn":"The Securities and Exchange Commission today proposed amendments to existing rules, as well as a new rule, to provide a comprehensive framework for the applica…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets"},{"id":"sec:2026-125","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-08","publishedAt":"2026-12-08T21:10:05+09:00","title":"SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets","titleKo":"SEC, 국경 넘는 사기 단속… 개인 26명·법인 8곳 제소","titleEn":"SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets","summary":"The Securities and Exchange Commission today announced charges against 26 individuals and 8 entities as part of a series of enforcement actions combatting cros…","summaryKo":"SEC이 미국 투자자·시장 보호를 위한 국경 간 단속의 일환으로 개인 26명과 미국 내외 법인 8곳을 제소했다.","summaryEn":"The Securities and Exchange Commission today announced charges against 26 individuals and 8 entities as part of a series of enforcement actions combatting cros…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american"},{"id":"sec:2026-124","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-08","publishedAt":"2026-12-08T02:58:00+09:00","title":"SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme","titleKo":"SEC, 4,000만 달러 가짜 CD 투자사기로 러시아인 제소","titleEn":"SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme","summary":"The Securities and Exchange Commission today charged Viacheslav Slabenko, a Russian national who was recently extradited to the United States, for his alleged…","summaryKo":"SEC이 최근 미국으로 송환된 러시아 국적 비아체슬라프 슬라벤코를 가짜 양도성예금증서(CD) 투자사기 혐의로 제소했다.","summaryEn":"The Securities and Exchange Commission today charged Viacheslav Slabenko, a Russian national who was recently extradited to the United States, for his alleged…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme"},{"id":"sec:2026-123","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-08","publishedAt":"2026-12-08T02:09:00+09:00","title":"SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle Nearest for Fraudulently Inflating Millions of Dollars of Revenue to Attract Private Investors","titleKo":"SEC, 매출 부풀린 위스키 업체 Uncle Nearest·공동창업자·전 CFO 제소","titleEn":"SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle Nearest for Fraudulently Inflating Millions of Dollars of Revenue to Attract Private Investors","summary":"The Securities and Exchange Commission today charged co-founders Fawn and Keith Weaver, former CFO Michael Senzaki, and Shelbyville, Tennessee-based whiskey co…","summaryKo":"SEC이 투자 유치를 위해 수억 달러 매출을 부풀린 혐의로 위스키 업체 Uncle Nearest의 공동창업자들과 전 CFO를 제소했다.","summaryEn":"The Securities and Exchange Commission today charged co-founders Fawn and Keith Weaver, former CFO Michael Senzaki, and Shelbyville, Tennessee-based whiskey co…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently"},{"id":"fed:orders20261204a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 인가"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-05","publishedAt":"2026-12-05T06:30:00+09:00","title":"Federal Reserve Board announces approval of application by First Bancorp","titleKo":"연준, First Bancorp 신청 승인","titleEn":"Federal Reserve Board announces approval of application by First Bancorp","summary":"","summaryKo":"연준이 First Bancorp의 신청 승인을 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm"},{"id":"sec:2026-122","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-04","publishedAt":"2026-12-04T22:55:00+09:00","title":"SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications","titleKo":"SEC, 소형주 IPO 심사 상장규정 위반으로 나스닥에 800만 달러 과징금","titleEn":"SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications","summary":"The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty t…","summaryKo":"SEC이 소형주 IPO 신청 심사에서 나스닥 상장규정을 준수하지 않은 나스닥에 800만 달러 민사 과징금을 부과해 합의했다.","summaryEn":"The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty t…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications"},{"id":"sec:2026-121","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-04","publishedAt":"2026-12-04T20:47:02+09:00","title":"SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud","titleKo":"SEC, Freedom Holding·CEO 투르로프에 사기 혐의 제소","titleEn":"SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud","summary":"The Securities and Exchange Commission today announced fraud charges against Freedom Holding Corp., a U.S. public company, and its CEO Timur Turlov for mislead…","summaryKo":"SEC이 해외 브로커리지 사업과 재무 상태에 대해 투자자를 오도한 혐의로 Freedom Holding과 CEO 티무르 투르로프를 제소했다.","summaryEn":"The Securities and Exchange Commission today announced fraud charges against Freedom Holding Corp., a U.S. public company, and its CEO Timur Turlov for mislead…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud"},{"id":"sec:2026-120","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-03","publishedAt":"2026-12-03T03:15:00+09:00","title":"SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers","titleKo":"SEC, 투자자문사 의결권 행사 책임 지침 발표","titleEn":"SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Advisers","summary":"The Securities and Exchange Commission today published supplementary guidance regarding the proxy voting responsibilities of investment advisers under the Inve…","summaryKo":"SEC이 투자자문법상 투자자문사의 의결권 대행(proxy voting) 책임에 관한 보충 지침을 발표했다.","summaryEn":"The Securities and Exchange Commission today published supplementary guidance regarding the proxy voting responsibilities of investment advisers under the Inve…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers"},{"id":"sec:2026-119","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-12-02","publishedAt":"2026-12-02T06:00:52+09:00","title":"SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations","titleKo":"SEC, 모건스탠리 계열사들에 증권기반스왑 보고 위반 제재","titleEn":"SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations","summary":"The Securities and Exchange Commission today announced settled charges against registered security-based swap (SBS) dealers Morgan Stanley Capital Services LLC…","summaryKo":"SEC이 증권기반스왑(SBS) 딜러인 모건스탠리 계열사 3곳의 보고 위반에 대해 합의 제재를 발표했다.","summaryEn":"The Securities and Exchange Commission today announced settled charges against registered security-based swap (SBS) dealers Morgan Stanley Capital Services LLC…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations"},{"id":"fed:other20261201a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["기타 발표"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-12-02","publishedAt":"2026-12-02T06:00:00+09:00","title":"Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure","titleKo":"연준, FedNow 중개기관 경유 자금이체 허용 최종규칙 확정","titleEn":"Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure","summary":"Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Fede…","summaryKo":"연준이 미국 은행·신용협동조합이 중개기관을 통해 FedNow 즉시결제 서비스로 자금을 이체할 수 있도록 하는 최종규칙을 확정했다.","summaryEn":"Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Fede…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm"},{"id":"fed:bcreg20261125a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 규제"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-26","publishedAt":"2026-11-26T05:00:00+09:00","title":"Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans","titleKo":"미 규제당국, 고가 주택담보대출 감정 면제 기준 금액 발표","titleEn":"Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans","summary":"","summaryKo":"미 규제당국들이 고가 주택담보대출의 감정 요건에서 소액 대출 면제를 적용하는 달러 기준을 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm"},{"id":"fed:bcreg20261125b","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 규제"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-26","publishedAt":"2026-11-26T05:00:00+09:00","title":"Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions","titleKo":"미 규제당국, 소비자신용·리스 진실대출법 적용 기준 금액 발표","titleEn":"Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions","summary":"","summaryKo":"미 규제당국들이 소비자 신용·리스 거래에 대한 진실대출법(TILA) 및 소비자리스 규정 적용 기준 금액을 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm"},{"id":"sec:2026-118","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["위원회·기관"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-11-25","publishedAt":"2026-11-25T23:10:24+09:00","title":"SEC Investor Advisory Committee to Host Dec. 3 Virtual Meeting","titleKo":"SEC 투자자자문위원회, 12월 3일 화상회의 개최","titleEn":"SEC Investor Advisory Committee to Host Dec. 3 Virtual Meeting","summary":"The Securities and Exchange Commission’s Investor Advisory Committee will hold a virtual public meeting on Dec. 3, at 9:30 a.m. ET to discuss the trading of to…","summaryKo":"SEC 투자자자문위원회가 12월 3일 오전 9시 30분(ET) 토큰화 증권 거래, 도산, 회계감독을 논의하는 화상 공개회의를 연다.","summaryEn":"The Securities and Exchange Commission’s Investor Advisory Committee will hold a virtual public meeting on Dec. 3, at 9:30 a.m. ET to discuss the trading of to…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-118-sec-investor-advisory-committee-host-dec-3-virtual-meeting"},{"id":"fed:monetary20261124a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["통화정책"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-25","publishedAt":"2026-11-25T04:00:00+09:00","title":"Minutes of the Board's discount rate meetings on October 19 and October 28, 2026","titleKo":"연준, 10월 19·28일 기준할인율 회의 의사록 공개","titleEn":"Minutes of the Board's discount rate meetings on October 19 and October 28, 2026","summary":"","summaryKo":"연준이 2026년 10월 19일과 28일 기준할인율(discount rate) 회의 의사록을 공개했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm"},{"id":"fed:other20261120b","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["기타 발표"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-21","publishedAt":"2026-11-21T06:15:00+09:00","title":"Federal Reserve announces College Fed Challenge winners","titleKo":"연준, 은행 최고재무책임자 지급준비금 운용 설문 결과 공개","titleEn":"Federal Reserve announces College Fed Challenge winners","summary":"","summaryKo":"연준이 은행 최고재무책임자들을 대상으로 지급준비금 관리 전략과 관행을 설문한 결과를 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm"},{"id":"sec:2026-117","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-11-21","publishedAt":"2026-11-21T03:03:24+09:00","title":"SEC Issues Proposal to Restructure the Consolidated Audit Trail","titleKo":"SEC, 통합감사추적(CAT) 개편 제안","titleEn":"SEC Issues Proposal to Restructure the Consolidated Audit Trail","summary":"The Securities and Exchange Commission today issued a proposal to address the inefficiencies in the current governance and funding model of the Consolidated Au…","summaryKo":"SEC이 통합감사추적(CAT)의 거버넌스·자금조달 비효율을 해결하기 위해 Reg NMS Rule 613 폐지 등을 담은 제안을 내놨다.","summaryEn":"The Securities and Exchange Commission today issued a proposal to address the inefficiencies in the current governance and funding model of the Consolidated Au…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail"},{"id":"fed:other20261120a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["기타 발표"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-21","publishedAt":"2026-11-21T00:00:00+09:00","title":"Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances","titleKo":"연준, College Fed Challenge 우승팀 발표","titleEn":"Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances","summary":"","summaryKo":"연준이 College Fed Challenge 우승자를 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm"},{"id":"sec:2026-116","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-11-20","publishedAt":"2026-11-20T23:28:28+09:00","title":"SEC Charges Indianapolis-Based Backward Hat Capital and Its Co-Founders With $560 Million Dollar Offering Fraud and Obtains Emergency Relief","titleKo":"SEC, 5억 6,000만 달러 공모사기 혐의로 Backward Hat Capital 제소","titleEn":"SEC Charges Indianapolis-Based Backward Hat Capital and Its Co-Founders With $560 Million Dollar Offering Fraud and Obtains Emergency Relief","summary":"The Securities and Exchange Commission today announced that it has obtained a temporary restraining order, asset freeze, expedited discovery, and other relief…","summaryKo":"SEC이 5억 6,000만 달러 규모 공모사기 혐의로 인디애나폴리스의 Backward Hat Capital과 공동창업자들을 제소하고 긴급 구제조치를 받았다.","summaryEn":"The Securities and Exchange Commission today announced that it has obtained a temporary restraining order, asset freeze, expedited discovery, and other relief…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering"},{"id":"fed:enforcement20261119a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["집행조치"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-20","publishedAt":"2026-11-20T01:00:00+09:00","title":"Federal Reserve Board issues enforcement action with former employee of First Security Bancorp","titleKo":"연준, First Security Bancorp 전 직원에 집행조치","titleEn":"Federal Reserve Board issues enforcement action with former employee of First Security Bancorp","summary":"","summaryKo":"연준이 First Security Bancorp의 전 직원에 대해 집행조치를 발령했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm"},{"id":"sec:2026-115","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-11-19","publishedAt":"2026-11-19T23:39:02+09:00","title":"SEC: Eight Entities Used Fake Crypto Asset Trading Platforms to Steal More Than $37 Million From U.S. Investors","titleKo":"SEC, 가짜 가상자산 거래소로 3,700만 달러 이상 편취한 법인 8곳 제소","titleEn":"SEC: Eight Entities Used Fake Crypto Asset Trading Platforms to Steal More Than $37 Million From U.S. Investors","summary":"The Securities and Exchange Commission today charged eight Colorado-based entities, likely operated by individuals located overseas, for defrauding U.S. invest…","summaryKo":"SEC이 가짜 가상자산 거래 플랫폼으로 미국 투자자에게서 3,700만 달러 이상을 편취한 콜로라도 소재 법인 8곳을 제소했다.","summaryEn":"The Securities and Exchange Commission today charged eight Colorado-based entities, likely operated by individuals located overseas, for defrauding U.S. invest…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-115-sec-eight-entities-used-fake-crypto-asset-trading-platforms-steal-more-37-million-us-investors"},{"id":"fed:monetary20261118a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["통화정책"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-19","publishedAt":"2026-11-19T04:00:00+09:00","title":"Minutes of the Federal Open Market Committee, October 27-28, 2026","titleKo":"연준, 10월 27~28일 FOMC 의사록 공개","titleEn":"Minutes of the Federal Open Market Committee, October 27-28, 2026","summary":"","summaryKo":"연준이 2026년 10월 27~28일 연방공개시장위원회(FOMC) 회의 의사록을 공개했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm"},{"id":"fed:bcreg20261113a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["은행 규제"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-14","publishedAt":"2026-11-14T06:15:00+09:00","title":"Agencies extend comment period for proposed third-party risk management guidance","titleKo":"미 규제당국, 제3자 리스크 관리 지침 의견수렴 기간 연장","titleEn":"Agencies extend comment period for proposed third-party risk management guidance","summary":"","summaryKo":"미 규제당국들이 제3자 리스크 관리 지침 제안에 대한 의견수렴 기간을 연장했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm"},{"id":"sec:2026-114","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["규정·지침"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-11-14","publishedAt":"2026-11-14T01:57:00+09:00","title":"SEC Proposes Executive and Director Compensation Disclosure Reforms","titleKo":"SEC, 임원·이사 보상 공시 개혁 제안","titleEn":"SEC Proposes Executive and Director Compensation Disclosure Reforms","summary":"The Securities and Exchange Commission today proposed rule amendments to make its executive and director compensation disclosure requirements more principles-b…","summaryKo":"SEC이 임원·이사 보상 공시 요건을 원칙 중심·중요성 중심으로 바꿔 더 간결하고 명확하게 하려는 개정안을 제안했다.","summaryEn":"The Securities and Exchange Commission today proposed rule amendments to make its executive and director compensation disclosure requirements more principles-b…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-114-sec-proposes-executive-director-compensation-disclosure-reforms"},{"id":"fed:other20261112a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["기타 발표"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-13","publishedAt":"2026-11-13T03:30:00+09:00","title":"Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services","titleKo":"연준, 2027년 결제서비스 요금·수표 서비스 개편 발표","titleEn":"Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services","summary":"Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and chan…","summaryKo":"연준이 2027년 1월 1일부터 적용되는 연방준비은행 결제서비스 요금과 수표 서비스 간소화·조정 내용을 발표했다.","summaryEn":"Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and chan…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm"},{"id":"fed:monetary20261112a","source":"fed","feedId":"fed","market":"US","lang":"en","tags":["통화정책"],"keywordMatch":true,"sourceKo":"미국 연준 (Federal Reserve)","sourceEn":"U.S. Federal Reserve","date":"2026-11-13","publishedAt":"2026-11-13T02:45:00+09:00","title":"Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027","titleKo":"연준, 2027년 FOMC 회의 일정 수정안 발표","titleEn":"Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027","summary":"","summaryKo":"연준이 2027년 연방공개시장위원회(FOMC) 회의 일정 잠정 수정안을 발표했다.","summaryEn":"","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"},{"id":"sec:2026-113","source":"sec","feedId":"sec","market":"US","lang":"en","tags":["집행·제재"],"keywordMatch":true,"sourceKo":"미국 SEC (증권거래위원회)","sourceEn":"U.S. Securities and Exchange Commission","date":"2026-11-11","publishedAt":"2026-11-11T01:15:35+09:00","title":"SEC Announces Enforcement Annual Results for Fiscal Year 2026","titleKo":"SEC, 2026 회계연도 집행 실적 발표","titleEn":"SEC Announces Enforcement Annual Results for Fiscal Year 2026","summary":"The Securities and Exchange Commission today provided its enforcement results for the past fiscal year which ended September 30. Throughout the fiscal year, th…","summaryKo":"SEC이 9월 30일 끝난 2026 회계연도 집행 실적을 발표했다. 집행국은 투자자 보호 임무에 집중했다고 밝혔다.","summaryEn":"The Securities and Exchange Commission today provided its enforcement results for the past fiscal year which ended September 30. Throughout the fiscal year, th…","licenseKo":"US Gov Public Domain","licenseEn":"US Gov Public Domain","url":"https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026"}]}</script>
 <!-- QUANT_NEWS_DATA_END -->
+<!-- BACKTEST_DATA_START -->
+<script id="backtest-data" type="application/json">{"meta":{"title":"Kr-quant 백테스트 실험실 일별 종가 데이터","generatedAt":"2026-12-26T22:36:01+09:00","generatedAtKst":"2026-12-26 22:36:01","from":"2025-06-04","to":"2026-12-23","requestedFrom":"2025-06-04","requestedTo":"2026-12-26","tradingDays":382,"stockCount":15,"portfolio":{"key":"PORTFOLIO","labelKo":"대표 15종목 동일비중","labelEn":"Equal-weight top 15"},"filledMissingDays":{},"priceBasis":"일별 종가(clpr) · 원화 · 액면 분할 등은 API 원자료 그대로","costs":{"buyPct":0.015,"sellPct":0.2},"elapsedSec":42.9,"source":{"name":"금융위원회 (공공데이터포털 OpenAPI · 주식시세정보)","attribution":"데이터 출처: 금융위원회 (공공데이터포털 OpenAPI · 주식시세정보 일별 종가)","license":"주식시세정보: 공공누리 제1유형(출처표시 · 상업적 이용 가능)","datasets":["금융위원회_주식시세정보 (15094808)"],"endpoints":["https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V3/getStockPriceInfo_V3"],"updateCycle":"일 1회 갱신 (영업일 기준 전일 데이터 · 영업일 하루 뒤 13시 이후 반영)","note":"실제 일별 종가(장 마감 종가)만 사용합니다. 투자 권유가 아닌 학습·참고용 데이터입니다."},"disclaimer":"과거 데이터로 계산한 모의 실험 결과이며, 미래 수익을 보장하지 않습니다. 투자 참고·학습용입니다."},"dates":["2025-06-04","2025-06-05","2025-06-09","2025-06-10","2025-06-11","2025-06-12","2025-06-13","2025-06-16","2025-06-17","2025-06-18","2025-06-19","2025-06-20","2025-06-23","2025-06-24","2025-06-25","2025-06-26","2025-06-27","2025-06-30","2025-07-01","2025-07-02","2025-07-03","2025-07-04","2025-07-07","2025-07-08","2025-07-09","2025-07-10","2025-07-11","2025-07-14","2025-07-15","2025-07-16","2025-07-17","2025-07-18","2025-07-21","2025-07-22","2025-07-23","2025-07-24","2025-07-25","2025-07-28","2025-07-29","2025-07-30","2025-07-31","2025-08-01","2025-08-04","2025-08-05","2025-08-06","2025-08-07","2025-08-08","2025-08-11","2025-08-12","2025-08-13","2025-08-14","2025-08-18","2025-08-19","2025-08-20","2025-08-21","2025-08-22","2025-08-25","2025-08-26","2025-08-27","2025-08-28","2025-08-29","2025-09-01","2025-09-02","2025-09-03","2025-09-04","2025-09-05","2025-09-08","2025-09-09","2025-09-10","2025-09-11","2025-09-12","2025-09-15","2025-09-16","2025-09-17","2025-09-18","2025-09-19","2025-09-22","2025-09-23","2025-09-24","2025-09-25","2025-09-26","2025-09-29","2025-09-30","2025-10-01","2025-10-02","2025-10-10","2025-10-13","2025-10-14","2025-10-15","2025-10-16","2025-10-17","2025-10-20","2025-10-21","2025-10-22","2025-10-23","2025-10-24","2025-10-27","2025-10-28","2025-10-29","2025-10-30","2025-10-31","2025-11-03","2025-11-04","2025-11-05","2025-11-06","2025-11-07","2025-11-10","2025-11-11","2025-11-12","2025-11-13","2025-11-14","2025-11-17","2025-11-18","2025-11-19","2025-11-20","2025-11-21","2025-11-24","2025-11-25","2025-11-26","2025-11-27","2025-11-28","2025-12-01","2025-12-02","2025-12-03","2025-12-04","2025-12-05","2025-12-08","2025-12-09","2025-12-10","2025-12-11","2025-12-12","2025-12-15","2025-12-16","2025-12-17","2025-12-18","2025-12-19","2025-12-22","2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-04","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-06","2026-10-07","2026-10-08","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23"],"stocks":[{"code":"005930","name":"삼성전자","market":"KOSPI","close":[57800,59100,59800,59200,59900,59500,58300,57200,58100,59800,59200,59500,58000,60500,61300,60200,60800,59800,60200,60800,63800,63300,61700,61400,60400,61000,62600,62500,63700,64700,66700,67100,67800,66000,66400,66000,65900,70400,70600,72600,71400,68900,69700,69900,68800,70500,71800,71000,71100,71900,71600,70000,70000,70500,70600,71400,71500,70300,70600,69600,69700,67600,69100,69800,70100,69500,70100,71500,72600,73400,75400,76500,79400,78200,80500,79700,83500,84700,85400,86100,83300,84200,83900,86000,89000,94400,93300,91600,95000,97700,97900,98100,97500,98600,96500,98800,102000,99500,100500,104100,107500,111100,104900,100600,99200,97900,100600,103500,103100,102800,97200,100600,97800,96500,100600,94800,96700,99300,102800,103500,100500,100800,103400,104500,105100,108400,109500,108400,108000,107300,108900,104800,102800,107900,107600,106300,110500,111500,111100,117000,119500,119900,128500,138100,138900,141000,138800,139000,138800,137600,140300,143900,148900,149300,145200,149500,152300,152100,152100,159500,162400,160700,160500,150400,167500,169100,159300,158600,166400,165800,167800,178600,181200,190000,190100,193000,200000,203500,218000,216500,195100,172200,191600,188200,173500,187900,190000,187900,183500,188700,193900,208500,200500,199400,186300,189700,189000,180100,179700,176300,167200,189600,178400,186200,193100,196500,210500,204000,206000,201000,206500,211000,217500,216000,214500,219000,217500,224500,219500,224500,222000,226000,220500,232500,266000,271500,268500,285500,279000,284000,296000,270500,281000,275500,276000,299500,292500,299000,307000,299500,317000,349000,360500,351500,329000,295500,322000,302500,299000,322500,337000,343000,346500,362500,354000,353500,310000,340500,358500,339500,323000,334000,314500,286000,309500,318000,296000,277500,278000,285000,254500,263000,279500,255000,244000,259000,260500,270000,249500,254000,220000,208500,207000,262500,239500,240000,246000,230500,231000,230000,239500,255500,268000,274500,268500,247500,271000,281500,257000,257000,261500,266000,257000,260000,261000,250500,250000,255500,270000,269500,269500,269000,259500,249000,248500,253500,252500,261000,274000,276500,285500,270000,272500,268500,276000,276000,272000,268500,262000,250500,232000,232000,210000,215500,218000,211500,223500,214500,215500,213000,222000,242000,232000,225000,229000,219500,218000,201500,188700,189900,198900,206000,208000,206000,196800,190300,194700,196900,183100,177500,189400,170700,171300,179100,191700,193200,195500,201000,188800,185500,187000,182400,186900,175900,175500,171700,174000,179000,178100,185600,178900,180800]},{"code":"000660","name":"SK하이닉스","market":"KOSPI","close":[217500,224500,229000,230500,240000,235500,235500,248000,249000,246500,246000,257000,259500,278500,286000,293000,284000,292000,285500,279000,278500,270500,271000,282000,281000,297000,294500,300000,298500,296000,269500,269000,272500,268500,269000,269500,266000,262000,262500,263500,273500,258000,258000,263500,258500,262000,256500,267000,269000,278000,276500,267500,263000,255500,245000,251000,259500,261500,260000,268500,269000,256000,260500,262500,265500,273500,277000,288000,304000,307000,328500,331000,348000,333500,353000,353000,351000,361000,357500,356500,336500,349000,347500,360000,395500,428000,415000,411500,422500,452500,465500,485500,479000,481500,478500,510000,535000,521000,558000,568000,559000,620000,586000,579000,593000,580000,606000,619000,617000,612000,560000,606000,570000,562000,571000,521000,520000,519000,524000,544000,530000,538000,558000,552000,542000,544000,577000,566000,587000,565000,571000,554000,530000,551000,552000,547000,580000,584000,588000,599000,640000,651000,677000,696000,726000,742000,756000,744000,749000,738000,742000,749000,756000,764000,743000,740000,755000,767000,736000,800000,841000,861000,909000,830000,907000,900000,842000,839000,887000,876000,860000,888000,880000,894000,949000,951000,1005000,1018000,1099000,1061000,939000,849000,941000,924000,836000,938000,955000,930000,910000,974000,970000,1056000,1013000,1007000,933000,986000,995000,933000,922000,873000,807000,893000,830000,876000,886000,916000,1033000,998000,1027000,1040000,1103000,1136000,1155000,1128000,1166000,1224000,1223000,1225000,1222000,1292000,1300000,1293000,1286000,1447000,1601000,1654000,1686000,1880000,1835000,1976000,1970000,1819000,1840000,1745000,1745000,1940000,1941000,2052000,2243000,2289000,2333000,2363000,2360000,2298000,2070000,1911000,2215000,2048000,2101000,2150000,2288000,2382000,2521000,2685000,2764000,2919000,2555000,2580000,2917000,2673000,2628000,2650000,2560000,2187000,2425000,2343000,2201000,2076000,2186000,2180000,1845000,1913000,2082000,1842000,1764000,1836000,1830000,1919000,1759000,1816000,1550000,1401000,1322000,1718000,1567000,1577000,1668000,1495000,1422000,1420000,1425000,1504000,1593000,1645000,1662000,1500000,1691000,1730000,1671000,1678000,1688000,1730000,1653000,1674000,1693000,1613000,1596000,1647000,1783000,1793000,1856000,1853000,1812000,1697000,1690000,1759000,1745000,1857000,1868000,1840000,1862000,1768000,1765000,1776000,1833000,1841000,1773000,1723000,1681000,1605000,1443000,1419000,1262000,1272000,1277000,1223000,1294000,1223000,1277000,1275000,1341000,1487000,1526000,1418000,1472000,1398000,1396000,1264000,1132000,1136000,1212000,1277000,1254000,1216000,1120000,1098000,1144000,1183000,1113000,1085000,1158000,1030000,1053000,1110000,1237000,1260000,1291000,1337000,1253000,1234000,1270000,1229000,1268000,1165000,1191000,1155000,1176000,1224000,1225000,1247000,1182000,1177000]},{"code":"373220","name":"LG에너지솔루션","market":"KOSPI","close":[288500,291000,285000,288500,292500,304000,296000,293000,294000,292000,291000,305000,294000,300500,298000,297000,288000,297000,297500,302500,318500,310500,315000,307000,305000,318000,321500,315000,316500,311000,317000,322500,331000,333500,336500,368000,363500,380500,392000,393000,382500,373000,375500,386500,384000,386500,378500,389000,388500,389500,394000,383000,384000,377500,372500,367500,380000,381000,373500,364000,352000,349000,350000,348500,351000,343000,343500,347000,340500,350000,355500,355500,349500,350000,354500,349500,349000,357000,348000,361500,349000,351500,347500,347500,399000,359500,360000,385000,386500,420500,434000,432500,437000,454500,447500,492000,495000,510000,514000,486500,473000,475500,473000,464000,470000,463500,465500,473000,475500,484500,463000,463000,443000,437500,441000,425500,412000,413500,435500,438000,408000,413000,415000,418000,410000,426000,451500,443500,441500,446000,445500,442500,418000,415500,378500,379000,389500,388000,390500,383500,380000,368500,361000,371500,378000,370500,366000,363000,379000,394000,389500,392000,391000,398500,403000,394500,417000,412000,416000,408500,431000,416500,398000,380000,391000,402500,395000,385000,394500,390500,392000,410000,395000,403500,401500,396000,412500,426000,427000,427000,393000,347500,371500,377500,359500,367000,369500,384000,369000,366000,380500,383500,371000,375500,356000,392500,394000,384500,394500,410000,394500,407000,404500,398500,412500,408500,406000,421000,412000,401500,400000,408000,416000,418000,429000,478000,484500,466500,481000,464000,472000,473000,460500,472000,482000,483000,476500,468000,443000,430000,442000,417000,408000,400000,384500,401000,398500,399500,383500,442000,458000,455000,442500,422000,414000,388500,396500,385500,384500,400000,420500,410500,416000,400000,404500,385500,362000,365500,352000,331500,400500,362000,348000,354000,362500,354500,332000,315500,313500,326000,328500,322000,335000,334000,317500,317000,321000,348000,329500,333000,314000,300500,320000,328000,316000,328500,335500,345000,360000,367500,354500,358500,365500,369500,351000,357500,358000,343500,362000,349500,351000,370500,370000,378000,367000,347500,365500,358500,362500,348500,371000,365000,360000,351500,365500,367000,365000,364000,352000,350500,351500,364000,352500,357000,360500,371000,390000,391000,401000,398000,410000,422000,402500,403000,432000,414000,411500,390000,383000,375000,382500,389500,356000,359500,356000,338000,355000,346000,337500,318000,330500,335500,329500,324500,318500,305500,305000,302000,299500,291500,314500,308500,302000,316500,321000,322500,319500,326500,310500,302000,326000,332500,340000,330000,346000,348500,359500,358500,352500,352000,350500,349500]},{"code":"207940","name":"삼성바이오로직스","market":"KOSPI","close":[1034000,1019000,1033000,1040000,1043000,1029000,1019000,1015000,1010000,1004000,999000,1016000,992000,1004000,1004000,999000,996000,992000,1003000,1009000,1044000,1038000,1029000,1013000,1018000,1080000,1057000,1042000,1031000,1033000,1070000,1051000,1039000,1042000,1064000,1088000,1066000,1067000,1088000,1098000,1067000,1034000,1048000,1051000,1031000,1029000,1022000,1032000,1021000,1040000,1033000,1028000,1024000,1019000,1017000,1030000,1030000,1019000,1020000,1012000,1001000,996000,997000,1012000,1017000,1030000,1031000,1041000,1034000,1036000,1038000,1040000,1036000,1020000,1029000,1024000,1026000,1036000,1046000,1022000,1000000,1003000,997000,1005000,1009000,1014000,1020000,1027000,1127000,1133000,1117000,1135000,1144000,1173000,1162000,1178000,1208000,1232000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1221000,1789000,1627000,1651000,1646000,1607000,1649000,1654000,1654000,1680000,1641000,1629000,1660000,1665000,1669000,1692000,1772000,1790000,1750000,1738000,1733000,1724000,1720000,1691000,1692000,1706000,1695000,1683000,1713000,1721000,1767000,1885000,1878000,1859000,1908000,1927000,1965000,1947000,1921000,1920000,1873000,1778000,1802000,1807000,1790000,1791000,1776000,1745000,1711000,1749000,1759000,1700000,1668000,1694000,1710000,1712000,1719000,1710000,1720000,1736000,1717000,1723000,1728000,1766000,1778000,1681000,1516000,1647000,1644000,1579000,1592000,1657000,1625000,1592000,1568000,1587000,1626000,1585000,1601000,1523000,1547000,1585000,1585000,1606000,1530000,1504000,1572000,1585000,1554000,1555000,1586000,1598000,1580000,1571000,1550000,1536000,1602000,1616000,1601000,1605000,1588000,1561000,1514000,1528000,1509000,1504000,1473000,1470000,1485000,1480000,1468000,1472000,1458000,1443000,1410000,1449000,1419000,1386000,1346000,1337000,1395000,1415000,1425000,1384000,1373000,1363000,1377000,1367000,1350000,1340000,1243000,1296000,1298000,1286000,1295000,1332000,1333000,1370000,1430000,1374000,1295000,1273000,1385000,1386000,1343000,1448000,1391000,1396000,1406000,1421000,1405000,1422000,1363000,1325000,1395000,1400000,1368000,1383000,1396000,1345000,1395000,1372000,1379000,1518000,1545000,1549000,1479000,1527000,1485000,1423000,1476000,1491000,1514000,1556000,1569000,1609000,1549000,1564000,1548000,1531000,1544000,1574000,1551000,1573000,1585000,1599000,1594000,1486000,1518000,1520000,1501000,1477000,1447000,1466000,1440000,1452000,1423000,1415000,1420000,1412000,1409000,1396000,1398000,1402000,1391000,1366000,1400000,1385000,1391000,1429000,1354000,1310000,1277000,1219000,1201000,1206000,1182000,1247000,1298000,1427000,1391000,1417000,1361000,1466000,1452000,1374000,1372000,1366000,1487000,1422000,1452000,1495000,1520000,1516000,1510000,1468000,1430000,1449000,1411000,1423000,1414000,1366000,1375000,1355000,1288000,1290000,1363000,1337000,1351000,1340000,1300000,1305000,1308000,1314000,1338000,1364000,1430000,1460000,1447000,1520000,1425000,1400000,1405000,1377000,1365000,1405000,1440000]},{"code":"005380","name":"현대차","market":"KOSPI","close":[186000,189600,197800,197000,201000,201500,199000,201500,205000,206000,207000,210000,201500,206000,217000,209500,205000,203500,210000,213500,214500,210500,208500,211000,209500,208000,208000,217000,211000,207500,210000,210500,209000,206500,222000,217500,216500,218500,218000,223000,213000,210000,211000,210500,210500,212500,212500,212500,213000,216000,217500,216500,219000,220500,221500,220000,222000,218500,220000,222000,220000,220500,220000,221500,221500,220000,218500,219000,220500,223000,223500,215000,215000,216000,218500,214000,218000,219000,217500,217000,214500,215000,215000,215500,220000,217000,218500,223000,223500,242000,243000,248000,256500,261000,252000,252500,254500,250500,258000,265000,290000,291500,276000,268500,269000,264000,270500,269000,275500,278500,272500,271500,264500,264000,262000,259500,257500,257500,261500,261500,261500,254500,266000,266500,283500,315000,315500,307000,302500,295500,301500,293500,286000,286000,282500,288500,289000,287000,289000,286000,293500,296500,298500,304500,308000,350500,340500,366000,367000,406000,411500,422000,413000,480000,479000,549000,529000,510000,492500,488500,492500,528000,500000,478000,491500,504000,488500,467500,478000,480500,509000,506000,499000,513000,509000,523000,524000,572000,609000,674000,595000,501000,548000,553000,507000,525000,530000,521000,517000,506000,522000,545000,522000,517000,485000,492000,501000,490000,495000,469500,445500,488000,465500,471000,469000,473000,508000,489500,489500,478500,491500,508000,534000,538000,527000,546000,541000,532000,513000,524000,555000,556000,531000,539000,550000,572000,613000,646000,646000,710000,712000,700000,663000,604000,592000,666000,655000,689000,681000,677000,723000,750000,729000,700000,700000,639000,639000,602000,597000,607000,647000,640000,618000,601000,613000,581000,511000,509000,503000,480500,497000,495000,487500,482000,492000,502000,479500,462500,445500,457500,444000,424500,434000,425000,399000,399000,418000,432000,401000,403000,364000,353500,351000,388000,393000,392500,404500,400000,395500,408000,403000,409500,418500,453000,435000,414000,417500,415000,414000,421000,408000,398000,399500,403500,400500,378000,383500,383500,393000,385000,388000,389000,382500,371500,367000,362000,363000,365000,359000,360500,353500,354500,350000,345000,349000,346500,348000,336000,324500,320000,315000,313500,295500,312000,326000,310000,309500,301500,295500,288000,290500,296000,292500,282000,287000,277500,283500,293500,279500,271500,275000,272500,266500,269500,265500,259000,267000,267500,255000,247500,275000,269500,259000,269000,282000,280000,273500,280000,269500,268000,270500,274500,278000,271500,271000,269000,266000,265000,272500,314000,316000,316500]},{"code":"000270","name":"기아","market":"KOSPI","close":[89600,93100,95300,94500,96900,98400,97200,97500,99600,98900,98200,98700,95900,96900,101100,99100,97700,96900,98700,100000,100100,99100,98600,99100,99600,100100,100800,103000,100000,99500,100200,99800,99300,97800,106100,105000,104100,105500,105700,110400,102300,100800,102800,101400,101800,101800,101900,101600,101800,103200,103700,102200,104000,105100,103900,104800,104700,103000,103500,105700,105800,106500,107200,107000,107000,106600,104900,105500,106000,106600,105900,101700,101400,101000,102100,101600,101900,102800,103000,102000,100200,100700,100700,100600,104200,100600,101100,102500,103800,111300,112100,114500,115800,118100,115000,114900,114800,113600,115800,116200,119900,117700,114400,111000,112000,110100,113700,116000,118600,118000,117000,117400,114500,114500,113400,114000,111100,111200,113200,114000,114100,112300,117000,118600,120300,123600,125600,123800,123400,122900,125800,124000,120800,121500,120400,121000,121100,120200,121000,119800,121100,121800,120600,122600,122500,129300,124900,133200,129300,136000,143000,152500,151100,169500,163900,172100,164600,159000,155200,153500,149700,154900,152600,150100,154000,156800,156200,151900,153800,154700,161800,166300,164100,170000,171800,172700,174000,196100,206000,205500,182300,156700,166400,167000,153400,161000,162000,167000,164300,162000,167300,175100,170500,168500,161700,157900,157900,154700,155800,151500,145200,155300,150600,150200,151600,150800,159200,150500,149000,147400,149200,151500,157900,159200,157400,160000,160000,158400,153400,152600,155600,156900,151800,154000,154600,157600,164500,174700,168300,179500,178100,168000,162500,154900,149400,167900,164800,167000,164700,164300,169200,169900,168800,164300,161100,151400,164300,159700,156000,166800,167500,170200,166300,158800,154900,151400,137400,138900,139500,135300,140600,138000,141500,145200,152000,160700,153700,156800,144800,147500,143500,139600,145000,149700,140000,144600,146800,149800,130500,130400,121800,120400,120800,131900,129600,129600,133000,133600,134900,135500,134300,135600,137400,141700,137200,133000,131100,130900,131500,134900,131400,126100,128000,131000,131200,124400,127400,126500,128400,125400,126800,127000,126600,124200,121800,120700,120900,121900,120000,118500,115400,117600,116000,112800,113300,112900,112600,109600,106800,108100,108300,108600,105900,110200,116000,112400,110500,108800,106900,105100,106500,107900,108300,95600,95700,96600,95800,100800,100300,97000,96100,94600,93600,94600,95000,92100,92200,91500,88200,86400,95600,96000,93700,94700,99000,98700,98200,99000,97900,100000,100500,98000,98200,97400,99400,98900,96100,95200,96300,103200,107000,109900]},{"code":"068270","name":"셀트리온","market":"KOSPI","close":[160500,163100,160200,162200,162200,163900,160800,161800,161800,162300,160200,162200,159000,161200,160500,160200,159900,159600,160400,168900,172300,178000,178800,175500,176100,178600,178600,177000,178600,176800,180400,180300,181200,180900,179800,180400,178000,177500,178700,180100,178900,171300,173900,177800,178500,172500,174100,173000,172400,176000,175000,172900,172900,172000,171300,173800,174300,172900,170800,172400,167600,169800,171200,171500,170200,169000,170000,169500,169700,172000,171700,170000,168700,168400,168500,170800,169100,184200,176900,177900,178000,178600,173400,175100,175400,173600,170900,169700,171200,176000,175000,177100,178700,178300,172600,172900,178400,179300,176600,175100,175600,174600,176300,174900,174700,172900,173600,172800,182900,195100,196100,189900,183800,185100,186800,187400,182100,182500,187400,185200,185600,185800,184200,183300,182600,183300,187100,187300,185700,186700,186800,187800,185600,185000,182100,184500,184600,182800,182000,180000,181300,181000,202500,209500,213000,211000,213000,217000,214000,221000,211500,210500,209000,206500,207000,204000,208000,212000,215000,211500,218500,214500,210000,203000,207500,214500,217500,220000,230000,227500,239500,238500,238000,244500,242000,243000,248500,244500,242000,238500,225000,197400,211500,212500,204000,206000,209000,206000,205500,200000,206000,209500,202000,202000,188300,199600,203500,203000,206000,201500,197200,206000,196700,195300,195800,193700,202000,201500,199700,195200,199100,202000,209000,207500,205500,203000,204000,206000,209000,204000,207000,204000,200500,197800,194700,202500,198400,191300,193300,190500,195100,188800,183200,182500,179400,189600,198700,195000,194500,190000,192900,191700,187900,176500,171400,159400,170000,167300,166200,173000,175000,174500,174600,173600,170300,168500,160500,172700,173100,165900,179200,173300,174500,176600,183600,175900,178200,176800,173100,175200,175100,172800,175700,175800,172600,171600,170100,172200,177600,178700,177400,180000,190000,186700,182200,185800,190300,195000,199300,201000,210500,202000,202000,201000,195500,194100,194100,192300,194000,189600,193400,191300,190700,188900,188000,186300,187100,188100,186300,183100,183100,180800,178200,178800,177500,177200,180300,179400,181400,178500,177400,178300,178900,177700,183600,182600,182400,183500,179600,180400,179700,179800,182100,194000,198200,197400,197600,194300,194400,190000,188600,189800,189300,191600,192000,189900,200000,215000,211000,210000,203000,207000,209500,214000,214500,213000,207500,215000,213000,202000,209000,217000,215500,221000,221500,222500,222500,219000,218000,217500,219500,222000,220500,217500,226500,215000,212500,213500,211500,207500,213500,216000]},{"code":"105560","name":"KB금융","market":"KOSPI","close":[107900,106300,110700,110900,107200,105900,106000,107800,107100,107000,106700,106500,107600,112300,109500,109900,110600,110900,110800,113500,116900,112100,114400,122000,118400,116800,117300,118500,119600,113600,114800,113400,115000,114600,115300,117200,118800,110500,111300,112800,110900,106000,108400,112400,115600,115000,113500,112700,114100,114600,113200,107200,109400,109500,109700,108400,110300,108300,108500,109100,108200,107100,108800,110200,108500,108600,106700,109900,117600,117600,119300,119600,117800,118300,117400,116500,116900,115400,115300,114300,112700,115700,115500,116300,116800,112800,111600,110900,115700,113700,114000,118200,116500,115800,114800,113800,118000,116400,116000,115800,116600,118000,121900,121600,125300,123700,129000,130700,134700,133500,129500,126800,122500,122200,121200,120500,120300,121700,124700,123700,124800,126300,132000,131700,128800,130700,127900,126000,124500,124800,126100,124900,123700,124300,124000,125200,126500,126000,126100,124600,125600,124700,123300,126800,126400,124700,123500,126600,125500,128500,128900,130100,130900,129500,133100,136800,134700,135600,135500,143000,137900,137800,135200,133700,138800,142100,139500,149300,151400,155500,164500,168500,167900,166500,168800,168700,166700,167700,165300,159000,153500,137700,149000,147400,142600,147400,151300,149200,148900,149300,150700,154700,155700,155200,145300,146900,149400,152200,152200,145900,141900,148300,146500,145500,147900,146700,156000,154200,158300,156600,155900,158200,162300,162300,160900,160400,157400,158000,157400,157400,158800,160600,160500,157800,158900,161200,161700,158800,153600,152000,156000,155600,153000,152800,151700,155800,160000,157300,153800,149700,150600,152100,156600,164200,171600,151500,154800,154000,151500,161200,169600,172000,164000,163100,158300,157000,153700,151800,151900,149300,153700,159000,158500,165000,170100,170900,173200,171000,171400,184400,186200,180000,181600,181100,168800,174000,175100,176300,171500,172600,165200,160100,167400,168500,169500,168800,170700,171500,175800,171700,166600,166000,168100,168500,168500,166400,160000,164300,163100,166400,166600,168100,171600,173300,171200,169100,177900,172000,175900,173700,172000,173400,177900,181600,175800,176700,179200,174900,177500,175700,173200,174200,173500,168800,166000,167400,166900,168500,162800,162800,162400,159200,156700,160000,162700,160900,160600,158200,153000,147200,147600,154000,156800,155500,153400,151400,151500,157000,151000,150900,152700,153300,151800,159000,161600,156800,156400,152900,152400,143700,151400,148100,145300,145000,145400,150100,148300,150500,149300,149300,154700,154100,153200,143400,144300,134000,135700,137300,137500,140200,140100,142700]},{"code":"035420","name":"NAVER","market":"KOSPI","close":[185500,191200,198500,200000,201000,198900,200500,209500,206500,243500,252000,269500,290000,290500,283500,261000,257500,262500,262000,252000,253000,249000,256000,258000,254000,259500,253000,249000,249500,250000,243500,242000,240000,235000,231500,227000,234500,235500,233000,234000,235000,225000,232500,232000,228500,235500,229500,223000,223000,225000,224500,226000,225500,221500,223000,222000,225500,221000,218000,217500,214500,215500,225000,221000,227000,229000,228000,231000,233500,233000,236000,234000,235000,233500,238500,234000,232000,231000,228000,254000,256500,274500,268500,254500,253000,267500,262500,258000,258500,260500,255500,258000,254500,255500,242500,247000,251000,253000,265000,255500,267500,274500,267000,278500,264000,260000,260000,263000,263500,265500,253500,255000,249000,248500,257000,262500,261000,253000,263500,251500,244000,243000,243000,246500,247000,249500,249000,248000,244500,243500,244500,240500,231500,231000,230500,235500,238000,237000,236500,231500,242000,242500,247000,249500,260000,252500,251000,254000,255500,264500,259500,247500,245500,238000,244000,238500,245500,266000,272500,281500,277500,287000,275000,268000,269000,264500,257000,249000,250000,254000,257500,255500,252500,253000,254500,255500,255000,253000,260500,254500,236000,208000,220000,222500,218500,220500,222000,222000,223000,218000,224000,226500,220500,221500,209000,213500,215500,211500,212500,207000,201500,210000,195800,197500,196800,195900,201500,201500,202000,199000,201500,211000,218500,216500,213500,214000,214000,217500,214000,215000,219500,220000,211000,209000,208000,207500,215000,211500,204000,201500,213000,203500,200000,198100,191500,199500,203000,200000,198800,205000,234000,271500,280500,267500,255500,279000,257000,227000,224000,247000,248000,242000,243500,235000,229500,222000,202500,199400,199700,196400,204000,199000,197400,199900,195800,196600,197200,192700,184400,191300,188000,183200,189600,190000,185900,193000,196900,220000,207500,225000,210000,201500,194700,208000,207500,226500,229000,226000,210000,211500,214000,215500,226500,228000,217000,208000,219500,222000,223500,220500,220000,216500,220500,217000,215000,209000,207500,213500,218000,214500,210000,208000,206500,204000,206000,201500,199000,197700,197900,201000,194700,197700,194800,193700,191200,192200,191100,189000,183800,180500,178000,179400,173600,180000,182900,178000,179500,176400,173600,174200,174300,178000,174900,172300,175400,169000,170800,184900,190200,187100,193000,194300,181800,172500,172900,170000,170300,168300,161600,150000,156100,159000,160200,163400,164200,164600,166200,169600,162200,161300,162900,163700,164500,159000,159600,155900,147700,149200,150900,156600,155800,156800]},{"code":"035720","name":"카카오","market":"KOSPI","close":[41600,44300,51400,50000,51400,50500,51500,53200,51800,55200,60400,66600,67600,70400,69400,63100,60900,60000,60100,58700,59500,58400,60100,60800,60500,60800,60000,58300,57200,56100,57500,56900,56900,56500,55000,54100,55800,55900,56000,56300,58000,55500,55400,54700,56800,63600,63800,64200,63700,63500,64400,65000,65200,65300,64000,63600,64700,65000,64100,63500,62500,61200,59300,58900,58500,58500,59200,59600,59900,59900,65500,64000,62900,62500,64700,67000,66400,63300,62800,63200,59300,60300,59600,60000,59600,62100,59800,59600,59200,58600,58000,58800,62300,60900,59000,59200,60900,63700,67700,63500,65100,64500,64200,62700,60700,62800,62300,64100,63800,63700,61400,60700,57500,58200,59100,58700,58800,58000,61000,59700,58700,59500,59500,60600,60200,61500,62000,60800,59200,59200,59800,59600,57900,57000,57100,58200,58700,59000,59800,58100,61200,60100,62100,62800,63800,59300,57800,58200,58200,59300,58800,58500,57300,56600,59000,57300,58400,61000,61800,62200,61800,61800,61400,58400,59200,58500,58200,56200,57500,58300,58900,58800,57400,57600,57900,58100,57900,57400,61400,62300,56200,47050,51200,53600,50400,51800,50900,50400,50600,50200,51300,51500,50000,50000,46900,48200,49050,48650,48800,47100,45800,48250,45400,45200,44850,46400,47850,47300,47700,47000,48100,49600,50600,50000,48850,48950,48450,48400,48050,48450,48850,48400,47300,47100,46300,45250,46000,44700,43550,42950,45950,44000,42450,41600,40150,41800,41850,41450,40500,40100,41950,42700,42550,42000,40250,38600,39500,38150,39300,41500,40750,40450,40550,39300,37750,36800,34250,34000,34250,33150,35850,34550,34800,35250,35500,35600,35400,34650,33650,35350,34750,33850,34900,35900,35050,35300,35500,37150,36200,37050,35650,35300,36150,37400,37200,37900,38150,38300,39900,39550,40700,39550,40100,40000,38250,37400,38700,35800,35800,36050,36350,36000,36850,36550,36500,35100,35350,36200,36550,35400,35050,34900,34500,34650,34500,33500,33500,33550,33200,34150,33450,34150,33700,33550,33550,33450,33500,33050,32300,32000,31300,31700,31000,31850,32100,31550,30950,30350,29950,29550,29500,29800,29300,29450,29700,28800,29100,32200,32300,32100,32050,32000,31700,31700,32450,31700,31800,31900,31000,28950,30350,31000,30200,31050,31500,31000,31350,31750,30450,30850,31250,31200,32000,30350,31850,31300,29500,28950,29250,30350,30400,30700]},{"code":"012450","name":"한화에어로스페이스","market":"KOSPI","close":[845000,905000,880000,936000,905000,953000,945000,970000,954000,927000,934000,938000,919000,895000,856000,878000,890000,848000,839000,819000,817000,779000,805000,815000,850000,853000,806000,807000,848000,854000,896000,896000,919000,922000,910000,941000,945000,953000,998000,977000,996000,939000,938000,961000,936000,932000,881000,880000,851000,878000,883000,888000,827000,816000,834000,891000,903000,900000,907000,908000,884000,916000,933000,941000,931000,920000,951000,945000,967000,1005000,1002000,986000,1041000,1030000,1023000,1022000,1022000,1004000,1058000,1048000,1044000,1059000,1107000,1099000,1097000,1042000,993000,933000,954000,936000,912000,953000,974000,1007000,1049000,1013000,1039000,996000,993000,994000,979000,1042000,1010000,950000,970000,923000,965000,948000,960000,956000,955000,979000,921000,905000,916000,869000,855000,859000,871000,863000,852000,813000,824000,866000,855000,895000,937000,960000,923000,904000,961000,908000,875000,870000,851000,884000,886000,900000,878000,870000,949000,941000,946000,1012000,1022000,1010000,1090000,1214000,1212000,1282000,1269000,1294000,1299000,1330000,1309000,1315000,1289000,1255000,1262000,1230000,1288000,1300000,1300000,1239000,1299000,1324000,1227000,1181000,1193000,1146000,1130000,1131000,1105000,1149000,1242000,1236000,1241000,1212000,1194000,1195000,1432000,1323000,1381000,1481000,1434000,1455000,1410000,1465000,1488000,1476000,1396000,1390000,1375000,1320000,1278000,1335000,1400000,1369000,1335000,1308000,1249000,1333000,1417000,1449000,1450000,1537000,1484000,1451000,1507000,1530000,1523000,1509000,1519000,1423000,1425000,1391000,1416000,1425000,1463000,1454000,1395000,1420000,1417000,1465000,1433000,1317000,1307000,1315000,1284000,1286000,1306000,1216000,1227000,1286000,1249000,1248000,1261000,1251000,1244000,1200000,1173000,1138000,1070000,1068000,1049000,1006000,1016000,1031000,1014000,1078000,1084000,1183000,1224000,1189000,1122000,1125000,1073000,1094000,1069000,1011000,1020000,995000,1091000,1116000,1175000,1159000,1122000,1041000,953000,967000,936000,872000,929000,943000,875000,899000,891000,958000,979000,899000,875000,810000,865000,917000,919000,1004000,1007000,1054000,1097000,1152000,1098000,1156000,1185000,1160000,1146000,1177000,1167000,1085000,1105000,1102000,1087000,1150000,1157000,1102000,1058000,1025000,1047000,1055000,1039000,1027000,1047000,1067000,1081000,1137000,1063000,1055000,1097000,1078000,1067000,1057000,1021000,1034000,1012000,1007000,1034000,1072000,1023000,972000,891000,862000,839000,842000,824000,888000,905000,799000,814000,811000,792000,760000,768000,787000,760000,696000,740000,740000,735000,680000,660000,639000,659000,659000,654000,641000,649000,623000,632000,631000,605000,575000,628000,633000,627000,663000,679000,689000,695000,751000,721000,709000,716000,716000,722000,700000,698000,675000,655000,634000,627000,699000,726000,742000]},{"code":"034020","name":"두산에너빌리티","market":"KOSPI","close":[42650,45900,47500,48000,51100,54600,54600,59600,59400,61000,61000,60200,68600,68900,65800,64700,65800,68400,62500,61600,61900,60000,62900,66600,64400,63100,60500,60200,65300,63600,63300,64800,68400,62600,63400,65400,65900,63500,65100,63700,65600,61400,64300,64800,66300,65400,66400,69400,65500,66500,65500,65100,59500,57400,61500,62200,65900,63300,63100,62900,61700,59600,60400,62400,62800,61800,60900,62200,62600,61000,61000,58800,63300,61300,60600,60800,62400,63100,65900,64000,63100,62900,62700,64600,64800,74500,77600,75800,82900,83700,80200,80300,80000,79000,76300,80900,81900,86400,96400,89700,88700,89500,89500,83600,79300,77900,79600,78200,78400,83100,78400,78800,75400,74400,77700,73100,72500,73500,77700,77600,76400,74900,75000,78400,79200,80400,76800,76700,76800,77300,79700,77100,77300,75500,74500,77400,78000,77600,75900,73600,76500,75300,75200,83200,85900,84000,83700,84200,88100,87000,89600,89500,95300,95400,95300,91300,90000,93300,91800,93600,92000,94000,90600,86200,91200,96500,90600,89000,95400,94100,95500,95500,96700,98400,103500,102000,101300,103200,103800,106300,96900,80600,90500,98000,96200,102500,101000,103500,106500,105700,104400,107300,106300,109600,100700,100100,102600,100900,98100,94200,91800,99600,93600,96600,95700,94900,101200,100000,100200,99300,99700,104200,110800,108500,111000,115700,115900,122600,127100,128900,127800,129200,127100,127200,127000,136400,129600,128000,125600,120000,117100,110800,112100,106000,101300,108400,111600,112600,108500,105900,105600,106900,100000,99200,95600,85800,92300,91100,88600,93100,99800,103300,103200,99600,97900,94200,89200,90600,87800,81100,88000,86800,88500,86000,86200,85500,81600,74000,73200,78100,73200,70900,73000,69700,64800,66800,69200,73200,72100,70900,64700,60800,60200,67100,67700,73000,77000,76400,77100,79900,77900,80300,80900,82600,77900,76200,75900,73300,73000,80700,85800,85900,88200,82500,81400,76600,79200,79200,87900,89500,91700,89900,90800,87000,86200,83800,85400,84900,85300,86500,81700,82000,79700,81600,82100,81100,81500,80500,78000,71500,70200,69400,63300,64600,66600,62800,63500,61600,59400,57600,58900,61400,56700,54800,55700,52200,52700,49300,44700,43350,46950,47350,47200,46850,44900,42600,43050,43800,40750,39700,42850,40000,40500,43900,46800,48500,48700,54700,49500,49550,49700,49850,49950,47750,48600,47800,48300,48800,50400,51900,51900,55900]},{"code":"196170","name":"알테오젠","market":"KOSDAQ","close":[381000,368500,387500,393000,408000,410500,385500,405500,397500,395000,387000,390000,380000,390000,390000,385000,380500,372000,372500,392500,398000,375500,417000,419000,423500,449000,439000,445000,469000,486000,488500,490000,483000,476000,479000,477000,462000,457000,456500,451500,454000,422000,432000,444000,439500,432000,430000,430000,434500,449000,437000,439500,427000,421000,405500,422000,438000,442500,423000,418000,438500,455000,462500,463500,467500,475500,478000,476500,486000,473000,491500,491500,493000,473000,473500,472500,507000,482000,464500,455000,447000,466000,458000,458000,471500,461000,444000,446000,445000,432000,433000,442500,443000,451500,453000,446000,483500,476000,466500,472000,488500,523000,549000,529000,547000,528000,522000,510000,547000,549000,554000,548000,559000,544000,557000,541000,527000,518000,518000,521000,533000,542000,521000,522000,519000,456500,458000,457000,456500,453500,433000,436000,423500,421000,431000,448000,439500,439500,430000,439000,455000,449500,457000,468500,474000,471000,478500,511000,475500,477500,467000,470500,518000,496000,481000,373500,370000,387500,406000,408000,435000,430000,413000,394000,403000,395000,376500,361000,386000,378000,385000,390000,382000,411500,402000,406000,408000,402000,403000,407500,383000,332000,372000,373000,366500,375500,360000,372500,361500,355000,354500,355000,360000,353500,330500,355500,358500,381000,381000,354500,341500,360000,352000,365500,362000,354000,374500,370000,361500,353500,353000,373000,369500,366000,371500,369000,359500,357500,369000,379000,376500,380000,368500,373000,363500,356500,340500,325000,342000,354000,385000,369000,357500,366500,359500,351500,364500,365500,386500,369500,369000,366000,357000,346500,332500,289500,326500,315000,347000,337000,349000,352500,373000,369500,353500,350500,333000,371500,375000,343500,373000,361000,358000,351500,341500,331000,337500,313500,300000,324000,316500,279500,288500,276500,269500,273000,268000,306500,300500,312000,296500,282500,279500,308500,317500,347000,277000,293500,305000,348000,327500,317500,317500,314000,298000,303500,339500,320000,320500,305500,311500,311500,320000,307500,301000,298500,283000,288500,286000,277000,279500,277000,268000,260000,260000,255500,254000,253500,255000,249500,250000,252500,253500,254500,265000,259500,260000,257000,241000,231500,224500,224500,213500,234000,239000,231000,240000,231000,224500,218500,218500,223000,220000,211500,213000,213500,204000,211500,200500,168400,176300,183500,177400,176200,171700,173000,170900,172700,174400,168500,159700,169600,170300,186300,193800,190800,189800,193600,183000,180600,183500,180000,180100,168700,182900,179300,177000,177800,182400,182300,180500,180300]},{"code":"247540","name":"에코프로비엠","market":"KOSDAQ","close":[91700,96200,92400,92200,94900,97500,92000,90000,89500,90400,90900,102000,99200,105200,105400,105600,100200,100600,102000,103200,106200,104100,100300,100300,100800,101500,105200,105200,105000,102700,102900,112200,113400,109100,109300,112000,114600,114700,110000,114400,111100,107300,108000,124500,125900,124800,124100,134000,134800,136500,138800,131300,131900,130200,129800,128200,131800,130800,130400,126700,121200,119900,119700,118300,117900,116600,116400,117900,115800,116900,119000,121000,122300,121700,122900,118800,118100,118700,115200,120400,115100,115400,113000,112600,116300,112300,117800,123700,125200,143000,161000,160300,159800,165200,159400,172600,172900,174100,171700,162600,160000,164900,161800,157900,158000,151100,153800,153600,155300,160000,150600,154400,145000,143500,145200,138200,138500,137400,150000,147000,149900,158900,159200,156900,157900,159700,173300,182100,179500,173800,176000,179700,165500,165800,154200,155000,158900,158000,157700,156300,156300,146600,141700,145800,148400,146800,146300,141900,151300,155700,149900,150600,145800,154200,160100,160100,172400,174300,209000,213500,229000,246000,232000,214500,219000,222500,211500,198200,206500,202000,200000,207000,196100,214000,214000,209500,213500,216000,219500,221500,199500,165600,195400,202500,202500,203000,197500,197700,191300,187400,193500,196500,189700,191900,179100,193000,203000,198900,202500,203500,192200,202000,196900,192600,199900,201500,208500,206000,201500,199000,197800,202500,205000,208000,210000,220500,218000,205500,208000,207500,213500,212500,206000,215500,228500,235500,237500,222000,205500,197100,209000,190500,190400,182400,176700,195000,216000,220000,213500,218500,217000,207000,198000,197400,180100,159700,167600,164500,164300,170000,186500,179500,180000,172300,169400,166700,150900,152500,144000,133700,154500,142500,132700,125500,124400,121700,120200,112600,111500,121600,119800,112600,120900,112400,104100,105900,107500,118200,108300,110500,101800,92600,96500,103500,96800,102500,101700,102500,107000,114800,109800,114400,114500,116700,109100,109800,114100,105600,117000,112500,111500,118000,118200,120800,116200,108000,106500,106000,106700,104800,114900,118700,110300,103900,107000,104100,102700,104900,103400,104300,105000,111300,106100,109100,114700,115700,128900,124500,128800,115600,113200,116500,105900,106900,115800,105200,108700,98200,92800,89600,94600,97500,92000,90900,92100,87600,97200,89700,83100,75900,82500,91900,89900,90800,86000,84700,85500,86700,82700,79400,88400,84300,81100,92000,95000,93200,91400,95400,89100,87100,97400,97400,99000,93300,98200,95900,97800,99000,99200,100000,96300,95500]},{"code":"086520","name":"에코프로","market":"KOSDAQ","close":[43700,45350,44300,44200,44450,44800,42850,42100,41550,41800,41300,44250,42850,48900,48000,47350,44950,45150,45500,45650,48100,46850,45200,44900,44800,45300,47200,47800,47200,46100,46600,48450,49600,47700,48000,48750,50800,51900,49900,51000,49300,47700,48000,52100,51900,51900,52000,54500,57100,57200,58600,56100,56500,55100,54300,53700,55200,55500,55000,52500,50600,49900,50300,49900,50100,49800,49600,49600,49200,48600,49100,49500,49200,49750,50600,49750,49550,49650,48550,50100,48100,48400,47450,47200,47350,46550,48600,50400,50600,57700,73300,77700,75900,87400,81500,88300,93800,97200,93100,89200,88000,94800,95700,92800,93200,87200,87900,94100,93600,94700,89900,88200,81600,79300,83100,78800,75300,75200,83500,81900,84500,93000,94100,93400,91500,96900,117500,117800,116800,112800,111400,110200,101300,103300,98400,96800,98000,97300,97300,97000,96900,90800,88300,89900,93200,92500,91600,88000,93800,97300,94200,94700,92600,95000,98300,95100,105000,105900,130200,138400,168600,172000,162500,162500,169800,175800,167500,155800,159300,156000,152500,155500,150400,172300,171300,169300,169900,175200,184200,185000,164000,133800,160800,170000,163800,164500,161600,158000,150500,145900,149300,154000,151100,150900,139600,149000,151300,146000,149000,146700,139500,149100,142400,141500,143000,144800,153100,148900,146400,143700,144200,147900,149200,151900,155600,163700,164300,157200,156600,156400,161500,159900,152900,155800,162800,159700,155000,146400,139700,135000,142300,129200,126800,121600,118700,129800,146500,147000,142900,144700,139000,130400,127600,128800,118500,105200,107400,105900,108800,115700,124000,122600,122800,117500,116000,114500,103000,107700,102000,95400,118000,106600,93000,86900,87300,85500,84400,78000,79400,85800,83600,79100,86400,80000,73500,75200,77100,84300,78100,80600,72700,67400,70600,79100,77400,82000,82300,83600,86000,93500,90300,91300,92100,93600,87100,86200,88100,81700,87900,85200,87000,92000,90200,91300,87200,82000,81700,82400,82500,81100,86800,86900,84400,81500,84400,82200,82300,81100,79900,80100,80100,81900,78800,80600,85100,88900,95400,91900,91900,84100,85200,88000,80800,81300,90400,83400,83500,77200,72700,69700,74400,76700,73300,72200,73800,70200,76900,71100,66200,60600,66800,73500,72400,72700,69800,67600,69000,69300,65200,63200,69800,66300,64000,72900,75300,73900,72500,75000,70000,69300,75300,74200,74700,70000,72800,71500,72500,71900,72000,72300,71500,70200]}]}</script>
+<!-- BACKTEST_DATA_END -->
 <script>
 (function(){
   "use strict";
@@ -744,6 +870,7 @@
     tabDisc: '<span class="mkt-full">🏛️ Disclosures</span><span class="mkt-short">🏛️ Filings</span>',
     tabFx: '<span class="mkt-full">💱 FX & Macro</span><span class="mkt-short">💱 FX</span>',
     tabNews: '<span class="mkt-full">📰 Economy News</span><span class="mkt-short">📰 News</span>',
+    tabBt: '<span class="mkt-full">🧪 Backtest Lab</span><span class="mkt-short">🧪 Backtest</span>',
     filterBtn: "Filter",
     unitStocks: " stocks",
     unitCoins: " coins",
@@ -813,7 +940,23 @@
     nSrc1: "· Korean policy: Ministry of Culture, Sports and Tourism 'Policy Briefing' policy news API (data.go.kr 15095335). Under the KOGL Type 1 licence (attribution required, commercial use permitted), the source is stated and only the headline, a short summary (within 160 characters) and a link to the original are shown.",
     nSrc2: "· U.S. Federal Reserve Board and U.S. SEC press releases are U.S. government public domain (US Gov Public Domain). Only public RSS feeds are collected, with no API key. SEC Fair Access rules are respected (User-Agent identified, polite request spacing). The Policy Briefing API key is read from the DATA_GO_KR_API_KEY environment variable at update time and is never written into the page.",
     nSrc3: "· Items are tagged with economy/finance keywords (rates & inflation, real estate, finance & markets, fiscal & tax, industry & trade, tech & digital). Recent general policy items are shown with a 'General Policy' tag.",
-    nSrc4: "· Source attribution · links to originals · copyright-safe public data — no commercial news articles, no Google News RSS and no paid news APIs. For reference only; not investment advice."
+    nSrc4: "· Source attribution · links to originals · copyright-safe public data — no commercial news articles, no Google News RSS and no paid news APIs. For reference only; not investment advice.",
+    btStockLabel: "Stock",
+    btStrategyLabel: "Strategy (rule)",
+    btPeriodLabel: "Period",
+    btAmountLabel: "Initial investment",
+    btFeeLabel: "Include trading costs",
+    btFeeSub: "Buy 0.015% · Sell 0.20% (commission & tax)",
+    btChartTitle: "Cumulative Assets (strategy vs Buy & Hold)",
+    btLegendBh: "Buy & Hold (baseline)",
+    btTradesTitle: "Trade log",
+    btDiscB: "Simulated results calculated from past data. Past performance does not guarantee future returns. For learning and reference only.",
+    btDiscText: "Returns, drawdowns and win rates are calculated from actual daily closing prices under the assumptions below; taxes, dividends, slippage and bid-ask spreads are only partly reflected. Investment decisions and their outcomes are your own responsibility.",
+    btSrcB: "Data source: Financial Services Commission (data.go.kr OpenAPI · Stock Price Info daily closing prices)",
+    btSrc1: "· Used under KOGL Type 1 (attribution · commercial use permitted). The built-in data holds real daily closing prices at the time of collection.",
+    btSrc2: "· Moving-average and RSI signals are computed on closing prices and assumed to trade at the same day's close. When trading costs are on, a buy costs 0.015% and a sell 0.20%.",
+    btSrc3: "· The equal-weight portfolio is an index assuming equal investment in the 15 stocks every day (average of constituent daily returns).",
+    btSrc4: "· Dividends and distributions are not included. Past performance does not guarantee future returns."
   };
   var ATTR_EN = {
     marketSwitch: { "aria-label": "Market switch" },
@@ -840,7 +983,11 @@
     sheetClose: { "aria-label": "Close" },
     fxDir: { "aria-label": "Conversion direction" },
     fxCur: { "aria-label": "Select currency" },
-    fxAmount: { "aria-label": "Enter amount" }
+    fxAmount: { "aria-label": "Enter amount" },
+    btStock: { "aria-label": "Select stock" },
+    btStrategyChips: { "aria-label": "Select strategy" },
+    btPeriodChips: { "aria-label": "Select period" },
+    btAmountChips: { "aria-label": "Select initial investment" }
   };
   function applyStaticLang(){
     var els = document.querySelectorAll("[data-i18n]");
@@ -3188,24 +3335,585 @@
       if(!silent) toast(loc("외부 뉴스 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external news JSON; using built-in data"));
     });
   }
+  /* ───────────────────────── 백테스트 실험실 (실제 일별 종가) ───────────────────────── */
+  var BT_DATA = { meta: {}, dates: [], stocks: [] };
+  try{
+    var btEl = document.getElementById("backtest-data");
+    if(btEl && btEl.textContent.trim()) BT_DATA = JSON.parse(btEl.textContent);
+  }catch(e){ BT_DATA = { meta: {}, dates: [], stocks: [] }; }
+  var BT_META = BT_DATA.meta || {};
+  var BT_DATES = BT_DATA.dates || [];
+  var BT_STOCKS = BT_DATA.stocks || [];
+  var BT_SOURCE_MODE = "내장 데이터";
+  var BT_BUY_FEE = ((BT_META.costs && BT_META.costs.buyPct != null) ? BT_META.costs.buyPct : 0.015) / 100;
+  var BT_SELL_FEE = ((BT_META.costs && BT_META.costs.sellPct != null) ? BT_META.costs.sellPct : 0.20) / 100;
+  var BT_WARMUP = 60;   // MA 20/60 계산에 필요한 최소 60거래일(지표 준비 기간)
+  var BT_TRADE_LIMIT = 20;
+
+  var BT_STRATEGIES = [
+    { id: "bh", shortKo: "단순 보유", shortEn: "Buy & Hold",
+      nameKo: "단순 보유 (Buy & Hold)", nameEn: "Buy & Hold",
+      descKo: "기간 첫날 한 번 사서 마지막 날까지 그대로 들고 있는 기준선입니다.",
+      descEn: "Buy once on the first day and hold to the end — the baseline for comparison." },
+    { id: "ma520", shortKo: "MA 5/20", shortEn: "MA 5/20",
+      nameKo: "이동평균 골든크로스 (5일 / 20일)", nameEn: "MA Golden Cross (5 / 20)",
+      descKo: "5일 평균 종가가 20일 평균보다 높으면 보유하고, 낮으면 현금으로 기다립니다.",
+      descEn: "Hold while the 5-day average close is above the 20-day average; stay in cash otherwise." },
+    { id: "ma2060", shortKo: "MA 20/60", shortEn: "MA 20/60",
+      nameKo: "이동평균 골든크로스 (20일 / 60일)", nameEn: "MA Golden Cross (20 / 60)",
+      descKo: "20일 평균 종가가 60일 평균보다 높으면 보유하고, 낮으면 현금으로 기다립니다. 신호가 느린 대신 매매가 적습니다.",
+      descEn: "Hold while the 20-day average is above the 60-day average; stay in cash otherwise. Slower signal, fewer trades." },
+    { id: "rsi", shortKo: "RSI 14", shortEn: "RSI 14",
+      nameKo: "RSI 과매도 매수 / 과매수 매도 (14일 · 30 이하 / 70 이상)", nameEn: "RSI Oversold Buy / Overbought Sell (14 · ≤30 / ≥70)",
+      descKo: "RSI(14)가 30 이하로 내려오면 사고, 70 이상으로 올라가면 팝니다.",
+      descEn: "Buy when RSI(14) drops to 30 or below; sell when it rises to 70 or above." },
+    { id: "dca", shortKo: "적립식 DCA", shortEn: "Monthly DCA",
+      nameKo: "월초 적립식 분할매수 (DCA)", nameEn: "Monthly Dollar-Cost Averaging (DCA)",
+      descKo: "초기 투자금을 기간 안의 매달 첫 거래일에 똑같이 나눠 사고, 아직 안 쓴 돈은 현금으로 둡니다.",
+      descEn: "Split the initial amount equally and buy on the first trading day of each month; unspent money stays in cash." }
+  ];
+  var BT_PERIODS = [
+    { id: "3m", months: 3, nameKo: "3개월", nameEn: "3M" },
+    { id: "6m", months: 6, nameKo: "6개월", nameEn: "6M" },
+    { id: "1y", months: 12, nameKo: "1년", nameEn: "1Y" },
+    { id: "all", months: 0, nameKo: "전체", nameEn: "All" }
+  ];
+  var BT_AMOUNTS = [1000000, 5000000, 10000000, 30000000];
+  var btState = {
+    stock: (BT_STOCKS[0] ? BT_STOCKS[0].code : "PORTFOLIO"),
+    strategy: "ma520", period: "1y", amount: 10000000, fee: true
+  };
+  var btPortfolio = null;
+
+  function btStrategy(id){
+    for(var i = 0; i < BT_STRATEGIES.length; i++) if(BT_STRATEGIES[i].id === id) return BT_STRATEGIES[i];
+    return BT_STRATEGIES[0];
+  }
+  function btPeriod(id){
+    for(var i = 0; i < BT_PERIODS.length; i++) if(BT_PERIODS[i].id === id) return BT_PERIODS[i];
+    return BT_PERIODS[2];
+  }
+  function btPortfolioSeries(){
+    if(btPortfolio) return btPortfolio;
+    var n = BT_DATES.length;
+    if(n < 2 || !BT_STOCKS.length) return null;
+    var comp = BT_STOCKS.filter(function(s){ return s.close && s.close.length === n; });
+    if(!comp.length) return null;
+    // 동일비중 포트폴리오 지수: 매일 구성 종목 수익률의 평균을 복리로 이어 붙인 지수(기준 1,000)
+    var idx = [1000];
+    for(var i = 1; i < n; i++){
+      var r = 0;
+      for(var j = 0; j < comp.length; j++){
+        var a = comp[j].close[i - 1], b = comp[j].close[i];
+        r += (a > 0 ? (b / a - 1) : 0);
+      }
+      idx.push(idx[i - 1] * (1 + r / comp.length));
+    }
+    btPortfolio = { code: "PORTFOLIO", name: "Portfolio", market: "PORT", close: idx, isIndex: true, components: comp.length };
+    return btPortfolio;
+  }
+  function btSeriesName(s){
+    if(!s) return "";
+    if(s.code === "PORTFOLIO") return loc("대표 " + s.components + "종목 동일비중 포트폴리오", "Equal-weight portfolio of " + s.components + " stocks");
+    return s.name;
+  }
+  function btSelectedSeries(){
+    if(btState.stock === "PORTFOLIO") return btPortfolioSeries();
+    for(var i = 0; i < BT_STOCKS.length; i++) if(BT_STOCKS[i].code === btState.stock) return BT_STOCKS[i];
+    return BT_STOCKS[0] || null;
+  }
+  function btSMA(arr, i, win){
+    if(i < win - 1) return null;
+    var s = 0;
+    for(var k = i - win + 1; k <= i; k++) s += arr[k];
+    return s / win;
+  }
+  function btRSISeries(closes, win){
+    var out = new Array(closes.length);
+    for(var z = 0; z < closes.length; z++) out[z] = null;
+    if(closes.length <= win) return out;
+    var g = 0, l = 0, i, d;
+    for(i = 1; i <= win; i++){ d = closes[i] - closes[i - 1]; if(d > 0) g += d; else l -= d; }
+    var ag = g / win, al = l / win;
+    out[win] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    for(i = win + 1; i < closes.length; i++){
+      d = closes[i] - closes[i - 1];
+      ag = (ag * (win - 1) + Math.max(d, 0)) / win;
+      al = (al * (win - 1) + Math.max(-d, 0)) / win;
+      out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    }
+    return out;
+  }
+  function btSubMonths(dateStr, months){
+    var p = String(dateStr).split("-");
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+    var dt = new Date(Date.UTC(y, m - months, 1));
+    var lastDay = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
+    dt.setUTCDate(Math.min(d, lastDay));
+    var mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+    return dt.getUTCFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
+  }
+  function btDotDate(s){ return String(s || "").replace(/-/g, "."); }
+  function btWindow(periodId){
+    var n = BT_DATES.length;
+    if(!n) return { start: 0, end: -1 };
+    var per = btPeriod(periodId), start = 0;
+    if(per && per.months > 0){
+      var from = btSubMonths(BT_DATES[n - 1], per.months);
+      while(start < n && BT_DATES[start] < from) start++;
+    }
+    // 지표 준비 기간(60거래일)을 확보할 수 있으면 그 지점부터, 데이터가 짧으면 최소 20거래일을 남긴다
+    if(start < BT_WARMUP) start = Math.min(BT_WARMUP, Math.max(0, n - 20));
+    if(n - start < 20) start = Math.max(0, n - 20);
+    return { start: start, end: n - 1 };
+  }
+  function btSimulate(series, strategyId, startIdx, amount, fee){
+    var closes = series.close, n = closes.length, end = n - 1;
+    var buyFee = fee ? BT_BUY_FEE : 0, sellFee = fee ? BT_SELL_FEE : 0;
+    var cash = amount, shares = 0, openCost = 0;
+    var equity = new Array(n);
+    for(var z = 0; z < n; z++) equity[z] = null;
+    var trades = [], wins = 0, roundTrips = 0, holdingIdx = -1;
+    var smaF = null, smaL = null, rsi = null, wf = 0, wl = 0, i;
+    if(strategyId === "ma520" || strategyId === "ma2060"){
+      wf = (strategyId === "ma520") ? 5 : 20;
+      wl = (strategyId === "ma520") ? 20 : 60;
+      smaF = new Array(n); smaL = new Array(n);
+      for(i = 0; i < n; i++){ smaF[i] = btSMA(closes, i, wf); smaL[i] = btSMA(closes, i, wl); }
+    } else if(strategyId === "rsi"){
+      rsi = btRSISeries(closes, 14);
+    }
+    var dcaMap = {}, dcaTranche = 0, tranches = [];
+    if(strategyId === "dca"){
+      var dcaDays = [];
+      for(var j = startIdx; j <= end; j++){
+        if(j === startIdx || BT_DATES[j].slice(0, 7) !== BT_DATES[j - 1].slice(0, 7)) dcaDays.push(j);
+      }
+      dcaTranche = dcaDays.length ? amount / dcaDays.length : 0;
+      for(var q = 0; q < dcaDays.length; q++) dcaMap[dcaDays[q]] = dcaTranche;
+    }
+    function buy(t, spend){
+      var px = closes[t];
+      if(!(px > 0) || !(spend > 0)) return;
+      var sh = spend * (1 - buyFee) / px;
+      cash -= spend;
+      shares += sh;
+      openCost += spend;
+      if(holdingIdx < 0) holdingIdx = t;
+      trades.push({ i: t, date: BT_DATES[t], side: "buy", price: px, ret: null });
+      if(strategyId === "dca") tranches.push({ i: t, spend: spend, shares: sh });
+    }
+    function sell(t){
+      if(!(shares > 0)) return;
+      var px = closes[t];
+      var proceeds = shares * px * (1 - sellFee);
+      var ret = openCost > 0 ? proceeds / openCost - 1 : 0;
+      cash += proceeds;
+      trades.push({ i: t, date: BT_DATES[t], side: "sell", price: px, ret: ret });
+      roundTrips++;
+      if(ret > 0) wins++;
+      shares = 0; openCost = 0; holdingIdx = -1;
+    }
+    for(var t = startIdx; t <= end; t++){
+      if(strategyId === "bh"){
+        if(t === startIdx && shares === 0) buy(t, cash);
+      } else if(strategyId === "ma520" || strategyId === "ma2060"){
+        var sig = (smaF[t] != null && smaL[t] != null) ? (smaF[t] > smaL[t]) : null;
+        if(sig === true && shares === 0) buy(t, cash);
+        else if(sig === false && shares > 0) sell(t);
+      } else if(strategyId === "rsi"){
+        var rv = rsi[t];
+        if(rv != null && rv <= 30 && shares === 0) buy(t, cash);
+        else if(rv != null && rv >= 70 && shares > 0) sell(t);
+      } else if(strategyId === "dca"){
+        if(dcaMap[t] != null && cash > 0) buy(t, Math.min(dcaMap[t], cash));
+      }
+      equity[t] = cash + shares * closes[t];
+    }
+    // 적립식: 매수 건별로 최종 종가 기준 평가 수익률을 붙인다 (아직 안 판 주식이므로 매도 비용은 빼지 않음)
+    var dcaWins = 0;
+    if(strategyId === "dca"){
+      for(var k = 0; k < tranches.length; k++){
+        var tr = tranches[k];
+        var r2 = tr.spend > 0 ? (tr.shares * closes[end]) / tr.spend - 1 : 0;
+        if(r2 > 0) dcaWins++;
+        for(var k2 = 0; k2 < trades.length; k2++){
+          if(trades[k2].i === tr.i && trades[k2].side === "buy") trades[k2].ret = r2;
+        }
+      }
+    }
+    var finalValue = equity[end];
+    // 최대 낙폭 (MDD): 일별 평가금의 고점 대비 최대 하락률
+    var peak = equity[startIdx], mdd = 0;
+    for(var m = startIdx; m <= end; m++){
+      var e = equity[m];
+      if(e > peak) peak = e;
+      if(peak > 0){
+        var dd = e / peak - 1;
+        if(dd < mdd) mdd = dd;
+      }
+    }
+    var buyCount = 0, sellCount = 0;
+    for(var b = 0; b < trades.length; b++){ if(trades[b].side === "buy") buyCount++; else sellCount++; }
+    return {
+      series: series, strategy: strategyId, startIdx: startIdx, endIdx: end, amount: amount,
+      equity: equity, trades: trades, finalValue: finalValue,
+      totalReturn: amount > 0 ? (finalValue / amount - 1) : 0,
+      mdd: mdd, buyCount: buyCount, sellCount: sellCount, roundTrips: roundTrips, wins: wins,
+      winRate: (strategyId === "dca") ? (tranches.length ? dcaWins / tranches.length : null) :
+               (roundTrips ? wins / roundTrips : null),
+      winBase: (strategyId === "dca") ? tranches.length : roundTrips,
+      holding: shares > 0
+    };
+  }
+  function btCompactWon(v){
+    if(!isNum(v)) return "–";
+    if(isEn()){
+      if(Math.abs(v) >= 1e6) return "₩" + fmt(v / 1e6, 1) + "M";
+      if(Math.abs(v) >= 1e3) return "₩" + fmt(v / 1e3, 0) + "K";
+      return "₩" + fmt(v, 0);
+    }
+    if(Math.abs(v) >= 1e8) return fmt(v / 1e8, 2) + "억";
+    if(Math.abs(v) >= 1e4) return fmt(v / 1e4, 0) + "만";
+    return fmt(v, 0);
+  }
+  function btPctText(v){
+    if(!isNum(v)) return "–";
+    if(Math.abs(v) < 0.005) return "0.00%";
+    return (v > 0 ? "+" : "") + fmt(v, 2) + "%";
+  }
+  function btKpi(label, valueHtml, cls, sub){
+    return '<div class="kpi"><div class="k">' + esc(label) + '</div><div class="v' + (cls ? " " + cls : "") + '">' + valueHtml + '</div><div class="sub">' + esc(sub || "") + '</div></div>';
+  }
+  function renderBtControls(){
+    var sel = document.getElementById("btStock");
+    if(sel){
+      var pf = btPortfolioSeries();
+      var opts = "";
+      if(pf) opts += '<option value="PORTFOLIO">★ ' + esc(loc("대표 " + pf.components + "종목 동일비중 포트폴리오", "Equal-weight portfolio of " + pf.components + " stocks")) + '</option>';
+      for(var i = 0; i < BT_STOCKS.length; i++){
+        var s = BT_STOCKS[i];
+        opts += '<option value="' + esc(s.code) + '">' + esc(s.name) + ' (' + esc(s.code) + ' · ' + esc(s.market) + ')</option>';
+      }
+      sel.innerHTML = opts;
+      sel.value = btState.stock;
+      if(sel.value !== btState.stock && BT_STOCKS.length){ btState.stock = BT_STOCKS[0].code; sel.value = btState.stock; }
+    }
+    var el = document.getElementById("btStrategyChips");
+    if(el){
+      var h = "";
+      for(var j = 0; j < BT_STRATEGIES.length; j++){
+        var st = BT_STRATEGIES[j];
+        h += '<button type="button" class="bt-chip" role="tab" data-btstrat="' + st.id + '" aria-selected="' + (btState.strategy === st.id) + '">' + esc(isEn() ? st.shortEn : st.shortKo) + '</button>';
+      }
+      el.innerHTML = h;
+    }
+    var pel = document.getElementById("btPeriodChips");
+    if(pel){
+      var ph = "";
+      for(var k = 0; k < BT_PERIODS.length; k++){
+        var p = BT_PERIODS[k];
+        ph += '<button type="button" class="bt-chip" role="tab" data-btperiod="' + p.id + '" aria-selected="' + (btState.period === p.id) + '">' + esc(isEn() ? p.nameEn : p.nameKo) + '</button>';
+      }
+      pel.innerHTML = ph;
+    }
+    var ael = document.getElementById("btAmountChips");
+    if(ael){
+      var ah = "";
+      for(var a = 0; a < BT_AMOUNTS.length; a++){
+        var am = BT_AMOUNTS[a];
+        var lbl = btCompactWon(am);
+        ah += '<button type="button" class="bt-chip" data-btamount="' + am + '" aria-selected="' + (btState.amount === am) + '">' + esc(lbl) + '</button>';
+      }
+      ael.innerHTML = ah;
+    }
+    var fe = document.getElementById("btFee");
+    if(fe) fe.checked = !!btState.fee;
+    var sd = document.getElementById("btStratDesc");
+    if(sd){
+      var cur = btStrategy(btState.strategy);
+      sd.innerHTML = '<b>' + esc(isEn() ? cur.nameEn : cur.nameKo) + '</b> — ' + esc(isEn() ? cur.descEn : cur.descKo);
+    }
+  }
+  function renderBtKpis(res, bench, win){
+    var host = document.getElementById("btKpis");
+    if(!host) return;
+    var days = win.end - win.start + 1;
+    var tr = res.totalReturn * 100, br = bench.totalReturn * 100, ex = tr - br;
+    var finalHtml = isEn() ? ("₩" + fmt(res.finalValue, 0)) : (fmt(res.finalValue, 0) + '<small>원</small>');
+    var cards = [];
+    cards.push(btKpi(loc("최종 평가금", "Final value"), finalHtml, "",
+      loc(btCompactWon(res.amount) + "원 시작 · " + days + "거래일", btCompactWon(res.amount) + " start · " + days + " days")));
+    cards.push(btKpi(loc("총 수익률", "Total return"), esc(btPctText(tr)), signClass(tr),
+      loc("단순 보유 " + btPctText(br), "Buy & Hold " + btPctText(br))));
+    cards.push(btKpi(loc("단순 보유 대비", "vs Buy & Hold"), esc(btPctText(ex) + (isEn() ? "pp" : "p")), signClass(ex),
+      res.strategy === "bh" ? loc("기준선과 같은 전략", "Same as the baseline") : loc("초과수익 (단순 보유 대비)", "Excess return vs B&H")));
+    cards.push(btKpi(loc("최대 낙폭 (MDD)", "Max drawdown (MDD)"), esc(fmt(res.mdd * 100, 2) + "%"), res.mdd < -0.00005 ? "down" : "flat",
+      loc("고점 대비 최대 하락", "Largest peak-to-trough drop")));
+    cards.push(btKpi(loc("매매 횟수", "Trades"), esc(String(res.trades.length)) + (isEn() ? "" : "<small>회</small>"), "",
+      loc("매수 " + res.buyCount + " · 매도 " + res.sellCount + (res.holding ? " · 보유 중" : ""), "Buy " + res.buyCount + " · Sell " + res.sellCount + (res.holding ? " · Holding" : ""))));
+    var wr = res.winRate == null ? null : res.winRate * 100;
+    var wrSub = res.winRate == null ? loc("매도 없음", "No sells") :
+      (res.strategy === "dca" ? loc("매달 매수 " + res.winBase + "건 중 수익", res.winBase + " monthly buys in profit") :
+        loc("매도 " + res.winBase + "건 중 " + res.wins + "건 수익", res.wins + " of " + res.winBase + " sells in profit"));
+    cards.push(btKpi(loc("승률", "Win rate"), wr == null ? "–" : esc(fmt(wr, 1) + "%"), wr == null ? "flat" : signClass(wr - 50),
+      wrSub));
+    host.innerHTML = cards.join("");
+  }
+  function btAxisWon(v){
+    if(!isNum(v)) return "";
+    var s = btCompactWon(v);
+    return s.replace(/\.0+(?=[^0-9]|$)/, "");
+  }
+  function btChartSVG(res, bench){
+    var host = document.getElementById("btChart");
+    if(!host) return;
+    var W = Math.max(300, Math.floor(host.clientWidth || 340));
+    var H = 240;
+    var padL = 56, padR = 12, padT = 12, padB = 26;
+    var start = res.startIdx, end = res.endIdx, n = end - start + 1;
+    var sEq = res.equity, bEq = bench.equity;
+    if(n < 2){ host.innerHTML = ""; return; }
+    var min = Infinity, max = -Infinity, i;
+    for(i = start; i <= end; i++){
+      var a = sEq[i], b = bEq[i];
+      if(isNum(a)){ if(a < min) min = a; if(a > max) max = a; }
+      if(isNum(b)){ if(b < min) min = b; if(b > max) max = b; }
+    }
+    if(!isFinite(min) || !isFinite(max)){ host.innerHTML = ""; return; }
+    if(max === min){ max = min + 1; }
+    var pad = (max - min) * 0.08;
+    min = Math.max(0, min - pad); max = max + pad;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    function X(idx){ return padL + plotW * ((idx - start) / (n - 1)); }
+    function Y(v){ return padT + plotH * (1 - (v - min) / (max - min)); }
+    function path(eq){
+      var d = "";
+      for(var p = start; p <= end; p++){
+        var v = eq[p];
+        if(!isNum(v)) continue;
+        d += (d ? " L" : "M") + X(p).toFixed(1) + " " + Y(v).toFixed(1);
+      }
+      return d;
+    }
+    var grid = "", TICKS = 4;
+    for(var g = 0; g <= TICKS; g++){
+      var gv = min + (max - min) * g / TICKS;
+      var gy = Y(gv);
+      grid += '<line class="bt-gridline" x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '"/>' +
+        '<text class="bt-axtext" x="' + (padL - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + esc(btAxisWon(gv)) + '</text>';
+    }
+    var xl = "";
+    var ticks = [start, start + Math.floor((n - 1) / 2), end];
+    for(var t = 0; t < ticks.length; t++){
+      var ti = ticks[t];
+      var anchor = (t === 0) ? "start" : ((t === ticks.length - 1) ? "end" : "middle");
+      xl += '<text class="bt-axtext" x="' + X(ti).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '">' + esc(btDotDate(BT_DATES[ti])) + '</text>';
+    }
+    var svg = '<svg class="bt-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(loc("누적 자산 비교 차트", "Cumulative asset comparison chart")) + '">' +
+      grid +
+      '<path class="bt-line-bh" d="' + path(bEq) + '"/>' +
+      '<path class="bt-line-strat" d="' + path(sEq) + '"/>' +
+      '<circle class="bt-dot-bh" cx="' + X(end).toFixed(1) + '" cy="' + Y(bEq[end]).toFixed(1) + '" r="3.2"/>' +
+      '<circle class="bt-dot-strat" cx="' + X(end).toFixed(1) + '" cy="' + Y(sEq[end]).toFixed(1) + '" r="3.8"/>' +
+      xl +
+      '</svg>';
+    host.innerHTML = svg;
+  }
+  function renderBtTrades(res){
+    var tbl = document.getElementById("btTrades");
+    var cnt = document.getElementById("btTradesCount");
+    if(!tbl) return;
+    var all = res.trades;
+    if(cnt) cnt.textContent = loc("총 " + all.length + "건", all.length + " total");
+    if(!all.length){
+      tbl.innerHTML = '<div class="bt-empty">' + loc("이 기간에는 매매가 없었습니다 (계속 현금).", "No trades in this period (stayed in cash).") + '</div>';
+      return;
+    }
+    var isIdx = !!res.series.isIndex;
+    var list = all.slice().reverse().slice(0, BT_TRADE_LIMIT);
+    var rows = "";
+    for(var i = 0; i < list.length; i++){
+      var t = list[i];
+      var side = t.side === "buy" ? loc("매수", "Buy") : loc("매도", "Sell");
+      var retTxt = "–", retCls = "flat";
+      if(t.ret != null){
+        var rp = t.ret * 100;
+        retTxt = esc(btPctText(rp));
+        retCls = signClass(rp);
+      }
+      var pxTxt = isIdx ? (loc("지수 ", "Index ") + fmt(t.price, 2)) : won(t.price);
+      rows += '<tr><td>' + esc(btDotDate(t.date)) + '</td><td><span class="bt-side ' + t.side + '">' + side + '</span></td><td class="num">' + esc(pxTxt) + '</td><td class="num ' + retCls + '">' + retTxt + '</td></tr>';
+    }
+    var more = all.length > BT_TRADE_LIMIT ? '<div class="bt-more">' + loc("최근 " + BT_TRADE_LIMIT + "건만 표시 (전체 " + all.length + "건)", "Showing the latest " + BT_TRADE_LIMIT + " of " + all.length + " trades") + '</div>' : "";
+    var dcaNote = res.strategy === "dca" ? '<div class="bt-more">' + loc("적립식은 매수 건마다 최종 종가 기준 평가 수익률을 표시합니다.", "For DCA, each buy shows its return evaluated at the final close.") + '</div>' : "";
+    tbl.innerHTML = '<table class="bt-table"><thead><tr><th>' + loc("날짜", "Date") + '</th><th>' + loc("구분", "Side") + '</th><th class="num">' + (isIdx ? loc("지수", "Index") : loc("가격(종가)", "Price (close)")) + '</th><th class="num">' + loc("수익률", "Return") + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + more + dcaNote;
+  }
+  function renderBtExpl(res, bench, win){
+    var el = document.getElementById("btExpl");
+    if(!el) return;
+    var st = btStrategy(btState.strategy);
+    var sName = btSeriesName(res.series);
+    var days = win.end - win.start + 1;
+    var period = btDotDate(BT_DATES[win.start]) + " ~ " + btDotDate(BT_DATES[win.end]);
+    var title = loc(st.nameKo + " · " + sName + " · " + period + " (" + days + "거래일)", st.nameEn + " · " + sName + " · " + period + " (" + days + " trading days)");
+    var lines = [];
+    lines.push(loc("규칙: " + st.descKo, "Rule: " + st.descEn));
+    lines.push(loc(
+      "가정: 신호는 종가로 계산해 같은 날 종가에 매수·매도 · 거래 비용 " + (btState.fee ? "반영(매수 0.015% · 매도 0.20%)" : "미반영") + " · 배당 미반영 · 최대 낙폭(MDD)은 고점 대비 최대 하락폭",
+      "Assumptions: signals are computed on closes and traded at the same day's close · trading costs " + (btState.fee ? "on (buy 0.015% · sell 0.20%)" : "off") + " · dividends excluded · MDD is the largest peak-to-trough decline"));
+    if(btState.strategy === "dca"){
+      lines.push(loc("적립식 승률: 매달 매수한 건 중 최종 종가에서 수익인 비율. 비교선(단순 보유)은 같은 돈을 첫날 한 번에 산 경우입니다.",
+        "DCA win rate: share of monthly buys in profit at the final close. The Buy & Hold line invests the same amount once on the first day."));
+    } else if(btState.strategy === "bh"){
+      lines.push(loc("단순 보유는 다른 전략과 비교하는 기준선이라 초과수익이 0입니다.", "Buy & Hold is the baseline, so its excess return is 0."));
+    } else {
+      lines.push(loc("승률: 매도가 완료된 매매 중 수익이 난 비율(거래 비용 반영). 비교선(단순 보유)은 같은 돈을 첫날 한 번에 사서 끝까지 들고 있는 경우입니다.",
+        "Win rate: share of completed sells that ended in profit (trading costs included). The Buy & Hold line invests the same amount once on the first day and holds to the end."));
+    }
+    lines.push(loc("과거 데이터로 계산한 모의 실험 결과이며, 미래 수익을 보장하지 않습니다. 투자 참고·학습용입니다.",
+      "Simulated results from past data. Past performance does not guarantee future returns. For reference and learning only."));
+    var html = '<b>' + esc(title) + '</b>';
+    for(var i = 0; i < lines.length; i++) html += '<div class="bt-expl-line">' + esc(lines[i]) + '</div>';
+    el.innerHTML = html;
+  }
+  function paintBtMeta(){
+    renderBtBanner();
+    if(mode === "bt"){
+      var el = document.getElementById("asof");
+      if(el) el.textContent = loc("일별 종가 " + (BT_META.from || "–") + " ~ " + (BT_META.to || "–") + " · " + BT_DATES.length + "거래일",
+        "Daily close " + (BT_META.from || "–") + " ~ " + (BT_META.to || "–") + " · " + BT_DATES.length + " days");
+    }
+  }
+  function renderBtBanner(){
+    var el = document.getElementById("btBanner");
+    if(!el) return;
+    var cnt = BT_STOCKS.length;
+    if(isEn()){
+      el.innerHTML = '<b>🧪 Backtest Lab</b> · Real daily closes of ' + cnt + ' stocks (' + (BT_META.from || "–") + " ~ " + (BT_META.to || "–") + ') · FSC Stock Price Info OpenAPI · For reference only';
+    } else {
+      el.innerHTML = '<b>🧪 백테스트 실험실</b> · 실제 일별 종가 ' + cnt + '종목 (' + (BT_META.from || "–") + ' ~ ' + (BT_META.to || "–") + ') · 출처: 금융위원회 주식시세정보 OpenAPI · 투자 참고용';
+    }
+  }
+  function paintBtDataLine(){
+    var el = document.getElementById("btDataLine");
+    if(!el) return;
+    el.innerHTML =
+      '<span class="pill">' + loc("기간 ", "Period ") + esc(String(BT_META.from || "–")) + " ~ " + esc(String(BT_META.to || "–")) + '</span>' +
+      '<span class="pill">' + loc(BT_DATES.length + "거래일 · " + BT_STOCKS.length + "종목", BT_DATES.length + " trading days · " + BT_STOCKS.length + " stocks") + '</span>' +
+      '<span class="pill">' + loc("거래 비용 ", "Costs ") + (btState.fee ? loc("반영", "on") : loc("미반영", "off")) + '</span>' +
+      '<span class="pill">' + loc("갱신 ", "Updated ") + esc(String(BT_META.generatedAtKst || "–")) + ' KST</span>' +
+      '<span class="pill">' + loc("출처: 금융위원회 주식시세정보 (공공데이터포털)", "Source: FSC Stock Price Info (data.go.kr)") + '</span>' +
+      '<span class="pill">' + esc(sourceModeText(BT_SOURCE_MODE)) + '</span>';
+  }
+  function renderBtAll(){
+    var host = document.getElementById("btView");
+    if(!BT_DATES.length || !BT_STOCKS.length){
+      var kp = document.getElementById("btKpis");
+      if(kp) kp.innerHTML = '<div class="bt-empty">' + loc("백테스트 데이터를 불러오지 못했습니다.", "Could not load backtest data.") + '</div>';
+      return;
+    }
+    renderBtBanner();
+    renderBtControls();
+    var series = btSelectedSeries();
+    if(!series) return;
+    var win = btWindow(btState.period);
+    var res = btSimulate(series, btState.strategy, win.start, btState.amount, btState.fee);
+    var bench = (btState.strategy === "bh") ? res : btSimulate(series, "bh", win.start, btState.amount, btState.fee);
+    var lg = document.getElementById("btLegendStrat");
+    if(lg){
+      var st = btStrategy(btState.strategy);
+      lg.textContent = (isEn() ? st.nameEn : st.nameKo) + " · " + btSeriesName(series);
+    }
+    var rg = document.getElementById("btChartRange");
+    if(rg) rg.textContent = btDotDate(BT_DATES[win.start]) + " ~ " + btDotDate(BT_DATES[win.end]) + " · " + (win.end - win.start + 1) + loc("거래일", " days");
+    renderBtKpis(res, bench, win);
+    btChartSVG(res, bench);
+    renderBtTrades(res);
+    renderBtExpl(res, bench, win);
+    paintBtDataLine();
+    paintBtMeta();
+    return { res: res, bench: bench, win: win };
+  }
+  function mergeExternalBt(json){
+    if(!json || !json.dates || !json.dates.length || !json.stocks || !json.stocks.length) return false;
+    BT_DATA = json; BT_META = json.meta || {}; BT_DATES = json.dates || []; BT_STOCKS = json.stocks || [];
+    BT_BUY_FEE = ((BT_META.costs && BT_META.costs.buyPct != null) ? BT_META.costs.buyPct : 0.015) / 100;
+    BT_SELL_FEE = ((BT_META.costs && BT_META.costs.sellPct != null) ? BT_META.costs.sellPct : 0.20) / 100;
+    btPortfolio = null;
+    return true;
+  }
+  function tryExternalBt(silent){
+    if(!window.fetch || location.protocol === "file:") return;
+    fetch("backtest_data.json", { cache: "no-store" }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(json){
+      var embedded = BT_META.generatedAtKst || "";
+      var ext = (json.meta || {}).generatedAtKst || "";
+      if(ext && ext !== embedded && mergeExternalBt(json)){
+        BT_SOURCE_MODE = "외부 JSON 연동";
+        if(mode === "bt") renderBtAll();
+        toast(loc("백테스트 데이터를 최신으로 갱신했습니다 (" + ext + ")", "Updated backtest data (" + ext + ")"));
+      } else if(!silent){
+        toast(loc("이미 최신 백테스트 데이터입니다", "Backtest data is already up to date"));
+      }
+    }).catch(function(){
+      if(!silent) toast(loc("외부 백테스트 JSON을 읽을 수 없어 내장 데이터를 씁니다", "Could not load external backtest JSON; using built-in data"));
+    });
+  }
+  function bindBtChips(id, attr, apply){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("click", function(e){
+      var node = e.target;
+      while(node && node !== el && !(node.getAttribute && node.getAttribute("data-" + attr) != null)) node = node.parentNode;
+      if(!node || node === el) return;
+      apply(node.getAttribute("data-" + attr));
+      renderBtAll();
+    });
+  }
+  function initBt(){
+    var sel = document.getElementById("btStock");
+    if(sel) sel.addEventListener("change", function(){ btState.stock = sel.value; renderBtAll(); });
+    bindBtChips("btStrategyChips", "btstrat", function(v){ btState.strategy = btStrategy(v).id; });
+    bindBtChips("btPeriodChips", "btperiod", function(v){ btState.period = btPeriod(v).id; });
+    bindBtChips("btAmountChips", "btamount", function(v){
+      var n = parseInt(v, 10);
+      if(BT_AMOUNTS.indexOf(n) >= 0) btState.amount = n;
+    });
+    var fe = document.getElementById("btFee");
+    if(fe) fe.addEventListener("change", function(){ btState.fee = !!fe.checked; renderBtAll(); });
+    var rsz = null;
+    window.addEventListener("resize", function(){
+      if(mode !== "bt" || !btChartSVG) return;
+      clearTimeout(rsz);
+      rsz = setTimeout(function(){ if(mode === "bt") renderBtAll(); }, 160);
+    });
+    renderBtAll();
+    tryExternalBt(true);
+  }
+
   function brandTitleFor(m){
     if(m === "us") return loc("미국주식 퀀트", "US Stock Quant");
     if(m === "crypto") return loc("코인 퀀트", "Crypto Quant");
     if(m === "disc") return loc("공식 공시", "Official Filings");
     if(m === "fx") return loc("환율·거시지표", "FX & Macro");
     if(m === "news") return loc("경제 뉴스", "Economy News");
+    if(m === "bt") return loc("백테스트 실험실", "Backtest Lab");
     return loc("국내주식 퀀트", "KR Stock Quant");
   }
   function setMode(m){
-    mode = (m === "us") ? "us" : (m === "crypto" ? "crypto" : (m === "disc" ? "disc" : (m === "fx" ? "fx" : (m === "news" ? "news" : "kr"))));
-    var isUs = mode === "us", isCoin = mode === "crypto", isDisc = mode === "disc", isFx = mode === "fx", isNews = mode === "news";
-    document.getElementById("krControls").hidden = isUs || isCoin || isDisc || isFx || isNews;
-    document.getElementById("krView").hidden = isUs || isCoin || isDisc || isFx || isNews;
+    mode = (m === "us") ? "us" : (m === "crypto" ? "crypto" : (m === "disc" ? "disc" : (m === "fx" ? "fx" : (m === "news" ? "news" : (m === "bt" ? "bt" : "kr")))));
+    var isUs = mode === "us", isCoin = mode === "crypto", isDisc = mode === "disc", isFx = mode === "fx", isNews = mode === "news", isBt = mode === "bt";
+    document.getElementById("krControls").hidden = isUs || isCoin || isDisc || isFx || isNews || isBt;
+    document.getElementById("krView").hidden = isUs || isCoin || isDisc || isFx || isNews || isBt;
     document.getElementById("usView").hidden = !isUs;
     document.getElementById("cryptoView").hidden = !isCoin;
     document.getElementById("discView").hidden = !isDisc;
     document.getElementById("fxView").hidden = !isFx;
     document.getElementById("newsView").hidden = !isNews;
+    document.getElementById("btView").hidden = !isBt;
     document.getElementById("brandTitle").textContent = brandTitleFor(mode);
     Array.prototype.forEach.call(document.querySelectorAll("#marketSwitch .mkt-tab"), function(b){
       b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === mode));
@@ -3217,6 +3925,7 @@
     else if(isDisc){ renderDiscAll(); }
     else if(isFx){ renderFxAll(); }
     else if(isNews){ renderNewsAll(); }
+    else if(isBt){ renderBtAll(); }
     else { paintMeta(); renderAll(); }
     window.scrollTo(0, 0);
   }
@@ -3233,10 +3942,10 @@
   function applyDynLabels(){
     [COMPS, PRESETS, SORTS, US_COMPONENTS, US_PRESETS, US_SORTS, COIN_COMPONENTS, COIN_PRESETS, COIN_SORTS].forEach(localizeArr);
   }
-  var EN_DESC = "A quant screener built from real price and financial metrics for 110 KOSPI/KOSDAQ stocks, SEC EDGAR financial and earnings metrics for 45 US large caps, price and momentum metrics for the top 50 coins by market cap, the latest official filings from OpenDART and SEC EDGAR, FX rates and macro indicators from Frankfurter API, the ECB, the U.S. Treasury and the Bank of Korea ECOS, and economy/policy news from the Ministry of Culture, Sports and Tourism 'Policy Briefing' policy news API, U.S. Federal Reserve and U.S. SEC RSS feeds.";
+  var EN_DESC = "A quant screener built from real price and financial metrics for 110 KOSPI/KOSDAQ stocks, SEC EDGAR financial and earnings metrics for 45 US large caps, price and momentum metrics for the top 50 coins by market cap, the latest official filings from OpenDART and SEC EDGAR, FX rates and macro indicators from Frankfurter API, the ECB, the U.S. Treasury and the Bank of Korea ECOS, economy/policy news from the Ministry of Culture, Sports and Tourism 'Policy Briefing' policy news API, U.S. Federal Reserve and U.S. SEC RSS feeds, and a backtest lab that replays moving-average, RSI and monthly DCA rules on real daily closing prices of 15 representative stocks.";
   function applyLang(){
     document.documentElement.lang = isEn() ? "en" : "ko";
-    document.title = loc("국내주식·미국주식·코인·공시·환율·경제 뉴스 퀀트 스크리너", "KR & US Stocks + Crypto + Filings + FX Macro + Economy News Screener");
+    document.title = loc("국내주식·미국주식·코인·공시·환율·경제 뉴스·백테스트 퀀트 스크리너", "KR & US Stocks + Crypto + Filings + FX Macro + Economy News + Backtest Lab Screener");
     var md = document.querySelector('meta[name="description"]');
     if(md){
       if(md.__koDesc == null) md.__koDesc = md.getAttribute("content") || "";
@@ -3262,6 +3971,7 @@
     else if(mode === "disc"){ renderDiscAll(); }
     else if(mode === "fx"){ renderFxAll(); }
     else if(mode === "news"){ renderNewsAll(); }
+    else if(mode === "bt"){ renderBtAll(); }
     else { paintMeta(); renderAll(); }
   }
   function setLang(l){
@@ -3426,6 +4136,9 @@
     renderNewsAll();
     tryExternalNews(true);
 
+    /* 백테스트 실험실(실제 일별 종가) 초기화 */
+    initBt();
+
     /* 저장된 언어(기본 한국어) 적용 */
     applyLang();
 
@@ -3475,6 +4188,16 @@
       meta: function(){ return NEWS_META; },
       setSource: applyNewsSource,
       setQuery: function(v){ var qEl = document.getElementById("nQ"); if(qEl) qEl.value = v; newsState.q = v; syncNewsSearchWrap(); renderNewsChips(); renderNewsList(); },
+      setMode: setMode, mode: function(){ return mode; }, setLang: setLang
+    };
+    window.__btquant = {
+      state: btState,
+      data: function(){ return BT_DATA; },
+      window: function(){ return btWindow(btState.period); },
+      series: btSelectedSeries,
+      run: function(){ return renderBtAll(); },
+      simulate: btSimulate,
+      strategies: BT_STRATEGIES, periods: BT_PERIODS, amounts: BT_AMOUNTS,
       setMode: setMode, mode: function(){ return mode; }, setLang: setLang
     };
   }
