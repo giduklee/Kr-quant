@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>국내주식·미국주식·코인·공시·환율·경제 뉴스·백테스트 퀀트 스크리너</title>
-<meta name="description" content="코스피·코스닥 주요 110종목의 실제 시세·재무 지표, 미국 대형주 45종목의 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인의 시세·모멘텀 지표, OpenDART·SEC EDGAR 공식 공시 115건, Frankfurter API·ECB·미국 재무부의 환율·거시지표, 정책브리핑(문화체육관광부)·미국 연준·미국 SEC의 경제·증시·정책 뉴스, 실제 과거 일별 종가로 이동평균·RSI·적립식 규칙을 되짚어 보는 백테스트 실험실을 모아 보여 주는 퀀트 스크리너. 금융위원회 공공데이터포털 OpenAPI·금융감독원 OpenDART·U.S. SEC EDGAR·CoinMarketCap API 데이터로 종목과 코인, 공시, 환율, 경제 뉴스를 골라 봅니다." />
-<meta name="keywords" content="국내주식, 미국주식, 코인, 암호화폐, 비트코인, 이더리움, CoinMarketCap, 퀀트, 퀀트 스크리너, 주식 스크리너, 코스피, 코스닥, SEC, EDGAR, 10-K, 10-Q, 저평가, 고배당, 퀄리티, ROE, 모멘텀, 주식 투자, 코인 투자, 환율, 달러, 엔화, 유로, 위안, 국채금리, 기준금리, 거시지표, Frankfurter, 경제 뉴스, 정책 뉴스, 정책브리핑, 문화체육관광부, 공공누리, 연준, FOMC, SEC 보도자료, 백테스트, 백테스트 실험실, 이동평균, 골든크로스, RSI, 적립식, DCA" />
+<meta name="description" content="코스피·코스닥 주요 110종목의 실제 시세·재무 지표, 미국 대형주 45종목의 SEC EDGAR 재무·실적 지표, 시가총액 상위 50개 코인의 시세·모멘텀 지표, OpenDART·SEC EDGAR 공식 공시 115건, Frankfurter API·ECB·미국 재무부의 환율·거시지표, 정책브리핑(문화체육관광부)·미국 연준·미국 SEC의 경제·증시·정책 뉴스, 실제 과거 일별 종가로 이동평균·RSI·적립식·복합 점수 규칙과 손절·익절·하락장 쉬기·현금 안전판 리스크 관리를 되짚어 보는 백테스트 실험실을 모아 보여 주는 퀀트 스크리너. 금융위원회 공공데이터포털 OpenAPI·금융감독원 OpenDART·U.S. SEC EDGAR·CoinMarketCap API 데이터로 종목과 코인, 공시, 환율, 경제 뉴스를 골라 봅니다." />
+<meta name="keywords" content="국내주식, 미국주식, 코인, 암호화폐, 비트코인, 이더리움, CoinMarketCap, 퀀트, 퀀트 스크리너, 주식 스크리너, 코스피, 코스닥, SEC, EDGAR, 10-K, 10-Q, 저평가, 고배당, 퀄리티, ROE, 모멘텀, 주식 투자, 코인 투자, 환율, 달러, 엔화, 유로, 위안, 국채금리, 기준금리, 거시지표, Frankfurter, 경제 뉴스, 정책 뉴스, 정책브리핑, 문화체육관광부, 공공누리, 연준, FOMC, SEC 보도자료, 백테스트, 백테스트 실험실, 이동평균, 골든크로스, RSI, 적립식, DCA, 복합 점수, 리스크 관리, 손절, 익절, 최대 낙폭, MDD" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://giduklee.github.io/Kr-quant/" />
 <meta property="og:type" content="website" />
@@ -498,6 +498,63 @@
   .bt-rk.top{color:var(--accent)}
   .bt-tname{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:1px}
   .bt-comp-sel{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:6px;line-height:1.5}
+  /* ── 리스크 관리(3단계) ── */
+  .bt-risk{margin:0;background:var(--card-2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .bt-risk summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:11px 12px;font-size:14px;font-weight:800;line-height:1.35}
+  .bt-risk summary::-webkit-details-marker{display:none}
+  .bt-risk summary:after{content:"▾";font-size:12px;color:var(--ink-3);margin-left:2px;flex:none}
+  .bt-risk[open] summary:after{content:"▴"}
+  .bt-risk-title{flex:1 1 170px;min-width:0}
+  .bt-risk-title b{font-weight:800}
+  .bt-risk-title small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:1px;line-height:1.4}
+  .bt-risk-badge{flex:none;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--ink-3);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .bt-risk-badge.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  .bt-risk-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:11px}
+  .bt-risk-head{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+  .bt-risk-head .bt-risk-sub{flex:1;min-width:0;font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.5}
+  .bt-risk-reset{flex:none;padding:6px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);font-size:12px;font-weight:800;color:var(--ink-2);cursor:pointer}
+  .bt-risk-rule .bt-label{margin-bottom:6px;font-size:12px;line-height:1.45}
+  .bt-risk .bt-chip{padding:8px 11px;font-size:13px}
+  .bt-risk .bt-toggle{padding:9px 11px;align-items:flex-start}
+  .bt-risk .bt-toggle input{margin-top:1px}
+  .bt-risk .bt-toggle-text b{font-size:13.5px;line-height:1.4}
+  .bt-risk .bt-toggle-text small{font-size:11.5px;line-height:1.45;margin-top:1px}
+  .bt-risk-note{font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.6;border-top:1px dashed var(--line);padding-top:9px}
+  .bt-risk-cmp{margin-top:10px;background:var(--card);border:1px solid var(--accent);border-radius:18px;padding:12px 13px}
+  .bt-risk-cmp[hidden]{display:none}
+  .bt-risk-cmp-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+  .bt-risk-cmp-head b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .bt-risk-cmp-head span{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+  .bt-risk-cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .bt-rc{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:9px 10px;min-width:0}
+  .bt-rc.wide{grid-column:1 / -1}
+  .bt-rc-k{font-size:11.5px;font-weight:800;color:var(--ink-3)}
+  .bt-rc-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 5px;margin-top:2px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .bt-rc-before{color:var(--ink-3)}
+  .bt-rc-arrow{color:var(--ink-3);font-size:11.5px;font-weight:700}
+  .bt-rc-after.good,.bt-rc-delta.good{color:#0a8a4d}
+  .bt-rc-after.bad,.bt-rc-delta.bad{color:#c96a00}
+  .bt-rc-delta{font-size:11.5px;font-weight:800;margin-top:2px;color:var(--ink-3);line-height:1.4}
+  .bt-rc-counts{font-size:13px;font-weight:700;margin-top:2px;line-height:1.55;color:var(--ink-2)}
+  .bt-rc-counts b{color:var(--ink);font-weight:800}
+  .bt-rc-note{grid-column:1 / -1;font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.55}
+  html[data-theme="dark"] .bt-rc-after.good,html[data-theme="dark"] .bt-rc-delta.good{color:#4fd08a}
+  html[data-theme="dark"] .bt-rc-after.bad,html[data-theme="dark"] .bt-rc-delta.bad{color:#ffb454}
+  .bt-line-off{fill:none;stroke:#ff9f43;stroke-width:1.8;stroke-dasharray:2 4;stroke-linecap:round;stroke-linejoin:round}
+  .bt-dot-off{fill:#ff9f43;stroke:var(--card);stroke-width:1.5}
+  .bt-sw-off{border-top:2px dashed #ff9f43}
+  .bt-lg[hidden]{display:none}
+  .bt-side.skip{background:rgba(120,122,134,.16);color:var(--ink-2)}
+  .bt-reason{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap}
+  .bt-reason.stop{background:rgba(255,138,0,.16);color:#c96a00}
+  .bt-reason.take{background:rgba(10,138,77,.14);color:#0a8a4d}
+  .bt-reason.filter{background:rgba(120,122,134,.16);color:var(--ink-2)}
+  html[data-theme="dark"] .bt-reason.stop{color:#ffb454}
+  html[data-theme="dark"] .bt-reason.take{color:#4fd08a}
+  @media (max-width:430px){
+    .bt-rc-v{font-size:14px}
+    .bt-risk summary{font-size:13.5px;padding:10px 11px}
+  }
   @media (min-width:600px){.fx-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:760px){
     .mkt-tab .mkt-full{display:none}
@@ -820,8 +877,16 @@
       <input type="checkbox" id="btFee" checked />
       <span class="bt-toggle-text"><b data-i18n="btFeeLabel">거래 비용 반영</b><small data-i18n="btFeeSub">매수 0.015% · 매도 0.20% (수수료·거래세)</small></span>
     </label>
+    <details class="bt-risk" id="btRisk">
+      <summary class="bt-risk-sum">
+        <span class="bt-risk-title"><b data-i18n="btRiskTitle">🛡️ 리스크 관리</b><small data-i18n="btRiskTitleSub">(손절·익절·하락장 쉬기·현금 안전판)</small></span>
+        <span class="bt-risk-badge off" id="btRiskBadge">OFF</span>
+      </summary>
+      <div class="bt-risk-body" id="btRiskBody"></div>
+    </details>
   </div>
   <div class="bt-comp" id="btComposite" hidden></div>
+  <div class="bt-risk-cmp" id="btRiskCmp" hidden></div>
   <div class="kpis bt-kpis" id="btKpis"></div>
   <div class="bt-chart-card">
     <div class="bt-chart-head">
@@ -831,6 +896,7 @@
     <div class="bt-legend">
       <span class="bt-lg"><i class="bt-sw bt-sw-strat"></i><span id="btLegendStrat"></span></span>
       <span class="bt-lg"><i class="bt-sw bt-sw-bh"></i><span data-i18n="btLegendBh">단순 보유 (Buy &amp; Hold)</span></span>
+      <span class="bt-lg" id="btLegendOffWrap" hidden><i class="bt-sw bt-sw-off"></i><span id="btLegendOff" data-i18n="btLegendOff">리스크 OFF 기준선</span></span>
     </div>
     <div class="bt-chart" id="btChart"></div>
   </div>
@@ -982,6 +1048,9 @@
     btFeeSub: "Buy 0.015% · Sell 0.20% (commission & tax)",
     btChartTitle: "Cumulative Assets (strategy vs Buy & Hold)",
     btLegendBh: "Buy & Hold (baseline)",
+    btLegendOff: "Risk OFF baseline",
+    btRiskTitle: "🛡️ Risk Management",
+    btRiskTitleSub: "(Stop loss · Take profit · Bear filter · Cash buffer)",
     btTradesTitle: "Trade log",
     btDiscB: "Simulated results calculated from past data. Past performance does not guarantee future returns. For learning and reference only.",
     btDiscText: "Returns, drawdowns and win rates are calculated from actual daily closing prices under the assumptions below; taxes, dividends, slippage and bid-ask spreads are only partly reflected. Investment decisions and their outcomes are your own responsibility.",
@@ -3422,8 +3491,28 @@
   var btState = {
     stock: (BT_STOCKS[0] ? BT_STOCKS[0].code : "PORTFOLIO"),
     strategy: "ma520", period: "1y", amount: 10000000, fee: true,
-    comp: { weights: { trend: 40, mom: 20, value: 25, div: 15 }, rebal: "monthly" }
+    comp: { weights: { trend: 40, mom: 20, value: 25, div: 15 }, rebal: "monthly" },
+    risk: { stopLoss: 0, takeProfit: 0, maFilter: false, investPct: 100 }
   };
+  /* ── 3단계: 리스크 관리 (손절·익절·하락장 쉬기·현금 안전판) ── */
+  var BT_RISK_STOPS = [0, -5, -10, -15, -20];
+  var BT_RISK_TAKES = [0, 15, 25, 40];
+  var BT_RISK_INVESTS = [100, 70, 50, 30];
+  function btRiskNorm(r){
+    r = r || {};
+    var sl = +r.stopLoss || 0;
+    var tp = +r.takeProfit || 0;
+    return {
+      stopLoss: (sl < 0) ? Math.max(-90, sl) : 0,
+      takeProfit: (tp > 0) ? tp : 0,
+      maFilter: !!r.maFilter,
+      investPct: (r.investPct === 70 || r.investPct === 50 || r.investPct === 30) ? r.investPct : 100
+    };
+  }
+  function btRiskActive(r){
+    var R = btRiskNorm(r);
+    return R.stopLoss < 0 || R.takeProfit > 0 || R.maFilter || R.investPct < 100;
+  }
   var btPortfolio = null;
 
   /* ── 2단계: 복합 지표 조합 (Composite / Alpha Mix) ── */
@@ -3629,13 +3718,19 @@
     if(n - start < 20) start = Math.max(0, n - 20);
     return { start: start, end: n - 1 };
   }
-  function btSimulate(series, strategyId, startIdx, amount, fee){
+  function btSimulate(series, strategyId, startIdx, amount, fee, risk){
     var closes = series.close, n = closes.length, end = n - 1;
     var buyFee = fee ? BT_BUY_FEE : 0, sellFee = fee ? BT_SELL_FEE : 0;
     var cash = amount, shares = 0, openCost = 0;
     var equity = new Array(n);
     for(var z = 0; z < n; z++) equity[z] = null;
     var trades = [], wins = 0, roundTrips = 0, holdingIdx = -1;
+    var R = btRiskNorm(risk);
+    if(strategyId === "dca") R = { stopLoss: 0, takeProfit: 0, maFilter: R.maFilter, investPct: R.investPct };
+    var useRisk = (R.stopLoss < 0 || R.takeProfit > 0 || R.maFilter || R.investPct < 100);
+    var rFrac = R.investPct / 100;
+    var riskCounts = { stop: 0, take: 0, filter: 0 };
+    var entryPx = 0, ma60 = null;
     var smaF = null, smaL = null, rsi = null, wf = 0, wl = 0, i;
     if(strategyId === "ma520" || strategyId === "ma2060"){
       wf = (strategyId === "ma520") ? 5 : 20;
@@ -3656,8 +3751,12 @@
     }
     var compScore = null;
     if(strategyId === "composite"){
-      if(series && series.code === "PORTFOLIO") return btSimCompositePortfolio(startIdx, amount, fee);
+      if(series && series.code === "PORTFOLIO") return btSimCompositePortfolio(startIdx, amount, fee, R);
       compScore = btCompScoreSeries(series.code, btCompWeights());
+    }
+    if(useRisk && R.maFilter){
+      ma60 = new Array(n);
+      for(i = 0; i < n; i++) ma60[i] = btSMA(closes, i, 60);
     }
     function buy(t, spend){
       var px = closes[t];
@@ -3667,37 +3766,72 @@
       shares += sh;
       openCost += spend;
       if(holdingIdx < 0) holdingIdx = t;
+      entryPx = px;
       trades.push({ i: t, date: BT_DATES[t], side: "buy", price: px, ret: null });
       if(strategyId === "dca") tranches.push({ i: t, spend: spend, shares: sh });
     }
-    function sell(t){
+    function sell(t, reason){
       if(!(shares > 0)) return;
       var px = closes[t];
       var proceeds = shares * px * (1 - sellFee);
       var ret = openCost > 0 ? proceeds / openCost - 1 : 0;
       cash += proceeds;
-      trades.push({ i: t, date: BT_DATES[t], side: "sell", price: px, ret: ret });
+      trades.push({ i: t, date: BT_DATES[t], side: "sell", price: px, ret: ret, reason: reason || null });
       roundTrips++;
       if(ret > 0) wins++;
-      shares = 0; openCost = 0; holdingIdx = -1;
+      shares = 0; openCost = 0; holdingIdx = -1; entryPx = 0;
     }
+    function riskExitReason(t){
+      if(!(shares > 0) || !(entryPx > 0)) return null;
+      if(R.stopLoss < 0 && closes[t] <= entryPx * (1 + R.stopLoss / 100)) return "stop";
+      if(R.takeProfit > 0 && closes[t] >= entryPx * (1 + R.takeProfit / 100)) return "take";
+      return null;
+    }
+    function riskSpend(){ return rFrac < 1 ? cash * rFrac : cash; }
+    var needReset = false, bhDone = false;
     for(var t = startIdx; t <= end; t++){
-      if(strategyId === "bh"){
-        if(t === startIdx && shares === 0) buy(t, cash);
-      } else if(strategyId === "ma520" || strategyId === "ma2060"){
-        var sig = (smaF[t] != null && smaL[t] != null) ? (smaF[t] > smaL[t]) : null;
-        if(sig === true && shares === 0) buy(t, cash);
-        else if(sig === false && shares > 0) sell(t);
-      } else if(strategyId === "rsi"){
-        var rv = rsi[t];
-        if(rv != null && rv <= 30 && shares === 0) buy(t, cash);
-        else if(rv != null && rv >= 70 && shares > 0) sell(t);
-      } else if(strategyId === "dca"){
-        if(dcaMap[t] != null && cash > 0) buy(t, Math.min(dcaMap[t], cash));
-      } else if(strategyId === "composite"){
-        var cs = compScore ? compScore[t] : null;
-        if(cs != null && cs >= BT_COMP_BUY && shares === 0) buy(t, cash);
-        else if(cs != null && cs < BT_COMP_SELL && shares > 0) sell(t);
+      var filtBlock = (useRisk && R.maFilter && ma60 && ma60[t] != null) ? (closes[t] < ma60[t]) : false;
+      if(strategyId === "dca"){
+        if(dcaMap[t] != null && cash > 0){
+          if(filtBlock){
+            trades.push({ i: t, date: BT_DATES[t], side: "skip", price: closes[t], ret: null, reason: "filter" });
+            riskCounts.filter++;
+          } else {
+            buy(t, Math.min(dcaMap[t] * (rFrac < 1 ? rFrac : 1), cash));
+          }
+        }
+      } else if(strategyId === "bh"){
+        if(filtBlock){
+          if(shares > 0){ sell(t, "filter"); riskCounts.filter++; }
+        } else if(shares > 0){
+          var rr0 = useRisk ? riskExitReason(t) : null;
+          if(rr0){ sell(t, rr0); riskCounts[rr0]++; bhDone = true; }
+        } else if(!bhDone){
+          buy(t, riskSpend());
+        }
+      } else {
+        var buySig = false, sellSig = false;
+        if(strategyId === "ma520" || strategyId === "ma2060"){
+          var sig = (smaF[t] != null && smaL[t] != null) ? (smaF[t] > smaL[t]) : null;
+          if(sig === true) buySig = true; else if(sig === false) sellSig = true;
+        } else if(strategyId === "rsi"){
+          var rv = rsi[t];
+          if(rv != null && rv <= 30) buySig = true; else if(rv != null && rv >= 70) sellSig = true;
+        } else if(strategyId === "composite"){
+          var cs = compScore ? compScore[t] : null;
+          if(cs != null && cs >= BT_COMP_BUY) buySig = true; else if(cs != null && cs < BT_COMP_SELL) sellSig = true;
+        }
+        if(filtBlock){
+          if(shares > 0){ sell(t, "filter"); riskCounts.filter++; }
+          if(!buySig) needReset = false;
+        } else if(shares > 0){
+          var rr = useRisk ? riskExitReason(t) : null;
+          if(rr){ sell(t, rr); riskCounts[rr]++; needReset = true; }
+          else if(sellSig) sell(t, null);
+        } else {
+          if(!buySig) needReset = false;
+          if(buySig && !needReset) buy(t, riskSpend());
+        }
       }
       equity[t] = cash + shares * closes[t];
     }
@@ -3724,8 +3858,8 @@
         if(dd < mdd) mdd = dd;
       }
     }
-    var buyCount = 0, sellCount = 0;
-    for(var b = 0; b < trades.length; b++){ if(trades[b].side === "buy") buyCount++; else sellCount++; }
+    var buyCount = 0, sellCount = 0, skipCount = 0;
+    for(var b = 0; b < trades.length; b++){ if(trades[b].side === "buy") buyCount++; else if(trades[b].side === "sell") sellCount++; else skipCount++; }
     return {
       series: series, strategy: strategyId, startIdx: startIdx, endIdx: end, amount: amount,
       equity: equity, trades: trades, finalValue: finalValue,
@@ -3734,12 +3868,18 @@
       winRate: (strategyId === "dca") ? (tranches.length ? dcaWins / tranches.length : null) :
                (roundTrips ? wins / roundTrips : null),
       winBase: (strategyId === "dca") ? tranches.length : roundTrips,
-      holding: shares > 0
+      holding: shares > 0,
+      tradeCount: buyCount + sellCount, skipCount: skipCount,
+      riskCounts: riskCounts, riskApplied: useRisk
     };
   }
-  function btSimCompositePortfolio(startIdx, amount, fee){
+  function btSimCompositePortfolio(startIdx, amount, fee, risk){
     var n = BT_DATES.length, end = n - 1;
     var buyFee = fee ? BT_BUY_FEE : 0, sellFee = fee ? BT_SELL_FEE : 0;
+    var R = btRiskNorm(risk);
+    var useRisk = (R.stopLoss < 0 || R.takeProfit > 0 || R.maFilter || R.investPct < 100);
+    var rFrac = R.investPct / 100;
+    var riskCounts = { stop: 0, take: 0, filter: 0 };
     var w = btCompWeights(), fin = btFinScores();
     var rebalDays = (btState.comp.rebal === "weekly") ? 5 : 20;
     var stocks = BT_STOCKS, topN = BT_COMP_TOPN;
@@ -3747,19 +3887,27 @@
     for(i = 0; i < stocks.length; i++) byCode[stocks[i].code] = stocks[i];
     var scores = {};
     for(i = 0; i < stocks.length; i++) scores[stocks[i].code] = btCompScoreSeries(stocks[i].code, w, fin);
-    var cash = amount, shares = {}, cost = {}, equity = new Array(n);
+    var cash = amount, shares = {}, cost = {}, avgPx = {}, equity = new Array(n);
     for(t = 0; t < n; t++) equity[t] = null;
     var trades = [], wins = 0, roundTrips = 0, lastRebal = -1e9;
+    var idxClose = null, idxMa60 = null;
+    if(useRisk && R.maFilter){
+      var pfIdx = btPortfolioSeries();
+      if(pfIdx && pfIdx.close){
+        idxClose = pfIdx.close; idxMa60 = new Array(n);
+        for(i = 0; i < n; i++) idxMa60[i] = btSMA(idxClose, i, 60);
+      }
+    }
     function pxf(code, tt){ var s = byCode[code]; return (s && isNum(s.close[tt])) ? s.close[tt] : 0; }
     function eqAt(tt){
       var v = cash;
       for(var c in shares){ if(shares[c] > 0) v += shares[c] * pxf(c, tt); }
       return v;
     }
-    function logTrade(tt, code, side, price, ret){
-      trades.push({ i: tt, date: BT_DATES[tt], side: side, price: price, ret: ret, sym: byCode[code] ? byCode[code].name : code });
+    function logTrade(tt, code, side, price, ret, reason){
+      trades.push({ i: tt, date: BT_DATES[tt], side: side, price: price, ret: ret, sym: byCode[code] ? byCode[code].name : code, reason: reason || null });
     }
-    function sellPart(tt, code, shSell){
+    function sellPart(tt, code, shSell, reason){
       var p = pxf(code, tt);
       if(!(shSell > 0) || !(p > 0) || !(shares[code] > 0)) return;
       if(shSell > shares[code]) shSell = shares[code];
@@ -3768,11 +3916,26 @@
       var ret = costPart > 0 ? proceeds / costPart - 1 : 0;
       cash += proceeds;
       shares[code] -= shSell; cost[code] -= costPart;
-      if(shares[code] < 1e-9){ shares[code] = 0; cost[code] = 0; }
-      logTrade(tt, code, "sell", p, ret);
+      if(shares[code] < 1e-9){ shares[code] = 0; cost[code] = 0; avgPx[code] = 0; }
+      logTrade(tt, code, "sell", p, ret, reason);
+      if(reason === "stop" || reason === "take") riskCounts[reason]++;
       roundTrips++; if(ret > 0) wins++;
     }
+    var blocked = false;
     for(t = startIdx; t <= end; t++){
+      var filtBlock = (useRisk && R.maFilter && idxMa60 && idxMa60[t] != null) ? (idxClose[t] < idxMa60[t]) : false;
+      if(filtBlock){
+        var hadAny = false;
+        for(var fk in shares){ if(shares[fk] > 0) hadAny = true; }
+        if(hadAny){
+          for(var fk2 in shares){ if(shares[fk2] > 0) sellPart(t, fk2, shares[fk2], "filter"); }
+          riskCounts.filter++;
+        }
+        blocked = true;
+        equity[t] = eqAt(t);
+        continue;
+      }
+      if(blocked){ blocked = false; lastRebal = -1e9; }
       if(t === startIdx || (t - lastRebal) >= rebalDays){
         var list = [];
         for(i = 0; i < stocks.length; i++){
@@ -3784,7 +3947,7 @@
         for(i = 0; i < top.length; i++) inTop[top[i].code] = true;
         var total = eqAt(t);
         for(var c1 in shares){ if(shares[c1] > 0 && !inTop[c1]) sellPart(t, c1, shares[c1]); }
-        var target = total / top.length;
+        var target = (rFrac < 1) ? total * rFrac / top.length : total / top.length;
         // 비중이 큰 종목은 먼저 줄이고, 부족한 종목을 산다
         for(i = 0; i < top.length; i++){
           var cd = top[i].code, pd = pxf(cd, t), curV = (shares[cd] || 0) * pd;
@@ -3796,13 +3959,24 @@
           if(need > target * 0.02 && cash > 0 && pb > 0){
             var spend = Math.min(need, cash);
             var shBuy = spend * (1 - buyFee) / pb;
+            var oldSh = shares[cb] || 0;
             cash -= spend;
-            shares[cb] = (shares[cb] || 0) + shBuy;
+            shares[cb] = oldSh + shBuy;
+            avgPx[cb] = (oldSh + shBuy) > 0 ? ((avgPx[cb] || 0) * oldSh + pb * shBuy) / (oldSh + shBuy) : pb;
             cost[cb] = (cost[cb] || 0) + spend;
             logTrade(t, cb, "buy", pb, null);
           }
         }
         lastRebal = t;
+      }
+      if(useRisk && (R.stopLoss < 0 || R.takeProfit > 0)){
+        for(var rk in shares){
+          if(!(shares[rk] > 0)) continue;
+          var pNow = pxf(rk, t), ap0 = avgPx[rk] || 0;
+          if(!(pNow > 0) || !(ap0 > 0)) continue;
+          if(R.stopLoss < 0 && pNow <= ap0 * (1 + R.stopLoss / 100)) sellPart(t, rk, shares[rk], "stop");
+          else if(R.takeProfit > 0 && pNow >= ap0 * (1 + R.takeProfit / 100)) sellPart(t, rk, shares[rk], "take");
+        }
       }
       equity[t] = eqAt(t);
     }
@@ -3822,7 +3996,8 @@
       totalReturn: amount > 0 ? (finalValue / amount - 1) : 0,
       mdd: mdd, buyCount: buyCount, sellCount: sellCount, roundTrips: roundTrips, wins: wins,
       winRate: roundTrips ? wins / roundTrips : null, winBase: roundTrips, holding: holding,
-      portfolioMode: true, rebalDays: rebalDays
+      portfolioMode: true, rebalDays: rebalDays,
+      tradeCount: trades.length, skipCount: 0, riskCounts: riskCounts, riskApplied: useRisk
     };
   }
   function btCompactWon(v){
@@ -3894,7 +4069,7 @@
       sd.innerHTML = '<b>' + esc(isEn() ? cur.nameEn : cur.nameKo) + '</b> — ' + esc(isEn() ? cur.descEn : cur.descKo);
     }
   }
-  function renderBtKpis(res, bench, win){
+  function renderBtKpis(res, bench, win, off){
     var host = document.getElementById("btKpis");
     if(!host) return;
     var days = win.end - win.start + 1;
@@ -3908,9 +4083,10 @@
     cards.push(btKpi(loc("단순 보유 대비", "vs Buy & Hold"), esc(btPctText(ex) + (isEn() ? "pp" : "p")), signClass(ex),
       res.strategy === "bh" ? loc("기준선과 같은 전략", "Same as the baseline") : loc("초과수익 (단순 보유 대비)", "Excess return vs B&H")));
     cards.push(btKpi(loc("최대 낙폭 (MDD)", "Max drawdown (MDD)"), esc(fmt(res.mdd * 100, 2) + "%"), res.mdd < -0.00005 ? "down" : "flat",
-      loc("고점 대비 최대 하락", "Largest peak-to-trough drop")));
-    cards.push(btKpi(loc("매매 횟수", "Trades"), esc(String(res.trades.length)) + (isEn() ? "" : "<small>회</small>"), "",
-      loc("매수 " + res.buyCount + " · 매도 " + res.sellCount + (res.holding ? " · 보유 중" : ""), "Buy " + res.buyCount + " · Sell " + res.sellCount + (res.holding ? " · Holding" : ""))));
+      off ? loc("🛡 리스크 적용 후 · 전 " + fmt(off.mdd * 100, 2) + "%", "🛡 with risk rules · before " + fmt(off.mdd * 100, 2) + "%") : loc("고점 대비 최대 하락", "Largest peak-to-trough drop")));
+    var skipN = res.trades.length - (res.tradeCount != null ? res.tradeCount : res.trades.length);
+    cards.push(btKpi(loc("매매 횟수", "Trades"), esc(String(res.tradeCount != null ? res.tradeCount : res.trades.length)) + (isEn() ? "" : "<small>회</small>"), "",
+      loc("매수 " + res.buyCount + " · 매도 " + res.sellCount + (skipN > 0 ? " · 매수 보류 " + skipN : "") + (res.holding ? " · 보유 중" : ""), "Buy " + res.buyCount + " · Sell " + res.sellCount + (skipN > 0 ? " · paused " + skipN : "") + (res.holding ? " · Holding" : ""))));
     var wr = res.winRate == null ? null : res.winRate * 100;
     var wrSub = res.winRate == null ? loc("매도 없음", "No sells") :
       (res.strategy === "dca" ? loc("매달 매수 " + res.winBase + "건 중 수익", res.winBase + " monthly buys in profit") :
@@ -3924,20 +4100,21 @@
     var s = btCompactWon(v);
     return s.replace(/\.0+(?=[^0-9]|$)/, "");
   }
-  function btChartSVG(res, bench){
+  function btChartSVG(res, bench, off){
     var host = document.getElementById("btChart");
     if(!host) return;
     var W = Math.max(300, Math.floor(host.clientWidth || 340));
     var H = 240;
     var padL = 56, padR = 12, padT = 12, padB = 26;
     var start = res.startIdx, end = res.endIdx, n = end - start + 1;
-    var sEq = res.equity, bEq = bench.equity;
+    var sEq = res.equity, bEq = bench.equity, oEq = off ? off.equity : null;
     if(n < 2){ host.innerHTML = ""; return; }
     var min = Infinity, max = -Infinity, i;
     for(i = start; i <= end; i++){
-      var a = sEq[i], b = bEq[i];
+      var a = sEq[i], b = bEq[i], o = oEq ? oEq[i] : null;
       if(isNum(a)){ if(a < min) min = a; if(a > max) max = a; }
       if(isNum(b)){ if(b < min) min = b; if(b > max) max = b; }
+      if(isNum(o)){ if(o < min) min = o; if(o > max) max = o; }
     }
     if(!isFinite(min) || !isFinite(max)){ host.innerHTML = ""; return; }
     if(max === min){ max = min + 1; }
@@ -3972,8 +4149,10 @@
     var svg = '<svg class="bt-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(loc("누적 자산 비교 차트", "Cumulative asset comparison chart")) + '">' +
       grid +
       '<path class="bt-line-bh" d="' + path(bEq) + '"/>' +
+      (oEq ? '<path class="bt-line-off" d="' + path(oEq) + '"/>' : '') +
       '<path class="bt-line-strat" d="' + path(sEq) + '"/>' +
       '<circle class="bt-dot-bh" cx="' + X(end).toFixed(1) + '" cy="' + Y(bEq[end]).toFixed(1) + '" r="3.2"/>' +
+      (oEq ? '<circle class="bt-dot-off" cx="' + X(end).toFixed(1) + '" cy="' + Y(oEq[end]).toFixed(1) + '" r="3.0"/>' : '') +
       '<circle class="bt-dot-strat" cx="' + X(end).toFixed(1) + '" cy="' + Y(sEq[end]).toFixed(1) + '" r="3.8"/>' +
       xl +
       '</svg>';
@@ -3984,7 +4163,10 @@
     var cnt = document.getElementById("btTradesCount");
     if(!tbl) return;
     var all = res.trades;
-    if(cnt) cnt.textContent = loc("총 " + all.length + "건", all.length + " total");
+    var skipN = 0;
+    for(var s0 = 0; s0 < all.length; s0++) if(all[s0].side === "skip") skipN++;
+    var cntN = all.length - skipN;
+    if(cnt) cnt.textContent = loc("총 " + cntN + "건", cntN + " total") + (skipN ? loc(" · 매수 보류 " + skipN + "회", " · " + skipN + " paused") : "");
     if(!all.length){
       tbl.innerHTML = '<div class="bt-empty">' + loc("이 기간에는 매매가 없었습니다 (계속 현금).", "No trades in this period (stayed in cash).") + '</div>';
       return;
@@ -3994,7 +4176,8 @@
     var rows = "";
     for(var i = 0; i < list.length; i++){
       var t = list[i];
-      var side = t.side === "buy" ? loc("매수", "Buy") : loc("매도", "Sell");
+      var side = t.side === "buy" ? loc("매수", "Buy") : (t.side === "skip" ? loc("매수 보류", "Buy paused") : loc("매도", "Sell"));
+      var reasonHtml = t.reason ? '<span class="bt-reason ' + esc(t.reason) + '">' + esc(btReasonText(t.reason)) + '</span>' : "";
       var retTxt = "–", retCls = "flat";
       if(t.ret != null){
         var rp = t.ret * 100;
@@ -4002,13 +4185,13 @@
         retCls = signClass(rp);
       }
       var pxTxt = isIdx ? (loc("지수 ", "Index ") + fmt(t.price, 2)) : won(t.price);
-      rows += '<tr><td>' + esc(btDotDate(t.date)) + (t.sym ? '<span class="bt-tname">' + esc(t.sym) + '</span>' : '') + '</td><td><span class="bt-side ' + t.side + '">' + side + '</span></td><td class="num">' + esc(pxTxt) + '</td><td class="num ' + retCls + '">' + retTxt + '</td></tr>';
+      rows += '<tr><td>' + esc(btDotDate(t.date)) + (t.sym ? '<span class="bt-tname">' + esc(t.sym) + '</span>' : '') + '</td><td><span class="bt-side ' + t.side + '">' + side + '</span>' + reasonHtml + '</td><td class="num">' + esc(pxTxt) + '</td><td class="num ' + retCls + '">' + retTxt + '</td></tr>';
     }
     var more = all.length > BT_TRADE_LIMIT ? '<div class="bt-more">' + loc("최근 " + BT_TRADE_LIMIT + "건만 표시 (전체 " + all.length + "건)", "Showing the latest " + BT_TRADE_LIMIT + " of " + all.length + " trades") + '</div>' : "";
-    var dcaNote = res.strategy === "dca" ? '<div class="bt-more">' + loc("적립식은 매수 건마다 최종 종가 기준 평가 수익률을 표시합니다.", "For DCA, each buy shows its return evaluated at the final close.") + '</div>' : "";
+    var dcaNote = res.strategy === "dca" ? '<div class="bt-more">' + loc("적립식은 매수 건마다 최종 종가 기준 평가 수익률을 표시합니다." + (skipN ? " 하락장 필터로 보류된 달은 ‘매수 보류’로 표시합니다." : ""), "For DCA, each buy shows its return evaluated at the final close." + (skipN ? " Months paused by the bear filter are shown as ‘Buy paused’." : "")) + '</div>' : "";
     tbl.innerHTML = '<table class="bt-table"><thead><tr><th>' + loc("날짜", "Date") + '</th><th>' + loc("구분", "Side") + '</th><th class="num">' + (isIdx ? loc("지수", "Index") : loc("가격(종가)", "Price (close)")) + '</th><th class="num">' + loc("수익률", "Return") + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + more + dcaNote;
   }
-  function renderBtExpl(res, bench, win){
+  function renderBtExpl(res, bench, win, off){
     var el = document.getElementById("btExpl");
     if(!el) return;
     var st = btStrategy(btState.strategy);
@@ -4045,6 +4228,24 @@
       }
       lines.push(loc("정직한 한계: 가치·배당 점수는 과거 시점 재무가 아니라 kr_quant_data.json의 현재 기준 재무 스냅샷(시세 기준일 " + cfin.priceAsOf + ")을 과거 모든 날짜에 그대로 적용했습니다. 그 시점에는 알 수 없었던 미래 정보(룩어헤드) 편향이 있어 결과가 실제보다 좋게 나올 수 있으니 참고용 실험으로만 봐 주세요.",
         "Honest limitation: value and dividend scores apply the current financial snapshot from kr_quant_data.json (price date " + cfin.priceAsOf + ") to every past date, not the financials as they were then. This look-ahead bias can make results look better than reality — treat it as a reference experiment only."));
+    }
+    if(off){
+      var rR = btRiskNorm(btState.risk);
+      var rList = btRiskChips(rR, btState.strategy);
+      lines.push(loc("🛡️ 리스크 관리 적용 후: " + rList.join(" · ") + ". 손절·익절은 매수가(포트폴리오는 종목별 평균 매수가) 대비 그날 종가로 판단해 같은 날 종가에 청산하고, 하락장 필터는 종가가 MA60 아래일 때 청산·관망합니다. 리스크 관리 전 결과는 " + btPctText(off.totalReturn * 100) + " 수익 · MDD " + fmt(off.mdd * 100, 2) + "%였습니다.",
+        "🛡️ Risk management ON: " + rList.join(" · ") + ". Stop loss and take profit are judged on the day's close against the entry (average) price and executed at that close; the bear filter exits and waits while the close is below MA 60. Without risk rules the result was " + btPctText(off.totalReturn * 100) + " return · MDD " + fmt(off.mdd * 100, 2) + "%."));
+      if(btState.strategy === "dca"){
+        if(rR.stopLoss < 0 || rR.takeProfit > 0)
+          lines.push(loc("적립식 DCA에서는 손절·익절 규칙을 적용하지 않습니다(매달 자동 분할매수). 하락장 필터는 그달 매수 보류, 현금 안전판은 매달 투입 비중으로 적용합니다.", "Monthly DCA does not apply stop loss or take profit (automatic monthly buys). The bear filter pauses that month's buy and the cash buffer caps each monthly investment."));
+        else
+          lines.push(loc("적립식 DCA에는 하락장 필터(그달 매수 보류)와 현금 안전판(매달 투입 비중)만 적용합니다.", "Monthly DCA applies only the bear filter (pauses that month's buy) and the cash buffer (caps each monthly investment)."));
+      } else if(btState.strategy === "composite" && res.series && res.series.code === "COMPOSITE_PF"){
+        lines.push(loc("복합 점수 포트폴리오: 손절·익절은 종목별 평균 매수가 대비 종가로 매일 판단하고, 청산한 종목은 다음 정기 리밸런싱에서 다시 상위 5종목에 들면 매수합니다. 하락장 필터는 15종목 동일비중 지수가 지수 MA60 아래일 때 전량 청산하고 위로 돌아오면 그날 다시 매수합니다. 현금 안전판은 리밸런싱 때 총자산의 설정 비중만 주식에 넣습니다.",
+          "Composite portfolio: stop loss and take profit are checked daily per stock against its average entry price; an exited stock is bought again at a later regular rebalance if it returns to the top 5. The bear filter sells everything while the 15-stock equal-weight index is below its MA 60 and re-enters on the day it recovers. The cash buffer invests only the set share of total assets at each rebalance."));
+      } else {
+        lines.push(loc("손절·익절로 청산되면 전략의 매수 신호가 새로 생길 때까지 기다립니다(MA: 골든크로스가 꺼졌다가 다시 켜질 때 · RSI: 30 이하로 다시 내려올 때 · 복합: 60 아래로 내려갔다가 60 이상 재돌파 · 단순 보유: 재진입 없음). 하락장 필터로 청산되면 종가가 MA60 위로 돌아오고 매수 신호가 있을 때 다시 진입합니다. 현금 안전판은 매수 시점에 현재 현금의 설정 비중만 주식에 넣고 나머지는 현금(무이자)으로 남깁니다.",
+          "After a stop-loss or take-profit exit the strategy waits for a fresh buy signal (MA: a new golden cross · RSI: a new dip to 30 or below · Composite: falls below 60 then crosses back above 60 · Buy & Hold: no re-entry). After a filter exit it re-enters when the close recovers above MA 60 with a buy signal. The cash buffer invests only the set share of available cash at each entry and keeps the rest as non-interest cash."));
+      }
     }
     var html = '<b>' + esc(title) + '</b>';
     for(var i = 0; i < lines.length; i++) html += '<div class="bt-expl-line">' + esc(lines[i]) + '</div>';
@@ -4197,6 +4398,91 @@
       }
     }
   }
+  /* ── 3단계: 리스크 관리 UI ── */
+  function btRiskChips(R, strategyId){
+    var out = [];
+    if(!R) return out;
+    if(R.stopLoss < 0) out.push(loc("손절 " + R.stopLoss + "%", "Stop " + R.stopLoss + "%"));
+    if(R.takeProfit > 0) out.push(loc("익절 +" + R.takeProfit + "%", "Take +" + R.takeProfit + "%"));
+    if(R.maFilter) out.push(loc("하락장 쉬기", "MA60 filter"));
+    if(R.investPct < 100) out.push(loc("현금 " + (100 - R.investPct) + "%", "Cash " + (100 - R.investPct) + "%"));
+    return out;
+  }
+  function btReasonText(r){
+    if(r === "stop") return loc("손절", "Stop loss");
+    if(r === "take") return loc("익절", "Take profit");
+    if(r === "filter") return loc("하락장 필터", "MA60 filter");
+    return "";
+  }
+  function renderBtRisk(){
+    var R = btRiskNorm(btState.risk);
+    var badge = document.getElementById("btRiskBadge");
+    if(badge){
+      var on = btRiskActive(R);
+      badge.textContent = on ? btRiskChips(R, btState.strategy).join(" · ") : "OFF";
+      badge.className = "bt-risk-badge " + (on ? "on" : "off");
+    }
+    var body = document.getElementById("btRiskBody");
+    if(!body) return;
+    var h = "";
+    h += '<div class="bt-risk-head"><span class="bt-risk-sub">' + esc(loc("규칙을 하나라도 켜면 요약 카드 위에서 켜기 전 → 후 최대 낙폭(MDD)·수익률을 바로 비교합니다.", "Turn on any rule to compare before → after drawdown (MDD) and return right above the summary cards.")) + '</span>' +
+      '<button type="button" class="bt-risk-reset" id="btRiskReset" data-btrisk="reset">' + esc(loc("초기화", "Reset")) + '</button></div>';
+    h += '<div class="bt-risk-rule"><div class="bt-label">' + esc(loc("① 손절선 (Stop Loss) — 매수가 대비 이만큼 하락한 종가면 자동 청산", "① Stop loss — sell at the close if it falls this far below the entry price")) + '</div><div class="bt-chips" role="tablist" aria-label="' + esc(loc("손절선", "Stop loss")) + '">';
+    for(var a = 0; a < BT_RISK_STOPS.length; a++){
+      var sv = BT_RISK_STOPS[a];
+      h += '<button type="button" class="bt-chip" role="tab" data-btriskstop="' + sv + '" aria-selected="' + (R.stopLoss === sv) + '">' + esc(sv === 0 ? loc("끔", "Off") : sv + "%") + '</button>';
+    }
+    h += '</div></div>';
+    h += '<div class="bt-risk-rule"><div class="bt-label">' + esc(loc("② 익절선 (Take Profit) — 매수가 대비 이만큼 상승한 종가면 자동 수익 확정", "② Take profit — lock in gains at the close if it rises this far above the entry price")) + '</div><div class="bt-chips" role="tablist" aria-label="' + esc(loc("익절선", "Take profit")) + '">';
+    for(var b2 = 0; b2 < BT_RISK_TAKES.length; b2++){
+      var tv = BT_RISK_TAKES[b2];
+      h += '<button type="button" class="bt-chip" role="tab" data-btrisktake="' + tv + '" aria-selected="' + (R.takeProfit === tv) + '">' + esc(tv === 0 ? loc("끔", "Off") : "+" + tv + "%") + '</button>';
+    }
+    h += '</div></div>';
+    h += '<div class="bt-risk-rule"><label class="bt-toggle bt-risk-toggle" for="btRiskFilter"><input type="checkbox" id="btRiskFilter"' + (R.maFilter ? " checked" : "") + ' /><span class="bt-toggle-text"><b>' + esc(loc("③ 하락장 쉬기 필터 (MA 60)", "③ Bear-market rest filter (MA 60)")) + '</b><small>' + esc(loc("종가가 60일 이동평균 아래면 보유분을 청산하고 관망합니다. 대표 15종목 포트폴리오는 15종목 동일비중 지수가 지수 MA60 아래일 때 현금 관망.", "Exit and wait while the close is below the 60-day average. For the 15-stock portfolio, an equal-weight index below its MA 60 means cash.")) + '</small></span></label></div>';
+    h += '<div class="bt-risk-rule"><div class="bt-label">' + esc(loc("④ 현금 안전판 (투자 비중) — 설정한 비중만 주식에 투입, 나머지는 현금(무이자) 유지", "④ Cash safety buffer (exposure) — invest only this share, keep the rest as non-interest cash")) + '</div><div class="bt-chips" role="tablist" aria-label="' + esc(loc("현금 안전판", "Cash buffer")) + '">';
+    for(var c2 = 0; c2 < BT_RISK_INVESTS.length; c2++){
+      var iv = BT_RISK_INVESTS[c2];
+      h += '<button type="button" class="bt-chip" role="tab" data-btriskinvest="' + iv + '" aria-selected="' + (R.investPct === iv) + '">' + esc(loc(iv + "% (현금 " + (100 - iv) + "%)", iv + "% (cash " + (100 - iv) + "%)")) + '</button>';
+    }
+    h += '</div></div>';
+    h += '<div class="bt-risk-note">' + esc(loc(
+      "적용 범위: 단순 보유 · MA 5/20 · MA 20/60 · RSI 14 · 복합 점수(개별·포트폴리오)의 일별 종가 기준. 손절·익절은 매수가(포트폴리오는 종목별 평균 매수가) 대비 그날 종가로 판단해 같은 날 종가에 청산하며, 청산 뒤에는 전략의 새 매수 신호(MA는 새 골든크로스 · RSI는 30 이하 재진입 · 복합은 60 재돌파 · 포트폴리오는 다음 리밸런싱 · 단순 보유는 재진입 없음)를 기다립니다. 하락장 필터로 청산되면 종가가 MA60 위로 돌아오고 매수 신호가 있을 때 다시 진입합니다. 적립식 DCA는 매달 분할매수 특성상 손절·익절 없이 하락장 필터(그달 매수 보류)·현금 안전판만 적용합니다. 현금에는 이자를 붙이지 않습니다.",
+      "Scope: daily closes of Buy & Hold · MA 5/20 · MA 20/60 · RSI 14 · Composite (single and portfolio). Stop loss and take profit are judged on the day's close against the entry (average) price and executed at that close; after an exit the strategy waits for a fresh buy signal (MA: new golden cross · RSI: new dip to 30 or below · Composite: crosses back above 60 · Portfolio: next rebalance · Buy & Hold: no re-entry). After a filter exit, it re-enters when the close recovers above MA 60 with a buy signal. Monthly DCA ignores stop loss and take profit and uses only the bear filter (pauses that month's buy) and the cash buffer. Cash earns no interest.")) + '</div>';
+    body.innerHTML = h;
+  }
+  function btRiskCmpHtml(res, off, R){
+    var mddOff = off.mdd * 100, mddOn = res.mdd * 100, imp = (res.mdd - off.mdd) * 100;
+    var retOff = off.totalReturn * 100, retOn = res.totalReturn * 100, dRet = retOn - retOff;
+    var c = res.riskCounts || { stop: 0, take: 0, filter: 0 };
+    var impCls = imp >= 0.005 ? "good" : (imp <= -0.005 ? "bad" : "");
+    var impTxt = imp >= 0.005 ? loc("낙폭 " + fmt(imp, 2) + "%p 감소 — 방어 효과", "Drawdown −" + fmt(imp, 2) + "pp — protected") :
+      (imp <= -0.005 ? loc("낙폭 " + fmt(-imp, 2) + "%p 증가", "Drawdown +" + fmt(-imp, 2) + "pp worse") : loc("낙폭 변화 없음", "Drawdown unchanged"));
+    var retCls = dRet >= 0.005 ? "good" : (dRet <= -0.005 ? "bad" : "");
+    var retDelta = loc("수익률 " + (dRet > 0 ? "+" : "") + fmt(dRet, 2) + "%p", "Return " + (dRet > 0 ? "+" : "") + fmt(dRet, 2) + "pp");
+    var isDca = btState.strategy === "dca";
+    var countTxt = loc(
+      "손절 <b>" + c.stop + "</b>회 · 익절 <b>" + c.take + "</b>회 · 하락장 필터" + (isDca ? "(매수 보류) " : " ") + "<b>" + c.filter + "</b>회",
+      "Stop loss <b>" + c.stop + "</b> · Take profit <b>" + c.take + "</b> · MA60 filter <b>" + c.filter + "</b>" + (isDca ? " (buys paused)" : ""));
+    if(R.investPct < 100) countTxt += loc(" · 현금 안전판 <b>" + (100 - R.investPct) + "%</b> 유지", " · Cash buffer <b>" + (100 - R.investPct) + "%</b> held");
+    var h = '<div class="bt-risk-cmp-head"><b>🛡️ ' + esc(loc("리스크 관리 적용 전 → 후", "Risk management: before → after")) + '</b><span>' + esc(btRiskChips(R, btState.strategy).join(" · ")) + '</span></div>';
+    h += '<div class="bt-risk-cmp-grid">';
+    h += '<div class="bt-rc"><div class="bt-rc-k">' + esc(loc("최대 낙폭 (MDD)", "Max drawdown (MDD)")) + '</div><div class="bt-rc-v"><span class="bt-rc-before">' + esc(fmt(mddOff, 2) + "%") + '</span><span class="bt-rc-arrow">→</span><span class="bt-rc-after ' + impCls + '">' + esc(fmt(mddOn, 2) + "%") + '</span></div><div class="bt-rc-delta ' + impCls + '">' + esc(impTxt) + '</div></div>';
+    h += '<div class="bt-rc"><div class="bt-rc-k">' + esc(loc("총 수익률", "Total return")) + '</div><div class="bt-rc-v"><span class="bt-rc-before">' + esc(btPctText(retOff)) + '</span><span class="bt-rc-arrow">→</span><span class="bt-rc-after ' + retCls + '">' + esc(btPctText(retOn)) + '</span></div><div class="bt-rc-delta ' + retCls + '">' + esc(retDelta) + '</div></div>';
+    h += '<div class="bt-rc wide"><div class="bt-rc-k">' + esc(loc("규칙 발동 횟수 (실제 발동)", "Rule triggers (actual)")) + '</div><div class="bt-rc-counts">' + countTxt + '</div></div>';
+    if(isDca && (R.stopLoss < 0 || R.takeProfit > 0)){
+      h += '<div class="bt-rc-note">' + esc(loc("적립식 DCA에서는 손절·익절 규칙을 적용하지 않습니다 — 하락장 필터(그달 매수 보류)와 현금 안전판만 반영했습니다.", "Monthly DCA does not apply stop loss or take profit — only the bear filter (pauses that month's buy) and the cash buffer are reflected.")) + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function renderBtRiskCmp(res, off, R){
+    var host = document.getElementById("btRiskCmp");
+    if(!host) return;
+    if(!off){ host.hidden = true; host.innerHTML = ""; return; }
+    host.hidden = false;
+    host.innerHTML = btRiskCmpHtml(res, off, R);
+  }
   function renderBtAll(){
     var host = document.getElementById("btView");
     if(!BT_DATES.length || !BT_STOCKS.length){
@@ -4206,6 +4492,7 @@
     }
     renderBtBanner();
     renderBtControls();
+    renderBtRisk();
     renderBtCompPanel();
     return renderBtOutputs();
   }
@@ -4213,22 +4500,31 @@
     var series = btSelectedSeries();
     if(!series) return;
     var win = btWindow(btState.period);
-    var res = btSimulate(series, btState.strategy, win.start, btState.amount, btState.fee);
-    var bench = (btState.strategy === "bh") ? res : btSimulate(series, "bh", win.start, btState.amount, btState.fee);
+    var riskR = btRiskNorm(btState.risk);
+    var riskSet = btRiskActive(riskR);
+    var res = btSimulate(series, btState.strategy, win.start, btState.amount, btState.fee, riskR);
+    var bench;
+    if(btState.strategy === "bh") bench = riskSet ? btSimulate(series, "bh", win.start, btState.amount, btState.fee) : res;
+    else bench = btSimulate(series, "bh", win.start, btState.amount, btState.fee);
+    var offRes = riskSet ? btSimulate(series, btState.strategy, win.start, btState.amount, btState.fee) : null;
+    var offLine = (riskSet && btState.strategy !== "bh") ? offRes : null;
     var lg = document.getElementById("btLegendStrat");
     if(lg){
       var st = btStrategy(btState.strategy);
-      lg.textContent = (isEn() ? st.nameEn : st.nameKo) + " · " + btSeriesName(res.series || series);
+      lg.textContent = (isEn() ? st.nameEn : st.nameKo) + (riskSet ? loc(" + 🛡 리스크 관리", " + 🛡 risk rules") : "") + " · " + btSeriesName(res.series || series);
     }
+    var lo = document.getElementById("btLegendOffWrap");
+    if(lo) lo.hidden = !offLine;
     var rg = document.getElementById("btChartRange");
     if(rg) rg.textContent = btDotDate(BT_DATES[win.start]) + " ~ " + btDotDate(BT_DATES[win.end]) + " · " + (win.end - win.start + 1) + loc("거래일", " days");
-    renderBtKpis(res, bench, win);
-    btChartSVG(res, bench);
+    renderBtRiskCmp(res, offRes, riskR);
+    renderBtKpis(res, bench, win, offRes);
+    btChartSVG(res, bench, offLine);
     renderBtTrades(res);
-    renderBtExpl(res, bench, win);
+    renderBtExpl(res, bench, win, offRes);
     paintBtDataLine();
     paintBtMeta();
-    return { res: res, bench: bench, win: win };
+    return { res: res, bench: bench, win: win, off: offRes };
   }
   function mergeExternalBt(json){
     if(!json || !json.dates || !json.dates.length || !json.stocks || !json.stocks.length) return false;
@@ -4281,6 +4577,28 @@
     });
     var fe = document.getElementById("btFee");
     if(fe) fe.addEventListener("change", function(){ btState.fee = !!fe.checked; renderBtAll(); });
+    var rk = document.getElementById("btRisk");
+    if(rk){
+      rk.addEventListener("click", function(e){
+        var node = e.target;
+        while(node && node !== rk && !(node.getAttribute && (node.getAttribute("data-btriskstop") != null || node.getAttribute("data-btrisktake") != null || node.getAttribute("data-btriskinvest") != null || node.getAttribute("data-btrisk") != null))) node = node.parentNode;
+        if(!node || node === rk || !node.getAttribute) return;
+        if(node.getAttribute("data-btrisk") === "reset"){
+          btState.risk = { stopLoss: 0, takeProfit: 0, maFilter: false, investPct: 100 };
+          renderBtRisk(); renderBtOutputs(); return;
+        }
+        var sv = node.getAttribute("data-btriskstop");
+        if(sv != null){ var svn = parseInt(sv, 10); if(BT_RISK_STOPS.indexOf(svn) >= 0) btState.risk.stopLoss = svn; }
+        var tv = node.getAttribute("data-btrisktake");
+        if(tv != null){ var tvn = parseInt(tv, 10); if(BT_RISK_TAKES.indexOf(tvn) >= 0) btState.risk.takeProfit = tvn; }
+        var iv = node.getAttribute("data-btriskinvest");
+        if(iv != null){ var ivn = parseInt(iv, 10); if(BT_RISK_INVESTS.indexOf(ivn) >= 0) btState.risk.investPct = ivn; }
+        renderBtRisk(); renderBtOutputs();
+      });
+      rk.addEventListener("change", function(e){
+        if(e.target && e.target.id === "btRiskFilter"){ btState.risk.maFilter = !!e.target.checked; renderBtRisk(); renderBtOutputs(); }
+      });
+    }
     var compHost = document.getElementById("btComposite");
     if(compHost){
       compHost.addEventListener("click", function(e){
@@ -4634,6 +4952,7 @@
       strategies: BT_STRATEGIES, periods: BT_PERIODS, amounts: BT_AMOUNTS,
       compWeights: btCompWeights, compRanking: btCompositeRanking, finScores: btFinScores, compDaily: btCompDaily,
       presets: BT_COMP_PRESETS,
+      risk: btRiskNorm, riskActive: btRiskActive, riskChips: btRiskChips,
       setMode: setMode, mode: function(){ return mode; }, setLang: setLang
     };
   }
