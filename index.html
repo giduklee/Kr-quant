@@ -467,6 +467,37 @@
   .bt-expl{margin-top:10px}
   .bt-expl b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px;line-height:1.45}
   .bt-expl-line{margin-top:3px;line-height:1.55}
+  /* ── 복합 점수(2단계) 패널 ── */
+  .bt-comp{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px}
+  .bt-comp[hidden]{display:none}
+  .bt-comp-title{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-bottom:9px}
+  .bt-comp-title span{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+  .bt-comp-sub{font-size:12px;font-weight:800;color:var(--ink-3);margin:12px 0 5px}
+  .bt-preset-desc{font-size:12px;font-weight:600;color:var(--ink-3);margin-top:6px;line-height:1.5}
+  .bt-sliders{display:flex;flex-direction:column;gap:8px}
+  .bt-slider-row{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:9px 11px 8px}
+  .bt-slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}
+  .bt-slider-head label{min-width:0}
+  .bt-slider-head small{font-size:11.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bt-slider{width:100%;margin:6px 0 0;accent-color:var(--accent);height:26px;display:block}
+  .bt-norm{margin-top:9px;padding:8px 10px;border-radius:12px;background:var(--accent-soft);font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .bt-norm b{color:var(--accent)}
+  .bt-comp-note{margin-top:11px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.6;background:var(--card-2);border:1px dashed var(--line);border-radius:12px;padding:9px 11px}
+  .bt-comp-note b{color:var(--ink);font-weight:800;display:block;margin-bottom:2px}
+  .bt-comp-note div{margin-top:2px}
+  .bt-warn{margin-top:8px;border:1px solid rgba(255,138,0,.5);background:rgba(255,138,0,.10);color:var(--ink-2);border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.6}
+  .bt-warn b{display:block;color:#c96a00;margin-bottom:2px}
+  html[data-theme="dark"] .bt-warn b{color:#ffb454}
+  .bt-top5{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .bt-table.bt-top5tbl{font-size:12.5px}
+  .bt-table.bt-top5tbl th{font-size:10.5px;padding:8px 4px}
+  .bt-table.bt-top5tbl td{padding:8px 4px}
+  .bt-top5tbl tbody tr{cursor:pointer}
+  .bt-top5tbl tbody tr:active{background:var(--card-2)}
+  .bt-rk{display:inline-block;min-width:16px;font-weight:800;color:var(--ink-3)}
+  .bt-rk.top{color:var(--accent)}
+  .bt-tname{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:1px}
+  .bt-comp-sel{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:6px;line-height:1.5}
   @media (min-width:600px){.fx-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:760px){
     .mkt-tab .mkt-full{display:none}
@@ -790,6 +821,7 @@
       <span class="bt-toggle-text"><b data-i18n="btFeeLabel">거래 비용 반영</b><small data-i18n="btFeeSub">매수 0.015% · 매도 0.20% (수수료·거래세)</small></span>
     </label>
   </div>
+  <div class="bt-comp" id="btComposite" hidden></div>
   <div class="kpis bt-kpis" id="btKpis"></div>
   <div class="bt-chart-card">
     <div class="bt-chart-head">
@@ -816,6 +848,7 @@
       <span class="src-list" data-i18n="btSrc2">· 이동평균·RSI 신호는 종가로 계산해 같은 날 종가에 매수·매도한다고 가정하며, 거래 비용을 켜면 매수 0.015% · 매도 0.20%를 반영합니다.</span>
       <span class="src-list" data-i18n="btSrc3">· 동일비중 포트폴리오는 15종목에 매일 같은 비중으로 나눠 투자한다고 가정한 지수(구성 종목 수익률의 평균)입니다.</span>
       <span class="src-list" data-i18n="btSrc4">· 배당·분배금은 반영하지 않으며, 과거 성과가 미래 수익을 보장하지 않습니다.</span>
+      <span class="src-list" data-i18n="btSrc5">· 복합 점수(2단계)의 가치·배당 점수는 과거 시점 재무가 아니라 kr_quant_data.json의 현재 기준 재무 스냅샷(PER·PBR·배당수익률)을 과거 모든 날짜에 그대로 적용한 참고용 실험입니다. 그 시점에는 몰랐을 정보를 쓴 미래 정보(룩어헤드) 편향이 있어 결과가 실제보다 좋게 나올 수 있으며, 추세·모멘텀 점수만 일별 종가로 계산합니다.</span>
     </div>
     <div class="data-line" id="btDataLine"></div>
   </footer>
@@ -956,7 +989,8 @@
     btSrc1: "· Used under KOGL Type 1 (attribution · commercial use permitted). The built-in data holds real daily closing prices at the time of collection.",
     btSrc2: "· Moving-average and RSI signals are computed on closing prices and assumed to trade at the same day's close. When trading costs are on, a buy costs 0.015% and a sell 0.20%.",
     btSrc3: "· The equal-weight portfolio is an index assuming equal investment in the 15 stocks every day (average of constituent daily returns).",
-    btSrc4: "· Dividends and distributions are not included. Past performance does not guarantee future returns."
+    btSrc4: "· Dividends and distributions are not included. Past performance does not guarantee future returns.",
+    btSrc5: "· The value and dividend scores of the Composite score (Stage 2) are a reference experiment that applies the current financial snapshot (PER · PBR · dividend yield) from kr_quant_data.json to every past date, not the financials as they were at that time. Because this uses information not known at the time (look-ahead bias), results can look better than reality; only trend and momentum scores are computed from daily closes."
   };
   var ATTR_EN = {
     marketSwitch: { "aria-label": "Market switch" },
@@ -1683,6 +1717,8 @@
     DIST.divYield = distribution(function(s){ return isNum(s.divYield) ? s.divYield : null; });
     DIST.pos52 = distribution(function(s){ return isNum(s.range52Pos) ? s.range52Pos : null; });
     ALL.forEach(computeScores);
+    btFinCache = null;
+    if(typeof renderBtAll === "function" && mode === "bt") renderBtAll();
     return true;
   }
   function tryExternal(silent){
@@ -3370,7 +3406,11 @@
     { id: "dca", shortKo: "적립식 DCA", shortEn: "Monthly DCA",
       nameKo: "월초 적립식 분할매수 (DCA)", nameEn: "Monthly Dollar-Cost Averaging (DCA)",
       descKo: "초기 투자금을 기간 안의 매달 첫 거래일에 똑같이 나눠 사고, 아직 안 쓴 돈은 현금으로 둡니다.",
-      descEn: "Split the initial amount equally and buy on the first trading day of each month; unspent money stays in cash." }
+      descEn: "Split the initial amount equally and buy on the first trading day of each month; unspent money stays in cash." },
+    { id: "composite", shortKo: "복합 점수", shortEn: "Composite",
+      nameKo: "복합 지표 조합 (Composite / Alpha Mix)", nameEn: "Composite Indicator Mix (Alpha Mix)",
+      descKo: "추세·모멘텀(RSI)·가치(PER·PBR)·배당 점수를 가중 평균한 복합 점수로 매매합니다. 아래 패널에서 프리셋과 가중치를 바로 바꿔 볼 수 있습니다.",
+      descEn: "Trades on a weighted composite score blending trend, momentum (RSI), value (PER·PBR) and dividend scores. Tune presets and weights in the panel below." }
   ];
   var BT_PERIODS = [
     { id: "3m", months: 3, nameKo: "3개월", nameEn: "3M" },
@@ -3381,9 +3421,130 @@
   var BT_AMOUNTS = [1000000, 5000000, 10000000, 30000000];
   var btState = {
     stock: (BT_STOCKS[0] ? BT_STOCKS[0].code : "PORTFOLIO"),
-    strategy: "ma520", period: "1y", amount: 10000000, fee: true
+    strategy: "ma520", period: "1y", amount: 10000000, fee: true,
+    comp: { weights: { trend: 40, mom: 20, value: 25, div: 15 }, rebal: "monthly" }
   };
   var btPortfolio = null;
+
+  /* ── 2단계: 복합 지표 조합 (Composite / Alpha Mix) ── */
+  var BT_COMP_KEYS = [
+    { key: "trend", labelKo: "추세 (MA 20/60)", labelEn: "Trend (MA 20/60)" },
+    { key: "mom", labelKo: "모멘텀 · RSI (단기 강도)", labelEn: "Momentum · RSI (short-term strength)" },
+    { key: "value", labelKo: "가치 (저PER · 저PBR)", labelEn: "Value (low PER · low PBR)" },
+    { key: "div", labelKo: "배당 (배당수익률)", labelEn: "Dividend (dividend yield)" }
+  ];
+  var BT_COMP_PRESETS = [
+    { id: "balanced", nameKo: "균형형", nameEn: "Balanced", weights: { trend: 40, mom: 20, value: 25, div: 15 } },
+    { id: "defensive", nameKo: "방어형", nameEn: "Defensive", weights: { trend: 25, mom: 15, value: 25, div: 35 } },
+    { id: "aggressive", nameKo: "공격형", nameEn: "Aggressive", weights: { trend: 45, mom: 35, value: 10, div: 10 } }
+  ];
+  var BT_COMP_BUY = 60, BT_COMP_SELL = 45, BT_COMP_TOPN = 5;
+  var btFinCache = null, btCompSeriesCache = {};
+  function btClamp01(x){ return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function btCompRawWeights(){
+    var w = btState.comp.weights;
+    return { trend: Math.max(0, +w.trend || 0), mom: Math.max(0, +w.mom || 0), value: Math.max(0, +w.value || 0), div: Math.max(0, +w.div || 0) };
+  }
+  function btCompWeights(){
+    var r = btCompRawWeights();
+    var sum = r.trend + r.mom + r.value + r.div;
+    if(!(sum > 0)) return { trend: 25, mom: 25, value: 25, div: 25, sum: 0, raw: r, fallback: true };
+    return { trend: r.trend / sum * 100, mom: r.mom / sum * 100, value: r.value / sum * 100, div: r.div / sum * 100, sum: sum, raw: r, fallback: false };
+  }
+  function btFinScores(){
+    if(btFinCache) return btFinCache;
+    var map = {}, src = (typeof ALL !== "undefined" && ALL) ? ALL : [];
+    for(var i = 0; i < src.length; i++) map[src[i].code] = src[i];
+    function fv(code, k){ var s = map[code]; var v = s ? s[k] : null; return isNum(v) ? v : null; }
+    function pct(getter, higherBetter){
+      var arr = [], q;
+      for(q = 0; q < BT_STOCKS.length; q++){
+        var c = BT_STOCKS[q].code, v = getter(c);
+        if(isNum(v)) arr.push({ code: c, v: v });
+      }
+      var n = arr.length, out = {};
+      arr.sort(function(a, b){ return a.v - b.v; });
+      var t = 0;
+      while(t < n){
+        var e = t;
+        while(e + 1 < n && arr[e + 1].v === arr[t].v) e++;
+        var rank = (t + e) / 2;
+        var sc = (n > 1) ? (higherBetter ? rank / (n - 1) : (n - 1 - rank) / (n - 1)) * 100 : 50;
+        for(var k = t; k <= e; k++) out[arr[k].code] = sc;
+        t = e + 1;
+      }
+      return { score: out, n: n };
+    }
+    var per = pct(function(c){ var v = fv(c, "per"); return (v != null && v > 0) ? v : null; }, false);
+    var pbr = pct(function(c){ var v = fv(c, "pbr"); return (v != null && v > 0) ? v : null; }, false);
+    var div = pct(function(c){ var v = fv(c, "divYield"); return (v != null && v >= 0) ? v : null; }, true);
+    var by = {}, matched = 0;
+    for(var q2 = 0; q2 < BT_STOCKS.length; q2++){
+      var code = BT_STOCKS[q2].code;
+      var ps = (per.score[code] != null) ? per.score[code] : 50;
+      var bs = (pbr.score[code] != null) ? pbr.score[code] : 50;
+      var ds = (div.score[code] != null) ? div.score[code] : 50;
+      if(map[code]) matched++;
+      by[code] = { value: (ps + bs) / 2, div: ds, perScore: ps, pbrScore: bs, divScore: ds,
+        per: fv(code, "per"), pbr: fv(code, "pbr"), divYield: fv(code, "divYield"), matched: !!map[code] };
+    }
+    var meta = (typeof META !== "undefined" && META) ? META : {};
+    btFinCache = { byCode: by, matched: matched, total: BT_STOCKS.length, perN: per.n, pbrN: pbr.n, divN: div.n,
+      snapshotAt: meta.generatedAtKst || "–", priceAsOf: meta.priceAsOf || meta.baseDate || "–" };
+    return btFinCache;
+  }
+  function btCompDaily(code){
+    if(btCompSeriesCache[code]) return btCompSeriesCache[code];
+    var s = null, i;
+    for(i = 0; i < BT_STOCKS.length; i++) if(BT_STOCKS[i].code === code) s = BT_STOCKS[i];
+    if(!s || !s.close) return null;
+    var closes = s.close, n = closes.length;
+    var trend = new Array(n), mom = new Array(n), ma20s = new Array(n), ma60s = new Array(n);
+    var rsi = btRSISeries(closes, 14);
+    for(i = 0; i < n; i++){ ma20s[i] = btSMA(closes, i, 20); ma60s[i] = btSMA(closes, i, 60); trend[i] = null; mom[i] = null; }
+    for(i = 0; i < n; i++){
+      var ma20 = ma20s[i], ma60 = ma60s[i], c = closes[i];
+      if(ma20 != null && ma60 != null && ma60 > 0 && c > 0){
+        var a = btClamp01(0.5 + (c / ma60 - 1) / 0.10);
+        var b = btClamp01(0.5 + (ma20 / ma60 - 1) / 0.04);
+        trend[i] = 50 * a + 50 * b;
+      }
+      if(rsi[i] != null && i >= 20 && closes[i - 20] > 0){
+        var rs = btClamp01((rsi[i] - 30) / 40);
+        var ms = btClamp01(0.5 + (closes[i] / closes[i - 20] - 1) / 0.20);
+        mom[i] = 50 * rs + 50 * ms;
+      }
+    }
+    btCompSeriesCache[code] = { trend: trend, mom: mom };
+    return btCompSeriesCache[code];
+  }
+  function btCompScoreSeries(code, w, fin){
+    var d = btCompDaily(code), n = BT_DATES.length, out = new Array(n), t;
+    if(!d) return out;
+    if(!fin) fin = btFinScores();
+    var f = fin.byCode[code] || { value: 50, div: 50 };
+    for(t = 0; t < n; t++){
+      var tr = d.trend[t], mo = d.mom[t];
+      if(tr == null && mo == null){ out[t] = null; continue; }
+      out[t] = (w.trend * (tr == null ? 50 : tr) + w.mom * (mo == null ? 50 : mo) + w.value * f.value + w.div * f.div) / 100;
+    }
+    return out;
+  }
+  function btCompositeRanking(w){
+    if(!w) w = btCompWeights();
+    var fin = btFinScores(), last = BT_DATES.length - 1, out = [];
+    for(var i = 0; i < BT_STOCKS.length; i++){
+      var s = BT_STOCKS[i], d = btCompDaily(s.code);
+      var tr = (d && d.trend[last] != null) ? d.trend[last] : 50;
+      var mo = (d && d.mom[last] != null) ? d.mom[last] : 50;
+      var f = fin.byCode[s.code] || { value: 50, div: 50 };
+      out.push({ code: s.code, name: s.name, market: s.market, trend: tr, mom: mo, value: f.value, div: f.div,
+        score: (w.trend * tr + w.mom * mo + w.value * f.value + w.div * f.div) / 100 });
+    }
+    out.sort(function(a, b){ if(b.score !== a.score) return b.score - a.score; return a.code < b.code ? -1 : 1; });
+    for(var r = 0; r < out.length; r++) out[r].rank = r + 1;
+    return out;
+  }
 
   function btStrategy(id){
     for(var i = 0; i < BT_STRATEGIES.length; i++) if(BT_STRATEGIES[i].id === id) return BT_STRATEGIES[i];
@@ -3415,6 +3576,7 @@
   function btSeriesName(s){
     if(!s) return "";
     if(s.code === "PORTFOLIO") return loc("대표 " + s.components + "종목 동일비중 포트폴리오", "Equal-weight portfolio of " + s.components + " stocks");
+    if(s.code === "COMPOSITE_PF") return loc("복합 점수 상위 " + s.topN + "종목 동일비중 (" + (s.rebalDays === 5 ? "매주" : "매월") + " 리밸런싱)", "Composite top " + s.topN + " equal weight (" + (s.rebalDays === 5 ? "weekly" : "monthly") + " rebalance)");
     return s.name;
   }
   function btSelectedSeries(){
@@ -3492,6 +3654,11 @@
       dcaTranche = dcaDays.length ? amount / dcaDays.length : 0;
       for(var q = 0; q < dcaDays.length; q++) dcaMap[dcaDays[q]] = dcaTranche;
     }
+    var compScore = null;
+    if(strategyId === "composite"){
+      if(series && series.code === "PORTFOLIO") return btSimCompositePortfolio(startIdx, amount, fee);
+      compScore = btCompScoreSeries(series.code, btCompWeights());
+    }
     function buy(t, spend){
       var px = closes[t];
       if(!(px > 0) || !(spend > 0)) return;
@@ -3527,6 +3694,10 @@
         else if(rv != null && rv >= 70 && shares > 0) sell(t);
       } else if(strategyId === "dca"){
         if(dcaMap[t] != null && cash > 0) buy(t, Math.min(dcaMap[t], cash));
+      } else if(strategyId === "composite"){
+        var cs = compScore ? compScore[t] : null;
+        if(cs != null && cs >= BT_COMP_BUY && shares === 0) buy(t, cash);
+        else if(cs != null && cs < BT_COMP_SELL && shares > 0) sell(t);
       }
       equity[t] = cash + shares * closes[t];
     }
@@ -3564,6 +3735,94 @@
                (roundTrips ? wins / roundTrips : null),
       winBase: (strategyId === "dca") ? tranches.length : roundTrips,
       holding: shares > 0
+    };
+  }
+  function btSimCompositePortfolio(startIdx, amount, fee){
+    var n = BT_DATES.length, end = n - 1;
+    var buyFee = fee ? BT_BUY_FEE : 0, sellFee = fee ? BT_SELL_FEE : 0;
+    var w = btCompWeights(), fin = btFinScores();
+    var rebalDays = (btState.comp.rebal === "weekly") ? 5 : 20;
+    var stocks = BT_STOCKS, topN = BT_COMP_TOPN;
+    var byCode = {}, i, t;
+    for(i = 0; i < stocks.length; i++) byCode[stocks[i].code] = stocks[i];
+    var scores = {};
+    for(i = 0; i < stocks.length; i++) scores[stocks[i].code] = btCompScoreSeries(stocks[i].code, w, fin);
+    var cash = amount, shares = {}, cost = {}, equity = new Array(n);
+    for(t = 0; t < n; t++) equity[t] = null;
+    var trades = [], wins = 0, roundTrips = 0, lastRebal = -1e9;
+    function pxf(code, tt){ var s = byCode[code]; return (s && isNum(s.close[tt])) ? s.close[tt] : 0; }
+    function eqAt(tt){
+      var v = cash;
+      for(var c in shares){ if(shares[c] > 0) v += shares[c] * pxf(c, tt); }
+      return v;
+    }
+    function logTrade(tt, code, side, price, ret){
+      trades.push({ i: tt, date: BT_DATES[tt], side: side, price: price, ret: ret, sym: byCode[code] ? byCode[code].name : code });
+    }
+    function sellPart(tt, code, shSell){
+      var p = pxf(code, tt);
+      if(!(shSell > 0) || !(p > 0) || !(shares[code] > 0)) return;
+      if(shSell > shares[code]) shSell = shares[code];
+      var costPart = cost[code] * (shSell / shares[code]);
+      var proceeds = shSell * p * (1 - sellFee);
+      var ret = costPart > 0 ? proceeds / costPart - 1 : 0;
+      cash += proceeds;
+      shares[code] -= shSell; cost[code] -= costPart;
+      if(shares[code] < 1e-9){ shares[code] = 0; cost[code] = 0; }
+      logTrade(tt, code, "sell", p, ret);
+      roundTrips++; if(ret > 0) wins++;
+    }
+    for(t = startIdx; t <= end; t++){
+      if(t === startIdx || (t - lastRebal) >= rebalDays){
+        var list = [];
+        for(i = 0; i < stocks.length; i++){
+          var sc = scores[stocks[i].code][t];
+          list.push({ code: stocks[i].code, score: (sc == null ? 50 : sc) });
+        }
+        list.sort(function(a, b){ if(b.score !== a.score) return b.score - a.score; return a.code < b.code ? -1 : 1; });
+        var top = list.slice(0, topN), inTop = {};
+        for(i = 0; i < top.length; i++) inTop[top[i].code] = true;
+        var total = eqAt(t);
+        for(var c1 in shares){ if(shares[c1] > 0 && !inTop[c1]) sellPart(t, c1, shares[c1]); }
+        var target = total / top.length;
+        // 비중이 큰 종목은 먼저 줄이고, 부족한 종목을 산다
+        for(i = 0; i < top.length; i++){
+          var cd = top[i].code, pd = pxf(cd, t), curV = (shares[cd] || 0) * pd;
+          if(pd > 0 && curV - target > target * 0.02) sellPart(t, cd, (curV - target) / pd);
+        }
+        for(i = 0; i < top.length; i++){
+          var cb = top[i].code, pb = pxf(cb, t), curB = (shares[cb] || 0) * pb;
+          var need = target - curB;
+          if(need > target * 0.02 && cash > 0 && pb > 0){
+            var spend = Math.min(need, cash);
+            var shBuy = spend * (1 - buyFee) / pb;
+            cash -= spend;
+            shares[cb] = (shares[cb] || 0) + shBuy;
+            cost[cb] = (cost[cb] || 0) + spend;
+            logTrade(t, cb, "buy", pb, null);
+          }
+        }
+        lastRebal = t;
+      }
+      equity[t] = eqAt(t);
+    }
+    var finalValue = equity[end], peak = equity[startIdx], mdd = 0;
+    for(var m = startIdx; m <= end; m++){
+      var e = equity[m];
+      if(e > peak) peak = e;
+      if(peak > 0){ var dd = e / peak - 1; if(dd < mdd) mdd = dd; }
+    }
+    var buyCount = 0, sellCount = 0, holding = false;
+    for(i = 0; i < trades.length; i++){ if(trades[i].side === "buy") buyCount++; else sellCount++; }
+    for(var hc in shares){ if(shares[hc] > 0) holding = true; }
+    var pfSeries = { code: "COMPOSITE_PF", name: "Composite portfolio", isIndex: true, topN: topN, rebalDays: rebalDays };
+    return {
+      series: pfSeries, strategy: "composite", startIdx: startIdx, endIdx: end, amount: amount,
+      equity: equity, trades: trades, finalValue: finalValue,
+      totalReturn: amount > 0 ? (finalValue / amount - 1) : 0,
+      mdd: mdd, buyCount: buyCount, sellCount: sellCount, roundTrips: roundTrips, wins: wins,
+      winRate: roundTrips ? wins / roundTrips : null, winBase: roundTrips, holding: holding,
+      portfolioMode: true, rebalDays: rebalDays
     };
   }
   function btCompactWon(v){
@@ -3730,7 +3989,7 @@
       tbl.innerHTML = '<div class="bt-empty">' + loc("이 기간에는 매매가 없었습니다 (계속 현금).", "No trades in this period (stayed in cash).") + '</div>';
       return;
     }
-    var isIdx = !!res.series.isIndex;
+    var isIdx = !!res.series.isIndex && res.series.code !== "COMPOSITE_PF";
     var list = all.slice().reverse().slice(0, BT_TRADE_LIMIT);
     var rows = "";
     for(var i = 0; i < list.length; i++){
@@ -3743,7 +4002,7 @@
         retCls = signClass(rp);
       }
       var pxTxt = isIdx ? (loc("지수 ", "Index ") + fmt(t.price, 2)) : won(t.price);
-      rows += '<tr><td>' + esc(btDotDate(t.date)) + '</td><td><span class="bt-side ' + t.side + '">' + side + '</span></td><td class="num">' + esc(pxTxt) + '</td><td class="num ' + retCls + '">' + retTxt + '</td></tr>';
+      rows += '<tr><td>' + esc(btDotDate(t.date)) + (t.sym ? '<span class="bt-tname">' + esc(t.sym) + '</span>' : '') + '</td><td><span class="bt-side ' + t.side + '">' + side + '</span></td><td class="num">' + esc(pxTxt) + '</td><td class="num ' + retCls + '">' + retTxt + '</td></tr>';
     }
     var more = all.length > BT_TRADE_LIMIT ? '<div class="bt-more">' + loc("최근 " + BT_TRADE_LIMIT + "건만 표시 (전체 " + all.length + "건)", "Showing the latest " + BT_TRADE_LIMIT + " of " + all.length + " trades") + '</div>' : "";
     var dcaNote = res.strategy === "dca" ? '<div class="bt-more">' + loc("적립식은 매수 건마다 최종 종가 기준 평가 수익률을 표시합니다.", "For DCA, each buy shows its return evaluated at the final close.") + '</div>' : "";
@@ -3773,6 +4032,20 @@
     }
     lines.push(loc("과거 데이터로 계산한 모의 실험 결과이며, 미래 수익을 보장하지 않습니다. 투자 참고·학습용입니다.",
       "Simulated results from past data. Past performance does not guarantee future returns. For reference and learning only."));
+    if(btState.strategy === "composite"){
+      var cw = btCompWeights(), cfin = btFinScores();
+      lines.push(loc("복합 점수 가중치(자동 정규화): 추세 " + fmt(cw.trend, 1) + "% · 모멘텀·RSI " + fmt(cw.mom, 1) + "% · 가치 " + fmt(cw.value, 1) + "% · 배당 " + fmt(cw.div, 1) + "%" + (cw.fallback ? " (가중치가 모두 0이어서 25%씩 동일 비중으로 계산)" : ""),
+        "Composite weights (auto-normalized): Trend " + fmt(cw.trend, 1) + "% · Momentum·RSI " + fmt(cw.mom, 1) + "% · Value " + fmt(cw.value, 1) + "% · Dividend " + fmt(cw.div, 1) + "%" + (cw.fallback ? " (all weights 0, so equal 25% each)" : "")));
+      if(res.series && res.series.code === "COMPOSITE_PF"){
+        lines.push(loc("포트폴리오 규칙: 매 리밸런싱일 종가에 15종목 복합 점수를 다시 계산해 상위 " + res.series.topN + "종목을 같은 비중으로 보유합니다. 빠진 종목은 팔고 새 종목은 사며, 남은 종목은 비중만 다시 맞춥니다(리밸런싱 간격 " + (res.series.rebalDays === 5 ? "5거래일 = 매주" : "20거래일 = 매월") + "). 비교선은 15종목 동일비중 단순 보유입니다.",
+          "Portfolio rule: on each rebalance date, recompute composite scores of the 15 stocks at the close and hold the top " + res.series.topN + " at equal weight. Dropped stocks are sold, new ones are bought, and the rest are trimmed or refilled (rebalance every " + (res.series.rebalDays === 5 ? "5 trading days = weekly" : "20 trading days = monthly") + "). The baseline is equal-weight buy & hold of all 15."));
+      } else {
+        lines.push(loc("개별 종목 규칙: 일별 복합 점수가 " + BT_COMP_BUY + " 이상이면 매수·보유, " + BT_COMP_SELL + " 미만이면 매도(현금)합니다. " + BT_COMP_SELL + "~" + BT_COMP_BUY + " 사이에서는 상태를 바꾸지 않습니다(잦은 매매 방지 히스테리시스).",
+          "Single-stock rule: buy/hold when the daily composite is " + BT_COMP_BUY + " or above, sell to cash below " + BT_COMP_SELL + ". Between " + BT_COMP_SELL + " and " + BT_COMP_BUY + " the state is kept (hysteresis to avoid churn)."));
+      }
+      lines.push(loc("정직한 한계: 가치·배당 점수는 과거 시점 재무가 아니라 kr_quant_data.json의 현재 기준 재무 스냅샷(시세 기준일 " + cfin.priceAsOf + ")을 과거 모든 날짜에 그대로 적용했습니다. 그 시점에는 알 수 없었던 미래 정보(룩어헤드) 편향이 있어 결과가 실제보다 좋게 나올 수 있으니 참고용 실험으로만 봐 주세요.",
+        "Honest limitation: value and dividend scores apply the current financial snapshot from kr_quant_data.json (price date " + cfin.priceAsOf + ") to every past date, not the financials as they were then. This look-ahead bias can make results look better than reality — treat it as a reference experiment only."));
+    }
     var html = '<b>' + esc(title) + '</b>';
     for(var i = 0; i < lines.length; i++) html += '<div class="bt-expl-line">' + esc(lines[i]) + '</div>';
     el.innerHTML = html;
@@ -3806,6 +4079,124 @@
       '<span class="pill">' + loc("출처: 금융위원회 주식시세정보 (공공데이터포털)", "Source: FSC Stock Price Info (data.go.kr)") + '</span>' +
       '<span class="pill">' + esc(sourceModeText(BT_SOURCE_MODE)) + '</span>';
   }
+  /* ── 복합 점수 패널 UI ── */
+  function btActivePreset(){
+    var raw = btCompRawWeights();
+    for(var i = 0; i < BT_COMP_PRESETS.length; i++){
+      var p = BT_COMP_PRESETS[i].weights;
+      if(p.trend === raw.trend && p.mom === raw.mom && p.value === raw.value && p.div === raw.div) return BT_COMP_PRESETS[i];
+    }
+    return null;
+  }
+  function btPresetText(p){
+    var w = p.weights;
+    return loc(p.nameKo + " — 추세 " + w.trend + "% · 모멘텀·RSI " + w.mom + "% · 가치 " + w.value + "% · 배당 " + w.div + "%",
+      p.nameEn + " — Trend " + w.trend + "% · Momentum·RSI " + w.mom + "% · Value " + w.value + "% · Dividend " + w.div + "%");
+  }
+  function btCompNoteHtml(){
+    var L = [];
+    L.push(loc("점수 4가지 (모두 0~100점)", "Four scores (all 0–100)"));
+    L.push(loc("① 추세 — 종가÷MA60−1(±5%를 0~100으로) 50% + MA20÷MA60−1(±2%를 0~100으로) 50%. 20·60일 평균 위에 있을수록 높습니다.",
+      "① Trend — (close÷MA60−1) scaled at ±5% to 0–100 (50%) + (MA20÷MA60−1) scaled at ±2% (50%). Higher when price and MA20 sit above MA60."));
+    L.push(loc("② 모멘텀·RSI — RSI 14(30 이하 0 · 70 이상 100) 50% + 최근 20거래일 수익률(−10% 0 · +10% 100) 50%. 일별 종가만 사용.",
+      "② Momentum·RSI — RSI 14 (≤30 → 0 · ≥70 → 100) 50% + 20-day return (−10% → 0 · +10% → 100) 50%. Daily closes only."));
+    L.push(loc("③ 가치 — 현재 PER·PBR이 낮을수록 높은 15종목 내 백분위 점수의 평균(적자·결측은 중립 50점).",
+      "③ Value — average of the 15-stock percentile scores for low PER and low PBR (losses/missing = neutral 50)."));
+    L.push(loc("④ 배당 — 현재 배당수익률이 높을수록 높은 15종목 내 백분위 점수(결측은 중립 50점).",
+      "④ Dividend — 15-stock percentile score for higher dividend yield (missing = neutral 50)."));
+    L.push(loc("복합 점수 = Σ(가중치 × 점수) ÷ Σ(가중치). 가중치는 합계 100%로 자동 정규화됩니다.",
+      "Composite = Σ(weight × score) ÷ Σ(weights). Weights are auto-normalized to 100%."));
+    L.push(loc("개별 종목 — 복합 점수 " + BT_COMP_BUY + " 이상이면 매수·보유, " + BT_COMP_SELL + " 미만이면 매도(현금). " + BT_COMP_SELL + "~" + BT_COMP_BUY + " 사이는 기존 상태 유지(히스테리시스).",
+      "Single stock — buy/hold while the composite is " + BT_COMP_BUY + " or above, sell to cash below " + BT_COMP_SELL + ". Between " + BT_COMP_SELL + " and " + BT_COMP_BUY + " the current state is kept (hysteresis)."));
+    L.push(loc("대표 15종목 포트폴리오 — 리밸런싱일 종가에 복합 점수 상위 " + BT_COMP_TOPN + "종목을 뽑아 동일비중으로 보유(빠진 종목 매도 · 새 종목 매수 · 남은 종목 비중 조정). 비교선은 15종목 동일비중 단순 보유.",
+      "15-stock portfolio — on each rebalance date, hold the top " + BT_COMP_TOPN + " by composite score at equal weight (sell dropped, buy new entrants, trim/refill the rest). Baseline: equal-weight buy & hold of all 15."));
+    var html = '<b>' + esc(L[0]) + '</b>';
+    for(var i = 1; i < L.length; i++) html += '<div>' + esc(L[i]) + '</div>';
+    return '<div class="bt-comp-note" id="btCompNote">' + html + '</div>';
+  }
+  function btCompWarnHtml(){
+    var fin = btFinScores();
+    var b = loc("⚠ 룩어헤드(미래 정보) 편향 주의 — 참고용 실험", "⚠ Look-ahead bias warning — reference experiment only");
+    var t = loc("가치·배당 점수는 과거 시점 재무가 아니라 kr_quant_data.json의 현재 기준 재무 스냅샷(시세 기준일 " + fin.priceAsOf + ")을 과거 모든 날짜에 그대로 적용했습니다. 그 시점에는 몰랐을 정보를 쓴 것이라 결과가 실제보다 좋게 나올 수 있습니다. 추세·모멘텀 점수만 일별 종가로 계산합니다.",
+      "Value and dividend scores apply the current financial snapshot from kr_quant_data.json (price date " + fin.priceAsOf + ") to every past date instead of the financials as they were then. Because this uses information not known at the time, results can look better than reality. Only trend and momentum scores come from daily closes.");
+    return '<div class="bt-warn" id="btCompWarn"><b>' + esc(b) + '</b>' + esc(t) + '</div>';
+  }
+  function btTop5Html(){
+    var w = btCompWeights(), rows = btCompositeRanking(w).slice(0, BT_COMP_TOPN);
+    var h = '<div class="bt-comp-sub">' + esc(loc("현재 가중치 기준 복합 점수 상위 " + BT_COMP_TOPN + "종목 (최근 종가 " + btDotDate(BT_DATES[BT_DATES.length - 1]) + " · 재무 스냅샷)", "Top " + BT_COMP_TOPN + " stocks by composite score with current weights (close " + btDotDate(BT_DATES[BT_DATES.length - 1]) + " · financial snapshot)")) + '</div>';
+    h += '<div class="bt-top5"><table class="bt-table bt-top5tbl"><thead><tr><th>' + loc("순위", "#") + '</th><th>' + loc("종목명", "Stock") + '</th><th class="num">' + loc("복합", "Comp") + '</th><th class="num">' + loc("추세", "Trend") + '</th><th class="num">' + loc("모멘텀", "Mom.") + '</th><th class="num">' + loc("가치", "Value") + '</th><th class="num">' + loc("배당", "Div.") + '</th></tr></thead><tbody>';
+    for(var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      h += '<tr data-btcompstock="' + esc(r.code) + '" tabindex="0" role="button" aria-label="' + esc(loc(r.name + " 개별 백테스트 보기", "Run individual backtest for " + r.name)) + '"><td><span class="bt-rk' + (i === 0 ? ' top' : '') + '">' + r.rank + '</span></td><td>' + esc(r.name) + '</td><td class="num"><b>' + fmt(r.score, 1) + '</b></td><td class="num">' + fmt(r.trend, 0) + '</td><td class="num">' + fmt(r.mom, 0) + '</td><td class="num">' + fmt(r.value, 0) + '</td><td class="num">' + fmt(r.div, 0) + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+    h += '<div class="bt-comp-sel">' + esc(loc("행을 누르면 그 종목의 개별 복합 점수 백테스트로 바로 이동합니다.", "Tap a row to run the individual composite backtest for that stock.")) + '</div>';
+    return h;
+  }
+  function syncBtCompLabels(){
+    var host = document.getElementById("btComposite");
+    if(!host || host.hidden) return;
+    var w = btCompWeights(), raw = w.raw, act = btActivePreset();
+    var btns = host.querySelectorAll("[data-btcomppreset]");
+    Array.prototype.forEach.call(btns, function(b){ b.setAttribute("aria-selected", String(!!act && b.getAttribute("data-btcomppreset") === act.id)); });
+    var pd = document.getElementById("btCompPresetDesc");
+    if(pd) pd.textContent = act ? btPresetText(act) : loc("직접 조절한 가중치입니다 (프리셋과 다름).", "Custom weights (not a preset).");
+    for(var i = 0; i < BT_COMP_KEYS.length; i++){
+      var k = BT_COMP_KEYS[i];
+      var el = document.getElementById("btWlbl_" + k.key);
+      if(el) el.textContent = Math.round(raw[k.key]) + " → " + fmt(w[k.key], 1) + "%";
+    }
+    var nm = document.getElementById("btCompNorm");
+    if(nm){
+      var txt = loc("실제 반영 비율 (합계 100%): ", "Applied weights (sum 100%): ") +
+        "<b>" + esc(loc("추세", "Trend")) + " " + fmt(w.trend, 1) + "%</b> · " +
+        esc(loc("모멘텀·RSI", "Momentum·RSI")) + " " + fmt(w.mom, 1) + "% · " +
+        esc(loc("가치", "Value")) + " " + fmt(w.value, 1) + "% · " +
+        esc(loc("배당", "Dividend")) + " " + fmt(w.div, 1) + "%";
+      if(w.fallback) txt += "<br>" + esc(loc("가중치가 모두 0이라 네 지표를 25%씩 동일 비중으로 계산합니다.", "All weights are 0, so the four scores are weighted equally at 25% each."));
+      nm.innerHTML = txt;
+    }
+  }
+  function renderBtCompPanel(){
+    var host = document.getElementById("btComposite");
+    if(!host) return;
+    var on = btState.strategy === "composite";
+    host.hidden = !on;
+    if(!on){ host.innerHTML = ""; return; }
+    var w = btCompWeights();
+    var h = "";
+    h += '<div class="bt-comp-title">' + esc(loc("복합 지표 조합 (Alpha Mix)", "Composite Indicator Mix (Alpha Mix)")) + '<span>' + esc(loc("2단계 · 여러 지표를 묶어 나만의 신호 만들기", "Stage 2 · blend several indicators into your own signal")) + '</span></div>';
+    h += '<div class="bt-label">' + esc(loc("추천 프리셋 (원탭 전환)", "Presets (one tap)")) + '</div><div class="bt-chips" id="btCompPresets" role="tablist" aria-label="' + esc(loc("복합 점수 프리셋", "Composite presets")) + '">';
+    for(var i = 0; i < BT_COMP_PRESETS.length; i++){
+      var p = BT_COMP_PRESETS[i];
+      h += '<button type="button" class="bt-chip" role="tab" data-btcomppreset="' + p.id + '" aria-selected="false">' + esc(loc(p.nameKo, p.nameEn)) + '</button>';
+    }
+    h += '</div><div class="bt-preset-desc" id="btCompPresetDesc"></div>';
+    h += '<div class="bt-label" style="margin-top:13px">' + esc(loc("가중치 직접 조절 (0~100 · 자동 비율 정규화)", "Adjust weights (0–100 · auto-normalized)")) + '</div><div class="bt-sliders">';
+    for(var j = 0; j < BT_COMP_KEYS.length; j++){
+      var k = BT_COMP_KEYS[j];
+      h += '<div class="bt-slider-row"><div class="bt-slider-head"><label for="btW_' + k.key + '">' + esc(loc(k.labelKo, k.labelEn)) + '</label><small id="btWlbl_' + k.key + '"></small></div>' +
+        '<input class="bt-slider" type="range" id="btW_' + k.key + '" data-btcompw="' + k.key + '" min="0" max="100" step="5" value="' + Math.round(w.raw[k.key]) + '" aria-label="' + esc(loc(k.labelKo + " 가중치", k.labelEn + " weight")) + '"></div>';
+    }
+    h += '</div><div class="bt-norm" id="btCompNorm"></div>';
+    h += '<div class="bt-label" style="margin-top:13px">' + esc(loc("포트폴리오 리밸런싱 주기 (대표 15종목 선택 시)", "Portfolio rebalance frequency (with the 15-stock portfolio)")) + '</div><div class="bt-chips" id="btCompRebal" role="tablist" aria-label="' + esc(loc("리밸런싱 주기", "Rebalance frequency")) + '">' +
+      '<button type="button" class="bt-chip" role="tab" data-btcomprebal="monthly" aria-selected="' + (btState.comp.rebal !== "weekly") + '">' + esc(loc("매월 (20거래일)", "Monthly (20 days)")) + '</button>' +
+      '<button type="button" class="bt-chip" role="tab" data-btcomprebal="weekly" aria-selected="' + (btState.comp.rebal === "weekly") + '">' + esc(loc("매주 (5거래일)", "Weekly (5 days)")) + '</button></div>';
+    h += btCompNoteHtml();
+    h += btCompWarnHtml();
+    h += '<div id="btCompTop5">' + btTop5Html() + '</div>';
+    host.innerHTML = h;
+    syncBtCompLabels();
+  }
+  function applyBtPreset(id){
+    for(var i = 0; i < BT_COMP_PRESETS.length; i++){
+      var p = BT_COMP_PRESETS[i];
+      if(p.id === id){
+        btState.comp.weights = { trend: p.weights.trend, mom: p.weights.mom, value: p.weights.value, div: p.weights.div };
+        return;
+      }
+    }
+  }
   function renderBtAll(){
     var host = document.getElementById("btView");
     if(!BT_DATES.length || !BT_STOCKS.length){
@@ -3815,6 +4206,10 @@
     }
     renderBtBanner();
     renderBtControls();
+    renderBtCompPanel();
+    return renderBtOutputs();
+  }
+  function renderBtOutputs(){
     var series = btSelectedSeries();
     if(!series) return;
     var win = btWindow(btState.period);
@@ -3823,7 +4218,7 @@
     var lg = document.getElementById("btLegendStrat");
     if(lg){
       var st = btStrategy(btState.strategy);
-      lg.textContent = (isEn() ? st.nameEn : st.nameKo) + " · " + btSeriesName(series);
+      lg.textContent = (isEn() ? st.nameEn : st.nameKo) + " · " + btSeriesName(res.series || series);
     }
     var rg = document.getElementById("btChartRange");
     if(rg) rg.textContent = btDotDate(BT_DATES[win.start]) + " ~ " + btDotDate(BT_DATES[win.end]) + " · " + (win.end - win.start + 1) + loc("거래일", " days");
@@ -3841,6 +4236,8 @@
     BT_BUY_FEE = ((BT_META.costs && BT_META.costs.buyPct != null) ? BT_META.costs.buyPct : 0.015) / 100;
     BT_SELL_FEE = ((BT_META.costs && BT_META.costs.sellPct != null) ? BT_META.costs.sellPct : 0.20) / 100;
     btPortfolio = null;
+    btCompSeriesCache = {};
+    btFinCache = null;
     return true;
   }
   function tryExternalBt(silent){
@@ -3884,6 +4281,43 @@
     });
     var fe = document.getElementById("btFee");
     if(fe) fe.addEventListener("change", function(){ btState.fee = !!fe.checked; renderBtAll(); });
+    var compHost = document.getElementById("btComposite");
+    if(compHost){
+      compHost.addEventListener("click", function(e){
+        var node = e.target;
+        while(node && node !== compHost && !(node.getAttribute && (node.getAttribute("data-btcomppreset") != null || node.getAttribute("data-btcomprebal") != null || node.getAttribute("data-btcompstock") != null))) node = node.parentNode;
+        if(!node || node === compHost) return;
+        var pid = node.getAttribute("data-btcomppreset");
+        if(pid){ applyBtPreset(pid); renderBtCompPanel(); renderBtOutputs(); return; }
+        var rb = node.getAttribute("data-btcomprebal");
+        if(rb){ btState.comp.rebal = (rb === "weekly") ? "weekly" : "monthly"; renderBtCompPanel(); renderBtOutputs(); return; }
+        var ccode = node.getAttribute("data-btcompstock");
+        if(ccode){
+          btState.stock = ccode;
+          var stockSel = document.getElementById("btStock");
+          if(stockSel) stockSel.value = ccode;
+          renderBtAll();
+          var bv = document.getElementById("btView");
+          if(bv && bv.scrollIntoView) bv.scrollIntoView({ block: "start" });
+        }
+      });
+      compHost.addEventListener("input", function(e){
+        var t = e.target;
+        if(t && t.getAttribute && t.getAttribute("data-btcompw")){
+          var key = t.getAttribute("data-btcompw");
+          var val = parseInt(t.value, 10);
+          if(!isNum(val)) val = 0;
+          if(key === "trend" || key === "mom" || key === "value" || key === "div") btState.comp.weights[key] = Math.max(0, Math.min(100, val));
+          syncBtCompLabels();
+          var t5 = document.getElementById("btCompTop5");
+          if(t5) t5.innerHTML = btTop5Html();
+          renderBtOutputs();
+        }
+      });
+      compHost.addEventListener("keydown", function(e){
+        if((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-btcompstock") != null){ e.preventDefault(); e.target.click(); }
+      });
+    }
     var rsz = null;
     window.addEventListener("resize", function(){
       if(mode !== "bt" || !btChartSVG) return;
@@ -4198,6 +4632,8 @@
       run: function(){ return renderBtAll(); },
       simulate: btSimulate,
       strategies: BT_STRATEGIES, periods: BT_PERIODS, amounts: BT_AMOUNTS,
+      compWeights: btCompWeights, compRanking: btCompositeRanking, finScores: btFinScores, compDaily: btCompDaily,
+      presets: BT_COMP_PRESETS,
       setMode: setMode, mode: function(){ return mode; }, setLang: setLang
     };
   }
