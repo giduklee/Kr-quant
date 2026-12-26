@@ -30,7 +30,7 @@ INLINE_START = "<!-- BACKTEST_DATA_START -->"
 INLINE_END = "<!-- BACKTEST_DATA_END -->"
 INLINE_SCRIPT_ID = "backtest-data"
 
-DEFAULT_OUT = "downloads/backtest_data.json"
+DEFAULT_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backtest_data.json")
 DEFAULT_DAYS = 570          # 약 1년 6개월치 달력 일수 (영업일 약 380일)
 PAGE_ROWS = 1000            # 종목당 한 페이지 최대 행 수 (실제 응답 확인)
 
