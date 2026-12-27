@@ -595,6 +595,28 @@
     .mkt-tab[data-mode="news"]{flex:1.07 1 0%}
     .mkt-tab[data-mode="bt"]{flex:1.49 1 0%}
   }
+  /* ── 페이지 나누기 (이전 · 1 2 3 … N · 다음) ── */
+  .pager{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 2px 6px;padding-top:12px;border-top:1px dashed var(--line)}
+  .pager-info{font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-align:center}
+  .pager-btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:100%}
+  .pg-btn{min-width:38px;height:38px;padding:0 11px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}
+  .pg-btn:active{transform:scale(.96)}
+  .pg-btn.pg-nav{background:var(--card-2);padding:0 13px}
+  .pg-btn.pg-num{background:var(--card-2)}
+  .pg-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme:dark){
+    :root[data-theme="auto"] .pg-btn.on{background:#2a62c8;border-color:#2a62c8}
+  }
+  :root[data-theme="dark"] .pg-btn.on{background:#2a62c8;border-color:#2a62c8}
+  .pg-btn:disabled{opacity:.34;cursor:default;pointer-events:none}
+  .pg-ell{min-width:18px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);font-weight:800;font-size:14px}
+  .bt-trades-body .pager{margin:10px 0 2px;padding-top:10px}
+  @media (max-width:430px){
+    .pager-btns{gap:5px}
+    .pg-btn{min-width:34px;height:36px;padding:0 9px;font-size:14px;border-radius:10px}
+    .pg-btn.pg-nav{padding:0 10px;font-size:13.5px}
+    .pg-ell{min-width:14px;height:36px;font-size:13px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1213,6 +1235,70 @@
     });
   }
 
+  /* ───────────────────────── 페이지 나누기 (공통) ───────────────────────── */
+  var PAGE_SIZE = 15;
+  function pagerRange(total, page, size){
+    var pages = Math.max(1, Math.ceil(total / size));
+    var p = Math.min(Math.max(1, parseInt(page, 10) || 1), pages);
+    var start = (p - 1) * size;
+    var end = Math.min(total, start + size);
+    return { pages: pages, page: p, start: start, end: end };
+  }
+  function pagerNumbers(p, pages){
+    var out = [];
+    if(pages <= 7){
+      for(var i = 1; i <= pages; i++) out.push(i);
+      return out;
+    }
+    var from = Math.max(2, p - 1), to = Math.min(pages - 1, p + 1);
+    if(p <= 4){ from = 2; to = 5; }
+    if(p >= pages - 3){ from = pages - 4; to = pages - 1; }
+    out.push(1);
+    if(from > 2) out.push("…");
+    for(var k = from; k <= to; k++) out.push(k);
+    if(to < pages - 1) out.push("…");
+    out.push(pages);
+    return out;
+  }
+  function pagerHTML(r, total, unitKo, unitEn){
+    if(r.pages <= 1) return "";
+    var info = loc("총 " + fmt(total, 0) + unitKo + " · " + (r.start + 1) + "–" + r.end + " 표시",
+                   fmt(total, 0) + unitEn + " · showing " + (r.start + 1) + "–" + r.end);
+    var btns = '<button type="button" class="pg-btn pg-nav" data-pg="prev"' + (r.page <= 1 ? " disabled" : "") + ' aria-label="' + esc(loc("이전 페이지", "Previous page")) + '">' + esc(loc("이전", "Prev")) + '</button>';
+    var nums = pagerNumbers(r.page, r.pages);
+    for(var i = 0; i < nums.length; i++){
+      if(nums[i] === "…"){ btns += '<span class="pg-ell" aria-hidden="true">…</span>'; continue; }
+      var on = nums[i] === r.page;
+      btns += '<button type="button" class="pg-btn pg-num' + (on ? " on" : "") + '" data-pg="' + nums[i] + '"' + (on ? ' aria-current="page"' : "") + ' aria-label="' + esc(loc(nums[i] + "페이지", "Page " + nums[i])) + '">' + nums[i] + '</button>';
+    }
+    btns += '<button type="button" class="pg-btn pg-nav" data-pg="next"' + (r.page >= r.pages ? " disabled" : "") + ' aria-label="' + esc(loc("다음 페이지", "Next page")) + '">' + esc(loc("다음", "Next")) + '</button>';
+    return '<nav class="pager" role="navigation" aria-label="' + esc(loc("페이지 나누기", "Pagination")) + '" data-page="' + r.page + '" data-pages="' + r.pages + '">' +
+      '<div class="pager-info">' + esc(info) + '</div>' +
+      '<div class="pager-btns">' + btns + '</div></nav>';
+  }
+  function bindPager(host, onGo){
+    var nav = host ? host.querySelector(".pager") : null;
+    if(!nav) return;
+    var cur = parseInt(nav.getAttribute("data-page"), 10) || 1;
+    var pages = parseInt(nav.getAttribute("data-pages"), 10) || 1;
+    Array.prototype.forEach.call(nav.querySelectorAll("button[data-pg]"), function(b){
+      b.addEventListener("click", function(){
+        var v = b.getAttribute("data-pg");
+        var p = (v === "prev") ? cur - 1 : (v === "next" ? cur + 1 : parseInt(v, 10));
+        if(!(p >= 1 && p <= pages) || p === cur) return;
+        onGo(p);
+      });
+    });
+  }
+  function scrollToList(el){
+    if(!el) return;
+    var head = document.querySelector("header.app");
+    var off = (head ? head.getBoundingClientRect().height : 0) + 10;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+    try{ window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+    catch(e){ window.scrollTo(0, Math.max(0, y)); }
+  }
+
   /* ───────────────────────── 백분위 점수 ───────────────────────── */
   function distribution(pick){
     var a = [];
@@ -1302,6 +1388,7 @@
     market: "ALL",
     perMax: null, pbrMax: null, roeMin: null, divMin: null,
     sort: "score",
+    page: 1,
     theme: "auto"
   };
   function keepPresetField(){ return true; }
@@ -1311,6 +1398,7 @@
     for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id === id) p = PRESETS[i];
     if(!p) return;
     state.preset = id;
+    state.page = 1;
     state.market = p.f.market;
     state.perMax = p.f.perMax;
     state.pbrMax = p.f.pbrMax;
@@ -1417,7 +1505,7 @@
         '<button class="ghost apply" id="fClose">' + loc("결과 보기", "View results") + '</button></div>';
 
     Array.prototype.forEach.call(document.querySelectorAll("#panel [data-market]"), function(b){
-      b.addEventListener("click", function(){ state.market = b.getAttribute("data-market"); markPresetDirty(); renderAll(); });
+      b.addEventListener("click", function(){ state.market = b.getAttribute("data-market"); state.page = 1; markPresetDirty(); renderAll(); });
     });
     function hook(id, key, parse, outFn){
       var el = document.getElementById(id);
@@ -1425,6 +1513,7 @@
       el.addEventListener("input", function(){
         var v = parse(el.value);
         state[key] = v;
+        state.page = 1;
         document.getElementById(id + "Out").textContent = outFn(el.value);
         markPresetDirty(); renderList(); updatePanelCount();
       });
@@ -1435,11 +1524,11 @@
     hook("fRoe", "roeMin", function(v){ var n = +v; return n <= -10 ? null : n; }, function(v){ return +v <= -10 ? noLimit : "≥ " + v + "%"; });
     hook("fDiv", "divMin", function(v){ var n = +v; return n <= 0 ? null : n; }, function(v){ return +v <= 0 ? noLimit : "≥ " + (+v).toFixed(1) + "%"; });
     var sel = document.getElementById("fSort");
-    if(sel) sel.addEventListener("change", function(){ state.sort = sel.value; markPresetDirty(); renderList(); renderTabs(); updatePanelCount(); });
+    if(sel) sel.addEventListener("change", function(){ state.sort = sel.value; state.page = 1; markPresetDirty(); renderList(); renderTabs(); updatePanelCount(); });
     var rs = document.getElementById("fReset");
     if(rs) rs.addEventListener("click", function(){
       state.market = "ALL"; state.perMax = null; state.pbrMax = null; state.roeMin = null; state.divMin = null;
-      state.sort = "score"; state.preset = "custom"; renderAll(); toast(loc("필터를 초기화했습니다", "Filters reset"));
+      state.sort = "score"; state.preset = "custom"; state.page = 1; renderAll(); toast(loc("필터를 초기화했습니다", "Filters reset"));
     });
     var cl = document.getElementById("fClose");
     if(cl) cl.addEventListener("click", function(){ togglePanel(false); });
@@ -1542,12 +1631,16 @@
       if(er) er.addEventListener("click", function(){ applyPreset("total"); });
       return;
     }
+    var pg = pagerRange(rows.length, state.page, PAGE_SIZE);
+    state.page = pg.page;
     var html = "";
-    for(var j=0;j<rows.length;j++) html += rowHTML(rows[j], j);
+    for(var j = pg.start; j < pg.end; j++) html += rowHTML(rows[j], j);
+    html += pagerHTML(pg, rows.length, "종목", " stocks");
     list.innerHTML = html;
     Array.prototype.forEach.call(list.querySelectorAll(".row"), function(el){
       el.addEventListener("click", function(){ openSheet(el.getAttribute("data-code")); });
     });
+    bindPager(list, function(p){ state.page = p; renderList(); scrollToList(list); });
   }
 
   function renderAll(){
@@ -1859,7 +1952,7 @@
     { id: "netIncome",     name: "순이익 큰순",        nameEn: "Net Income (High)",       get: function(s){ return s.netIncome; }, dir: -1 },
     { id: "dps",           name: "주당배당금 높은순",  nameEn: "DPS (High)",              get: function(s){ return s.dps; }, dir: -1 }
   ];
-  var usState = { preset: "all", q: "", sector: "ALL", sort: "score" };
+  var usState = { preset: "all", q: "", sector: "ALL", sort: "score", page: 1 };
   var mode = "kr";
   var US_SOURCE_MODE = "내장 데이터";
 
@@ -1955,7 +2048,7 @@
       sec.innerHTML = opts.join("");
       if(!sec.__bound){
         sec.__bound = true;
-        sec.addEventListener("change", function(){ usState.sector = sec.value; renderUsChips(); renderUsList(); });
+        sec.addEventListener("change", function(){ usState.sector = sec.value; usState.page = 1; renderUsChips(); renderUsList(); });
       }
     }
     if(sec) sec.value = usState.sector;
@@ -1964,13 +2057,14 @@
       so.innerHTML = US_SORTS.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
       if(!so.__bound){
         so.__bound = true;
-        so.addEventListener("change", function(){ usState.sort = so.value; renderUsList(); });
+        so.addEventListener("change", function(){ usState.sort = so.value; usState.page = 1; renderUsList(); });
       }
     }
     if(so) so.value = usState.sort;
   }
   function applyUsPreset(id){
     usState.preset = id;
+    usState.page = 1;
     renderUsChips();
     renderUsList();
   }
@@ -2018,18 +2112,22 @@
       list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>' + loc("조건에 맞는 미국주식이 없습니다.<br>필터를 조금 넓혀 보세요.", "No US stocks match your filters.<br>Try broadening them.") + '</p><button class="btn-primary" id="usEmptyReset">' + loc("필터 초기화", "Reset filters") + '</button></div>';
       var er = document.getElementById("usEmptyReset");
       if(er) er.addEventListener("click", function(){
-        usState.preset = "all"; usState.sector = "ALL"; usState.q = ""; usState.sort = "score";
+        usState.preset = "all"; usState.sector = "ALL"; usState.q = ""; usState.sort = "score"; usState.page = 1;
         var q = document.getElementById("usQ"); if(q) q.value = "";
         syncUsSearchWrap(); renderUsAll();
       });
       return;
     }
+    var usPg = pagerRange(rows.length, usState.page, PAGE_SIZE);
+    usState.page = usPg.page;
     var html = "";
-    for(var j=0;j<rows.length;j++) html += usRowHTML(rows[j], j);
+    for(var j = usPg.start; j < usPg.end; j++) html += usRowHTML(rows[j], j);
+    html += pagerHTML(usPg, rows.length, "종목", " stocks");
     list.innerHTML = html;
     Array.prototype.forEach.call(list.querySelectorAll(".us-row"), function(b){
       b.addEventListener("click", function(){ openUsSheet(b.getAttribute("data-ticker")); });
     });
+    bindPager(list, function(p){ usState.page = p; renderUsList(); scrollToList(list); });
   }
   function syncUsSearchWrap(){
     var w = document.getElementById("usSearchWrap"), q = document.getElementById("usQ");
@@ -2241,7 +2339,7 @@
     { id: "volume",    name: "24h 거래대금 큰순",    nameEn: "24h Volume (High)",    get: function(s){ return s.volume24hUsd; }, dir: -1 },
     { id: "turnover",  name: "거래회전율 높은순",    nameEn: "Turnover (High)",      get: function(s){ return s.volumeToMcapPct; }, dir: -1 }
   ];
-  var coinState = { preset: "all", q: "", sort: "score" };
+  var coinState = { preset: "all", q: "", sort: "score", page: 1 };
   var COIN_SOURCE_MODE = "내장 데이터";
 
   function fmtCompactUsd(v){
@@ -2352,13 +2450,14 @@
       so.innerHTML = COIN_SORTS.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
       if(!so.__bound){
         so.__bound = true;
-        so.addEventListener("change", function(){ coinState.sort = so.value; renderCoinList(); });
+        so.addEventListener("change", function(){ coinState.sort = so.value; coinState.page = 1; renderCoinList(); });
       }
     }
     if(so) so.value = coinState.sort;
   }
   function applyCoinPreset(id){
     coinState.preset = id;
+    coinState.page = 1;
     renderCoinChips();
     renderCoinList();
   }
@@ -2412,19 +2511,23 @@
       list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>' + loc("조건에 맞는 코인이 없습니다.<br>필터를 조금 넓혀 보세요.", "No coins match your filters.<br>Try broadening them.") + '</p><button class="btn-primary" id="cEmptyReset">' + loc("필터 초기화", "Reset filters") + '</button></div>';
       var er = document.getElementById("cEmptyReset");
       if(er) er.addEventListener("click", function(){
-        coinState.preset = "all"; coinState.q = ""; coinState.sort = "score";
+        coinState.preset = "all"; coinState.q = ""; coinState.sort = "score"; coinState.page = 1;
         var q = document.getElementById("cQ"); if(q) q.value = "";
         var so = document.getElementById("cSort"); if(so) so.value = "score";
         syncCoinSearchWrap(); renderCoinAll();
       });
       return;
     }
+    var cPg = pagerRange(rows.length, coinState.page, PAGE_SIZE);
+    coinState.page = cPg.page;
     var html = "";
-    for(var j = 0; j < rows.length; j++) html += coinRowHTML(rows[j], j);
+    for(var j = cPg.start; j < cPg.end; j++) html += coinRowHTML(rows[j], j);
+    html += pagerHTML(cPg, rows.length, "종목", " coins");
     list.innerHTML = html;
     Array.prototype.forEach.call(list.querySelectorAll(".c-row"), function(b){
       b.addEventListener("click", function(){ openCoinSheet(b.getAttribute("data-symbol")); });
     });
+    bindPager(list, function(p){ coinState.page = p; renderCoinList(); scrollToList(list); });
   }
   function syncCoinSearchWrap(){
     var w = document.getElementById("cSearchWrap"), q = document.getElementById("cQ");
@@ -2650,7 +2753,7 @@
     for(var i = 0; i < DISC_CATS.length; i++) if(DISC_CATS[i].id === id) return DISC_CATS[i];
     return null;
   }
-  var discState = { market: "all", cat: "all", q: "" };
+  var discState = { market: "all", cat: "all", q: "", page: 1 };
   function discMatchQuery(it, q){
     if(!q) return true;
     var hay = [it.company, it.ticker, it.title, discTitle(it), discCatLabel(it.category), it.category].join(" ").toLowerCase();
@@ -2748,11 +2851,13 @@
   }
   function applyDiscMarket(id){
     discState.market = (id === "KR" || id === "US") ? id : "all";
+    discState.page = 1;
     renderDiscChips();
     renderDiscList();
   }
   function applyDiscCat(id){
     discState.cat = discDefExists(id) ? id : "all";
+    discState.page = 1;
     renderDiscChips();
     renderDiscList();
   }
@@ -2797,15 +2902,19 @@
       list.innerHTML = '<div class="empty"><div class="big">🔍</div><p>' + loc("조건에 맞는 공시가 없습니다.<br>필터를 조금 넓혀 보세요.", "No filings match your filters.<br>Try broadening them.") + '</p><button class="btn-primary" id="dEmptyReset">' + loc("필터 초기화", "Reset filters") + '</button></div>';
       var er = document.getElementById("dEmptyReset");
       if(er) er.addEventListener("click", function(){
-        discState.market = "all"; discState.cat = "all"; discState.q = "";
+        discState.market = "all"; discState.cat = "all"; discState.q = ""; discState.page = 1;
         var qEl = document.getElementById("dQ"); if(qEl) qEl.value = "";
         syncDiscSearchWrap(); renderDiscAll();
       });
       return;
     }
+    var dPg = pagerRange(rows.length, discState.page, PAGE_SIZE);
+    discState.page = dPg.page;
     var html = "";
-    for(var j = 0; j < rows.length; j++) html += discRowHTML(rows[j], j);
+    for(var j = dPg.start; j < dPg.end; j++) html += discRowHTML(rows[j], j);
+    html += pagerHTML(dPg, rows.length, "건", " filings");
     list.innerHTML = html;
+    bindPager(list, function(p){ discState.page = p; renderDiscList(); scrollToList(list); });
   }
   function syncDiscSearchWrap(){
     var w = document.getElementById("dSearchWrap"), q = document.getElementById("dQ");
@@ -3229,7 +3338,7 @@
     }
     return it._ts;
   }
-  var newsState = { source: "all", q: "" };
+  var newsState = { source: "all", q: "", page: 1 };
   function newsTitle(it){ return isEn() ? (it.titleEn || it.title || "") : (it.titleKo || it.title || ""); }
   function newsSummary(it){ return isEn() ? (it.summaryEn || "") : (it.summaryKo || ""); }
   function newsOrigTitle(it){
@@ -3322,6 +3431,7 @@
   }
   function applyNewsSource(id){
     newsState.source = (id === "policy" || id === "fed" || id === "sec") ? id : "all";
+    newsState.page = 1;
     renderNewsChips();
     renderNewsList();
   }
@@ -3369,15 +3479,19 @@
       list.innerHTML = '<div class="empty"><div class="big">📰</div><p>' + loc("조건에 맞는 뉴스가 없습니다.<br>검색어나 출처 필터를 넓혀 보세요.", "No news matches your filters.<br>Try broadening the search or source filter.") + '</p><button class="btn-primary" id="nEmptyReset">' + loc("필터 초기화", "Reset filters") + '</button></div>';
       var er = document.getElementById("nEmptyReset");
       if(er) er.addEventListener("click", function(){
-        newsState.source = "all"; newsState.q = "";
+        newsState.source = "all"; newsState.q = ""; newsState.page = 1;
         var qEl = document.getElementById("nQ"); if(qEl) qEl.value = "";
         syncNewsSearchWrap(); renderNewsAll();
       });
       return;
     }
+    var nPg = pagerRange(rows.length, newsState.page, PAGE_SIZE);
+    newsState.page = nPg.page;
     var html = "";
-    for(var j = 0; j < rows.length; j++) html += newsRowHTML(rows[j], j);
+    for(var j = nPg.start; j < nPg.end; j++) html += newsRowHTML(rows[j], j);
+    html += pagerHTML(nPg, rows.length, "건", " stories");
     list.innerHTML = html;
+    bindPager(list, function(p){ newsState.page = p; renderNewsList(); scrollToList(list); });
   }
   function syncNewsSearchWrap(){
     var w = document.getElementById("nSearchWrap"), q = document.getElementById("nQ");
@@ -3453,7 +3567,6 @@
   var BT_BUY_FEE = ((BT_META.costs && BT_META.costs.buyPct != null) ? BT_META.costs.buyPct : 0.015) / 100;
   var BT_SELL_FEE = ((BT_META.costs && BT_META.costs.sellPct != null) ? BT_META.costs.sellPct : 0.20) / 100;
   var BT_WARMUP = 60;   // MA 20/60 계산에 필요한 최소 60거래일(지표 준비 기간)
-  var BT_TRADE_LIMIT = 20;
 
   var BT_STRATEGIES = [
     { id: "bh", shortKo: "단순 보유", shortEn: "Buy & Hold",
@@ -3490,7 +3603,7 @@
   var BT_AMOUNTS = [1000000, 5000000, 10000000, 30000000];
   var btState = {
     stock: (BT_STOCKS[0] ? BT_STOCKS[0].code : "PORTFOLIO"),
-    strategy: "ma520", period: "1y", amount: 10000000, fee: true,
+    strategy: "ma520", period: "1y", amount: 10000000, fee: true, page: 1,
     comp: { weights: { trend: 40, mom: 20, value: 25, div: 15 }, rebal: "monthly" },
     risk: { stopLoss: 0, takeProfit: 0, maFilter: false, investPct: 100 }
   };
@@ -4172,7 +4285,10 @@
       return;
     }
     var isIdx = !!res.series.isIndex && res.series.code !== "COMPOSITE_PF";
-    var list = all.slice().reverse().slice(0, BT_TRADE_LIMIT);
+    var rev = all.slice().reverse();
+    var pg = pagerRange(rev.length, btState.page, PAGE_SIZE);
+    btState.page = pg.page;
+    var list = rev.slice(pg.start, pg.end);
     var rows = "";
     for(var i = 0; i < list.length; i++){
       var t = list[i];
@@ -4187,9 +4303,10 @@
       var pxTxt = isIdx ? (loc("지수 ", "Index ") + fmt(t.price, 2)) : won(t.price);
       rows += '<tr><td>' + esc(btDotDate(t.date)) + (t.sym ? '<span class="bt-tname">' + esc(t.sym) + '</span>' : '') + '</td><td><span class="bt-side ' + t.side + '">' + side + '</span>' + reasonHtml + '</td><td class="num">' + esc(pxTxt) + '</td><td class="num ' + retCls + '">' + retTxt + '</td></tr>';
     }
-    var more = all.length > BT_TRADE_LIMIT ? '<div class="bt-more">' + loc("최근 " + BT_TRADE_LIMIT + "건만 표시 (전체 " + all.length + "건)", "Showing the latest " + BT_TRADE_LIMIT + " of " + all.length + " trades") + '</div>' : "";
+    var more = pagerHTML(pg, rev.length, "건", " trades");
     var dcaNote = res.strategy === "dca" ? '<div class="bt-more">' + loc("적립식은 매수 건마다 최종 종가 기준 평가 수익률을 표시합니다." + (skipN ? " 하락장 필터로 보류된 달은 ‘매수 보류’로 표시합니다." : ""), "For DCA, each buy shows its return evaluated at the final close." + (skipN ? " Months paused by the bear filter are shown as ‘Buy paused’." : "")) + '</div>' : "";
     tbl.innerHTML = '<table class="bt-table"><thead><tr><th>' + loc("날짜", "Date") + '</th><th>' + loc("구분", "Side") + '</th><th class="num">' + (isIdx ? loc("지수", "Index") : loc("가격(종가)", "Price (close)")) + '</th><th class="num">' + loc("수익률", "Return") + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + more + dcaNote;
+    bindPager(tbl, function(p){ btState.page = p; renderBtTrades(res); scrollToList(tbl); });
   }
   function renderBtExpl(res, bench, win, off){
     var el = document.getElementById("btExpl");
@@ -4568,15 +4685,16 @@
   }
   function initBt(){
     var sel = document.getElementById("btStock");
-    if(sel) sel.addEventListener("change", function(){ btState.stock = sel.value; renderBtAll(); });
-    bindBtChips("btStrategyChips", "btstrat", function(v){ btState.strategy = btStrategy(v).id; });
-    bindBtChips("btPeriodChips", "btperiod", function(v){ btState.period = btPeriod(v).id; });
+    if(sel) sel.addEventListener("change", function(){ btState.stock = sel.value; btState.page = 1; renderBtAll(); });
+    bindBtChips("btStrategyChips", "btstrat", function(v){ btState.strategy = btStrategy(v).id; btState.page = 1; });
+    bindBtChips("btPeriodChips", "btperiod", function(v){ btState.period = btPeriod(v).id; btState.page = 1; });
     bindBtChips("btAmountChips", "btamount", function(v){
       var n = parseInt(v, 10);
       if(BT_AMOUNTS.indexOf(n) >= 0) btState.amount = n;
+      btState.page = 1;
     });
     var fe = document.getElementById("btFee");
-    if(fe) fe.addEventListener("change", function(){ btState.fee = !!fe.checked; renderBtAll(); });
+    if(fe) fe.addEventListener("change", function(){ btState.fee = !!fe.checked; btState.page = 1; renderBtAll(); });
     var rk = document.getElementById("btRisk");
     if(rk){
       rk.addEventListener("click", function(e){
@@ -4585,7 +4703,7 @@
         if(!node || node === rk || !node.getAttribute) return;
         if(node.getAttribute("data-btrisk") === "reset"){
           btState.risk = { stopLoss: 0, takeProfit: 0, maFilter: false, investPct: 100 };
-          renderBtRisk(); renderBtOutputs(); return;
+          btState.page = 1; renderBtRisk(); renderBtOutputs(); return;
         }
         var sv = node.getAttribute("data-btriskstop");
         if(sv != null){ var svn = parseInt(sv, 10); if(BT_RISK_STOPS.indexOf(svn) >= 0) btState.risk.stopLoss = svn; }
@@ -4593,10 +4711,10 @@
         if(tv != null){ var tvn = parseInt(tv, 10); if(BT_RISK_TAKES.indexOf(tvn) >= 0) btState.risk.takeProfit = tvn; }
         var iv = node.getAttribute("data-btriskinvest");
         if(iv != null){ var ivn = parseInt(iv, 10); if(BT_RISK_INVESTS.indexOf(ivn) >= 0) btState.risk.investPct = ivn; }
-        renderBtRisk(); renderBtOutputs();
+        btState.page = 1; renderBtRisk(); renderBtOutputs();
       });
       rk.addEventListener("change", function(e){
-        if(e.target && e.target.id === "btRiskFilter"){ btState.risk.maFilter = !!e.target.checked; renderBtRisk(); renderBtOutputs(); }
+        if(e.target && e.target.id === "btRiskFilter"){ btState.risk.maFilter = !!e.target.checked; btState.page = 1; renderBtRisk(); renderBtOutputs(); }
       });
     }
     var compHost = document.getElementById("btComposite");
@@ -4606,12 +4724,13 @@
         while(node && node !== compHost && !(node.getAttribute && (node.getAttribute("data-btcomppreset") != null || node.getAttribute("data-btcomprebal") != null || node.getAttribute("data-btcompstock") != null))) node = node.parentNode;
         if(!node || node === compHost) return;
         var pid = node.getAttribute("data-btcomppreset");
-        if(pid){ applyBtPreset(pid); renderBtCompPanel(); renderBtOutputs(); return; }
+        if(pid){ applyBtPreset(pid); btState.page = 1; renderBtCompPanel(); renderBtOutputs(); return; }
         var rb = node.getAttribute("data-btcomprebal");
-        if(rb){ btState.comp.rebal = (rb === "weekly") ? "weekly" : "monthly"; renderBtCompPanel(); renderBtOutputs(); return; }
+        if(rb){ btState.comp.rebal = (rb === "weekly") ? "weekly" : "monthly"; btState.page = 1; renderBtCompPanel(); renderBtOutputs(); return; }
         var ccode = node.getAttribute("data-btcompstock");
         if(ccode){
           btState.stock = ccode;
+          btState.page = 1;
           var stockSel = document.getElementById("btStock");
           if(stockSel) stockSel.value = ccode;
           renderBtAll();
@@ -4626,6 +4745,7 @@
           var val = parseInt(t.value, 10);
           if(!isNum(val)) val = 0;
           if(key === "trend" || key === "mom" || key === "value" || key === "div") btState.comp.weights[key] = Math.max(0, Math.min(100, val));
+          btState.page = 1;
           syncBtCompLabels();
           var t5 = document.getElementById("btCompTop5");
           if(t5) t5.innerHTML = btTop5Html();
@@ -4767,12 +4887,13 @@
     var q = document.getElementById("q");
     q.addEventListener("input", function(){
       state.q = q.value;
+      state.page = 1;
       syncSearchWrap();
       renderList();
       renderTabs();
     });
     document.getElementById("qClear").addEventListener("click", function(){
-      q.value = ""; state.q = ""; syncSearchWrap(); renderList(); renderTabs(); q.focus();
+      q.value = ""; state.q = ""; state.page = 1; syncSearchWrap(); renderList(); renderTabs(); q.focus();
     });
 
     paintMeta();
@@ -4787,6 +4908,7 @@
     if(usQ){
       usQ.addEventListener("input", function(){
         usState.q = usQ.value;
+        usState.page = 1;
         syncUsSearchWrap();
         renderUsChips();
         renderUsList();
@@ -4796,7 +4918,7 @@
     if(usQClear){
       usQClear.addEventListener("click", function(){
         var qEl = document.getElementById("usQ");
-        qEl.value = ""; usState.q = ""; syncUsSearchWrap(); renderUsChips(); renderUsList(); qEl.focus();
+        qEl.value = ""; usState.q = ""; usState.page = 1; syncUsSearchWrap(); renderUsChips(); renderUsList(); qEl.focus();
       });
     }
     renderUsAll();
@@ -4807,6 +4929,7 @@
     if(cQ){
       cQ.addEventListener("input", function(){
         coinState.q = cQ.value;
+        coinState.page = 1;
         syncCoinSearchWrap();
         renderCoinChips();
         renderCoinList();
@@ -4816,7 +4939,7 @@
     if(cQClear){
       cQClear.addEventListener("click", function(){
         var qEl = document.getElementById("cQ");
-        qEl.value = ""; coinState.q = ""; syncCoinSearchWrap(); renderCoinChips(); renderCoinList(); qEl.focus();
+        qEl.value = ""; coinState.q = ""; coinState.page = 1; syncCoinSearchWrap(); renderCoinChips(); renderCoinList(); qEl.focus();
       });
     }
     renderCoinAll();
@@ -4827,6 +4950,7 @@
     if(dQ){
       dQ.addEventListener("input", function(){
         discState.q = dQ.value;
+        discState.page = 1;
         syncDiscSearchWrap();
         renderDiscChips();
         renderDiscList();
@@ -4836,7 +4960,7 @@
     if(dQClear){
       dQClear.addEventListener("click", function(){
         var qEl = document.getElementById("dQ");
-        qEl.value = ""; discState.q = ""; syncDiscSearchWrap(); renderDiscChips(); renderDiscList(); qEl.focus();
+        qEl.value = ""; discState.q = ""; discState.page = 1; syncDiscSearchWrap(); renderDiscChips(); renderDiscList(); qEl.focus();
       });
     }
     renderDiscAll();
@@ -4873,6 +4997,7 @@
     if(nQ){
       nQ.addEventListener("input", function(){
         newsState.q = nQ.value;
+        newsState.page = 1;
         syncNewsSearchWrap();
         renderNewsChips();
         renderNewsList();
@@ -4882,7 +5007,7 @@
     if(nQClear){
       nQClear.addEventListener("click", function(){
         var qEl = document.getElementById("nQ");
-        qEl.value = ""; newsState.q = ""; syncNewsSearchWrap(); renderNewsChips(); renderNewsList(); qEl.focus();
+        qEl.value = ""; newsState.q = ""; newsState.page = 1; syncNewsSearchWrap(); renderNewsChips(); renderNewsList(); qEl.focus();
       });
     }
     renderNewsAll();
@@ -4897,32 +5022,36 @@
     /* 검증용 핸들 (앱 동작에는 영향 없음) */
     window.__krquant = {
       state: state, all: function(){ return ALL; }, filtered: filtered,
-      setPreset: applyPreset, setSort: function(id){ state.sort = id; renderList(); },
+      pageSize: PAGE_SIZE, page: function(){ return state.page; },
+      setPreset: applyPreset, setSort: function(id){ state.sort = id; state.page = 1; renderList(); },
       open: openSheet, close: closeSheet,
-      setFilter: function(k, v){ state[k] = v; markPresetDirty(); renderAll(); },
+      setFilter: function(k, v){ state[k] = v; state.page = 1; markPresetDirty(); renderAll(); },
       setLang: setLang, lang: function(){ return LANG; }
     };
     window.__usquant = {
       state: usState, all: function(){ return US_ALL; }, filtered: usFiltered,
       meta: function(){ return US_META; },
+      pageSize: PAGE_SIZE, page: function(){ return usState.page; },
       setPreset: applyUsPreset,
-      setSort: function(id){ usState.sort = id; var so = document.getElementById("usSort"); if(so) so.value = id; renderUsList(); },
-      setSector: function(v){ usState.sector = v; var sec = document.getElementById("usSector"); if(sec) sec.value = v; renderUsChips(); renderUsList(); },
-      setQuery: function(v){ var qEl = document.getElementById("usQ"); if(qEl) qEl.value = v; usState.q = v; syncUsSearchWrap(); renderUsChips(); renderUsList(); },
+      setSort: function(id){ usState.sort = id; usState.page = 1; var so = document.getElementById("usSort"); if(so) so.value = id; renderUsList(); },
+      setSector: function(v){ usState.sector = v; usState.page = 1; var sec = document.getElementById("usSector"); if(sec) sec.value = v; renderUsChips(); renderUsList(); },
+      setQuery: function(v){ var qEl = document.getElementById("usQ"); if(qEl) qEl.value = v; usState.q = v; usState.page = 1; syncUsSearchWrap(); renderUsChips(); renderUsList(); },
       open: openUsSheet, close: closeSheet, setMode: setMode, mode: function(){ return mode; }
     };
     window.__cryptoquant = {
       state: coinState, all: function(){ return COIN_ALL; }, filtered: coinFiltered,
+      pageSize: PAGE_SIZE, page: function(){ return coinState.page; },
       setPreset: applyCoinPreset,
-      setSort: function(id){ coinState.sort = id; var so = document.getElementById("cSort"); if(so) so.value = id; renderCoinList(); },
-      setQuery: function(v){ var qEl = document.getElementById("cQ"); if(qEl) qEl.value = v; coinState.q = v; syncCoinSearchWrap(); renderCoinChips(); renderCoinList(); },
+      setSort: function(id){ coinState.sort = id; coinState.page = 1; var so = document.getElementById("cSort"); if(so) so.value = id; renderCoinList(); },
+      setQuery: function(v){ var qEl = document.getElementById("cQ"); if(qEl) qEl.value = v; coinState.q = v; coinState.page = 1; syncCoinSearchWrap(); renderCoinChips(); renderCoinList(); },
       open: openCoinSheet, close: closeSheet, setMode: setMode, mode: function(){ return mode; }
     };
     window.__discquant = {
       state: discState, all: function(){ return DISC_ALL; }, filtered: discFiltered,
       meta: function(){ return DISC_META; },
+      pageSize: PAGE_SIZE, page: function(){ return discState.page; },
       setMarket: applyDiscMarket, setCat: applyDiscCat,
-      setQuery: function(v){ var qEl = document.getElementById("dQ"); if(qEl) qEl.value = v; discState.q = v; syncDiscSearchWrap(); renderDiscChips(); renderDiscList(); },
+      setQuery: function(v){ var qEl = document.getElementById("dQ"); if(qEl) qEl.value = v; discState.q = v; discState.page = 1; syncDiscSearchWrap(); renderDiscChips(); renderDiscList(); },
       titleKo: discUsTitleKo,
       setMode: setMode, mode: function(){ return mode; }, setLang: setLang
     };
@@ -4938,12 +5067,14 @@
     window.__newsquant = {
       state: newsState, all: function(){ return NEWS_ALL; }, filtered: newsFiltered,
       meta: function(){ return NEWS_META; },
+      pageSize: PAGE_SIZE, page: function(){ return newsState.page; },
       setSource: applyNewsSource,
-      setQuery: function(v){ var qEl = document.getElementById("nQ"); if(qEl) qEl.value = v; newsState.q = v; syncNewsSearchWrap(); renderNewsChips(); renderNewsList(); },
+      setQuery: function(v){ var qEl = document.getElementById("nQ"); if(qEl) qEl.value = v; newsState.q = v; newsState.page = 1; syncNewsSearchWrap(); renderNewsChips(); renderNewsList(); },
       setMode: setMode, mode: function(){ return mode; }, setLang: setLang
     };
     window.__btquant = {
       state: btState,
+      pageSize: PAGE_SIZE, page: function(){ return btState.page; },
       data: function(){ return BT_DATA; },
       window: function(){ return btWindow(btState.period); },
       series: btSelectedSeries,
