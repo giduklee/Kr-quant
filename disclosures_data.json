@@ -1,8 +1,8 @@
 {
  "meta": {
   "title": "공식 공시 데이터 (국내 OpenDART · 미국 SEC EDGAR)",
-  "generatedAt": "2026-12-31T16:24:40+09:00",
-  "generatedAtKst": "2026-12-31 16:24:40",
+  "generatedAt": "2027-01-01T16:26:32+09:00",
+  "generatedAtKst": "2027-01-01 16:26:32",
   "latestDate": "2026-12-31",
   "krCount": 60,
   "usCount": 55,
@@ -12,12 +12,12 @@
   "krUniverseCount": 110,
   "usUniverseCount": 45,
   "krDateRange": {
-   "from": "2026-12-28",
+   "from": "2026-12-29",
    "to": "2026-12-31"
   },
   "usDateRange": {
    "from": "2026-11-17",
-   "to": "2026-12-30"
+   "to": "2026-12-31"
   },
   "sources": [
    "OpenDART",
@@ -36,6 +36,39 @@
    "source": "OpenDART",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900282",
    "rceptNo": "20261231900282"
+  },
+  {
+   "market": "KR",
+   "ticker": "207940",
+   "company": "삼성바이오로직스",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-31",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231800749",
+   "rceptNo": "20261231800749"
+  },
+  {
+   "market": "KR",
+   "ticker": "207940",
+   "company": "삼성바이오로직스",
+   "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "category": "계약·투자",
+   "date": "2026-12-31",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231800735",
+   "rceptNo": "20261231800735"
+  },
+  {
+   "market": "KR",
+   "ticker": "207940",
+   "company": "삼성바이오로직스",
+   "title": "[기재정정]단일판매ㆍ공급계약체결",
+   "category": "계약·투자",
+   "date": "2026-12-31",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231800668",
+   "rceptNo": "20261231800668"
   },
   {
    "market": "KR",
@@ -138,6 +171,17 @@
   },
   {
    "market": "KR",
+   "ticker": "015760",
+   "company": "한국전력",
+   "title": "주주총회소집공고",
+   "category": "기타",
+   "date": "2026-12-31",
+   "source": "OpenDART",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000627",
+   "rceptNo": "20261231000627"
+  },
+  {
+   "market": "KR",
    "ticker": "095610",
    "company": "테스",
    "title": "주식등의대량보유상황보고서(약식)",
@@ -212,6 +256,18 @@
    "source": "OpenDART",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000242",
    "rceptNo": "20261231000242"
+  },
+  {
+   "market": "US",
+   "ticker": "INTC",
+   "company": "Intel Corporation",
+   "title": "8-K · Director or Officer Changes",
+   "form": "8-K",
+   "category": "지배구조",
+   "date": "2026-12-31",
+   "source": "SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+   "accessionNo": "0000050863-26-000199"
   },
   {
    "market": "KR",
@@ -655,17 +711,6 @@
    "rceptNo": "20261229000726"
   },
   {
-   "market": "KR",
-   "ticker": "005830",
-   "company": "DB손해보험",
-   "title": "주식등의대량보유상황보고서(일반)",
-   "category": "지분",
-   "date": "2026-12-29",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000674",
-   "rceptNo": "20261229000674"
-  },
-  {
    "market": "US",
    "ticker": "GOOGL",
    "company": "Alphabet Inc.",
@@ -676,39 +721,6 @@
    "source": "SEC EDGAR",
    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
    "accessionNo": "0001652044-26-000091"
-  },
-  {
-   "market": "KR",
-   "ticker": "196170",
-   "company": "알테오젠",
-   "title": "[기재정정]회사합병결정(종속회사의주요경영사항)",
-   "category": "기타",
-   "date": "2026-12-28",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900746",
-   "rceptNo": "20261228900746"
-  },
-  {
-   "market": "KR",
-   "ticker": "222800",
-   "company": "심텍",
-   "title": "[기재정정]타인에대한채무보증결정",
-   "category": "기타",
-   "date": "2026-12-28",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900430",
-   "rceptNo": "20261228900430"
-  },
-  {
-   "market": "KR",
-   "ticker": "095340",
-   "company": "ISC",
-   "title": "[기재정정]연결재무제표기준영업실적등에대한전망(공정공시)",
-   "category": "실적",
-   "date": "2026-12-28",
-   "source": "OpenDART",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900043",
-   "rceptNo": "20261228900043"
   },
   {
    "market": "US",
@@ -1333,18 +1345,6 @@
    "source": "SEC EDGAR",
    "url": "https://www.sec.gov/Archives/edgar/data/63908/000110465926129050/tm2630018d1_8k.htm",
    "accessionNo": "0001104659-26-129050"
-  },
-  {
-   "market": "US",
-   "ticker": "NKE",
-   "company": "NIKE, Inc.",
-   "title": "8-K · Regulation FD Disclosure",
-   "form": "8-K",
-   "category": "주요공시",
-   "date": "2026-11-17",
-   "source": "SEC EDGAR",
-   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000207/nke-20261117.htm",
-   "accessionNo": "0000320187-26-000207"
   }
  ]
 }
